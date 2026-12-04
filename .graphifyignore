@@ -1,0 +1,14 @@
+# Ảnh chụp màn hình cũ: đọc bằng thị giác rất tốn token, ít giá trị cho bản đồ
+prototype/*.png
+# Gói đã build (minified) và bản sao của nó
+prototype/ws-canvas.js
+prototype/ws-canvas.css
+react-canvas/dist-embed/
+react-canvas/dist/
+# HTML 470KB: chỉ lấy phần script (prototype/_index-script.js, sinh bằng tools/extract-prototype-script.py)
+prototype/index.html
+prototype/reactflow-demo.html
+package-lock.json
+react-canvas/package-lock.json
+BRD_Seva_Dossier_v8.md
+react-canvas/index.html

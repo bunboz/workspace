@@ -1,0 +1,74 @@
+/* Biến màu của bản nhúng (bản độc lập có :root riêng). Thiếu --line làm viền cổng nối mất, cổng trắng trên thẻ trắng. */
+#rf-root { --primary: #07554b; --line: #667085 }
+/* Thẻ Bước */
+.rf-nd { width: 260px; background: #fff; border: 1.5px solid #fff; border-radius: 12px; box-shadow: 0 1px 3px #10182814, 0 1px 2px #1018280f; position: relative }
+.rf-nd.sel { border-color: var(--c); box-shadow: 0 0 0 3px color-mix(in srgb, var(--c) 18%, transparent) }
+.rf-nd.orphan { border: 1.5px dashed #f79009 }
+.rf-nd.rcur { border-color: var(--primary); box-shadow: 0 0 0 5px #07554b33 }
+.rf-nd.rdone { border-color: #a6c7bf }
+.rf-nh { height: 44px; display: flex; align-items: center; gap: 8px; padding: 0 12px }
+.rf-ni { width: 24px; height: 24px; border-radius: 7px; background: var(--c); color: #fff; font-size: 13px; font-weight: 600; display: flex; align-items: center; justify-content: center; flex: none }
+.rf-nt { font-weight: 600; flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+.rf-nk { font-size: 11px; color: var(--c); background: color-mix(in srgb, var(--c) 10%, #fff); border-radius: 6px; padding: 1px 6px; flex: none }
+.rf-ns { height: 24px; padding: 0 12px; font-size: 12px; color: #667085; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+.rf-row { height: 28px; box-sizing: border-box; padding: 0 12px; font-size: 12px; color: #344054; display: flex; align-items: center; gap: 8px; border-top: 1px solid #f2f4f7 }
+.rf-row .rf-dot { width: 8px; height: 8px; border-radius: 50%; flex: none }
+.rf-row .tx { overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+.rf-pad { height: 8px }
+.rf-nd .react-flow__handle { width: 12px; height: 12px; background: #fff; border: 2px solid var(--line); box-sizing: border-box }
+.rf-nd .react-flow__handle:hover { background: var(--primary); border-color: var(--primary) }
+.rf-nd .react-flow__handle-right { right: -6px }
+.rf-nd .react-flow__handle-left { left: -6px }
+
+/* Nút ＋ và danh sách loại Bước */
+.rf-plus { position: absolute; z-index: 5 }
+.rf-pb { width: 24px; height: 24px; border-radius: 50%; border: 1.5px solid #a6c7bf; background: #fff; color: var(--primary); font-size: 16px; line-height: 1; cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0 }
+.rf-pb:hover, .rf-pb.open { background: var(--primary); color: #fff }
+.rf-eplus { position: absolute; pointer-events: all; width: 24px; height: 24px; display: flex; align-items: center; justify-content: center }
+.rf-eplus .rf-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--line) }
+.rf-eplus .rf-pb { display: none }
+.rf-eplus:hover .rf-pb, .rf-eplus .rf-pb.open { display: flex }
+.rf-eplus:hover .rf-dot { display: none }
+.rf-pop { position: absolute; top: 28px; left: -6px; z-index: 20; background: #fff; border: 1px solid #e4e7ec; border-radius: 10px; box-shadow: 0 8px 24px #10182826; padding: 6px; width: 220px }
+.rf-pop .it { padding: 7px 10px; border-radius: 6px; cursor: pointer; font-size: 13px; display: flex; gap: 8px; align-items: center }
+.rf-pop .it:hover { background: #f2f4f7 }
+.rf-pop input { width: 100%; box-sizing: border-box; height: 30px; border: 1px solid var(--primary); border-radius: 6px; padding: 0 8px; font: inherit; margin-bottom: 4px }
+.rf-pop small { display: block; padding: 6px 10px 2px; color: #667085; font-size: 11px }
+.rf-pop i { width: 10px; height: 10px; border-radius: 3px; display: inline-block }
+
+
+.rf-tx { overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+.rf-pb { position: absolute; width: 24px; height: 24px; border-radius: 50%; border: 1.5px solid #a6c7bf; background: #fff; color: #07554b; font-size: 16px; line-height: 1; cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0; z-index: 5 }
+.rf-pb:hover { background: #07554b; color: #fff }
+.rf-nd.bad { border-color: #f04438 }
+.rf-nd.rcur { border-color: #07554b }
+.rf-bd { background: #f04438; color: #fff; width: 16px; height: 16px; border-radius: 50%; font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex: none }
+.rf-empty { border: 1.5px dashed #a6c7bf; background: #fff; padding: 18px 16px; display: flex; flex-direction: column; gap: 4px; cursor: pointer; color: #07554b }
+.rf-empty small { color: #667085 }
+.rf-eplus { position: absolute; pointer-events: all; width: 60px; height: 28px; display: flex; align-items: center; justify-content: center }
+.rf-edot { width: 6px; height: 6px; border-radius: 50%; background: #98a2b3; display: block }
+.rf-ebtns { display: none; gap: 4px; position: absolute }
+.rf-ebtns .rf-pb { position: static }
+.rf-eplus:hover .rf-ebtns { display: flex }
+.rf-eplus:hover .rf-edot { display: none }
+.rf-cut { border-color: #fda29b; color: #b42318 }
+.rf-cut:hover { background: #b42318; color: #fff }
+#rf-root { position: absolute; inset: 0 }
+#rf-root .react-flow__renderer { background: #f8f9fa }
+
+/* Thanh nổi trên Bước (kiểu Dify): hiện khi rê vào hoặc chọn */
+.rf-tb { position: absolute; top: -34px; right: 0; display: none; background: #fff; border: 1px solid #e4e6e6; border-radius: 8px; box-shadow: 0 4px 12px #1018281a; padding: 2px }
+.rf-nd:hover .rf-tb, .rf-nd.sel .rf-tb { display: flex }
+.rf-tb button { width: 28px; height: 24px; border: 0; background: none; border-radius: 6px; color: #475467; font-size: 16px; line-height: 1; cursor: pointer }
+.rf-tb button:hover { background: #f2f4f7; color: #07554b }
+
+.rf-tool{display:flex;flex-direction:row;align-items:center;gap:4px;padding:6px;background:#fff;border:1px solid #e4e6e6;border-radius:12px;box-shadow:0 4px 14px #1018281a}
+.rf-tool button{width:32px;height:32px;border:0;border-radius:8px;background:none;color:#667085;cursor:pointer;display:grid;place-items:center;padding:0}
+.rf-tool button:hover{background:#f2f4f7}.rf-tool button.on{background:#e8f0ff;color:#2e6bd9}
+.rf-tool svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.rf-tool hr{width:0;height:24px;margin:0 2px;border:0;border-left:1px solid #e4e6e6}
+.rf-note{position:relative;width:200px;background:#fff6c7;border:1px solid #f0d96b;border-radius:8px;box-shadow:0 2px 8px #1018281a}
+.rf-note-h{height:18px;cursor:grab;border-radius:8px 8px 0 0;background:#f7e68a}.rf-note-h:active{cursor:grabbing}
+.rf-note textarea{display:block;width:100%;height:80px;box-sizing:border-box;resize:both;border:0;background:none;padding:6px 10px;font:13px/1.5 Inter,sans-serif;color:#262727;outline:0}
+.rf-note button{position:absolute;top:0;right:2px;width:18px;height:18px;border:0;border-radius:4px;background:none;color:#8a7a2a;cursor:pointer;font-size:11px;padding:0;display:none}
+.rf-note:hover button{display:block}

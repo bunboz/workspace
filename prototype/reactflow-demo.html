@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><title>Demo React Flow - Mẫu quy trình</title>
+<link rel="stylesheet" href="https://esm.sh/@xyflow/react@12/dist/style.css">
+<style>
+html,body,#root{height:100%;margin:0;font:14px Inter,system-ui,sans-serif}
+.card{background:#fff;border:1px solid #d0d5dd;border-radius:8px;padding:10px 12px;width:200px;box-shadow:0 1px 2px #1018280d}
+.tag{display:inline-block;font-size:12px;padding:1px 8px;border:1px solid var(--c);color:var(--c);border-radius:6px;margin-bottom:6px}
+.t{font-weight:500}.s{font-size:12px;color:#667085;margin-top:2px}
+.react-flow__handle{width:8px;height:8px;background:#fff;border:1.5px solid #667085}
+.lg{position:absolute;left:12px;bottom:12px;z-index:5;display:flex;gap:14px;background:#fff;padding:6px 10px;border-radius:6px;border:1px solid #e4e6e6}
+.lg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+</style>
+<script type="importmap">{"imports":{"react":"https://esm.sh/react@18","react-dom/client":"https://esm.sh/react-dom@18/client","@xyflow/react":"https://esm.sh/@xyflow/react@12?external=react,react-dom"}}</script>
+</head><body><div id="root"></div>
+<script type="module">
+import React from 'react';
+import {createRoot} from 'react-dom/client';
+import {ReactFlow,Background,Controls,MiniMap,Handle,Position,MarkerType} from '@xyflow/react';
+const h=React.createElement;
+const COL={form:'#07554b',switch:'#2e90fa',approval:'#7a5af8',end:'#12b76a',reject:'#f04438'};
+const LBL={form:'Điền form',switch:'Điều kiện',approval:'Duyệt',end:'Kết thúc',reject:'Kết thúc'};
+const Step=({data})=>h('div',{className:'card'},
+  data.type!=='form'&&h(Handle,{type:'target',position:Position.Top}),
+  h('span',{className:'tag',style:{'--c':COL[data.type]}},LBL[data.type]),
+  h('div',{className:'t'},data.title),data.sub&&h('div',{className:'s'},data.sub),
+  data.outs?data.outs.map((o,i)=>h(Handle,{key:o,id:o,type:'source',position:Position.Bottom,style:{left:(i+1)*100/(data.outs.length+1)+'%'}})):
+  data.type!=='end'&&data.type!=='reject'&&h(Handle,{type:'source',position:Position.Bottom}));
+const nodes=[
+ {id:'a',type:'step',position:{x:300,y:0},data:{type:'form',title:'Đề nghị mua thiết bị'}},
+ {id:'b',type:'step',position:{x:300,y:120},data:{type:'switch',title:'Kiểm tra giá trị đề nghị',sub:'Theo: Số tiền',outs:['gt','def']}},
+ {id:'c',type:'step',position:{x:300,y:270},data:{type:'approval',title:'Trưởng phòng duyệt',sub:'Hạn 8 giờ',outs:['ok','no','back']}},
+ {id:'d',type:'step',position:{x:100,y:430},data:{type:'end',title:'Hoàn tất'}},
+ {id:'e',type:'step',position:{x:420,y:430},data:{type:'reject',title:'Từ chối'}}];
+const E=(id,source,target,label,sourceHandle)=>({id,source,target,sourceHandle,label,type:'smoothstep',markerEnd:{type:MarkerType.ArrowClosed},style:{stroke:'#98a2b3'},labelStyle:{fontSize:12}});
+const edges=[E('1','a','b'),E('2','b','c','Số tiền > 50.000.000','gt'),E('3','b','c','Mặc định','def'),
+ E('4','c','d','Đồng ý','ok'),E('5','c','e','Từ chối','no'),E('6','c','b','Trả lại','back')];
+createRoot(document.getElementById('root')).render(h(ReactFlow,{nodes,edges,nodeTypes:{step:Step},fitView:true,proOptions:{hideAttribution:true}},
+  h(Background),h(Controls),h(MiniMap,{pannable:true,zoomable:true}),
+  h('div',{className:'lg'},Object.entries({'Điền form':'form','Điều kiện':'switch','Duyệt':'approval','Kết thúc':'end'}).map(([k,v])=>h('span',{key:k},h('i',{style:{background:COL[v]}}),k)))));
+</script></body></html>
