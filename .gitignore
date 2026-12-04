@@ -2,7 +2,6 @@ node_modules/
 dist/
 dist-embed/
 graphify-out/
-.claude/
 prototype/_index-script.js
 .DS_Store
 # tài liệu BA/BRD nội bộ
@@ -12,3 +11,4 @@ GROK_RESEARCH_DOSSIER.md
 SPEC_SEVA_DOSSIER_MVP.md
 DIFY_UI_REFERENCE.md
 prototype/*.png
+.claude/
