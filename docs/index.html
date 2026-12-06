@@ -2233,6 +2233,7 @@ body:not(.app-inside) #nav-req .sbn:hover{background:#e5f1ee}
 body:not(.app-inside) #nav-req .sbn.active,body:not(.app-inside) #nav-req .sbn.active:hover{background:#07554b;color:#fff;font-weight:400}
 @media(max-width:900px){body:not(.app-inside) #sevago-sidebar,body:not(.app-inside) #sevago-sidebar.collapsed{width:64px;padding:12px 0 12px 8px}body:not(.app-inside) #nav-req .sbn{justify-content:center;padding:0}body:not(.app-inside) #nav-req .sbn span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
 @media(max-width:820px){body:not(.app-inside) #sevago-sidebar,body:not(.app-inside) #sevago-sidebar.collapsed{width:256px;background:#fafbfa;padding:12px}body:not(.app-inside) #nav-req .sbn{justify-content:flex-start;padding:0 8px}body:not(.app-inside) #nav-req .sbn span{position:static;width:auto;height:auto;overflow:visible;clip-path:none}}
+.ws-catsel{height:32px;min-width:200px;padding:0 28px 0 10px;border:1px solid #dbdcdc;border-radius:6px;background:#fff;font:inherit;font-size:14px;color:#000;cursor:pointer}.ws-catsel:focus-visible{outline:2px solid var(--primary-500);outline-offset:1px}.ws-toolbar .ws-create{margin-left:auto}
 </style>
 <link rel="stylesheet" href="ws-canvas.css?v=11">
 <style>
@@ -3028,11 +3029,11 @@ function wsFilter(key,value){wsList[key]=value;wsList.page=0;renderApp()}
 function wsReset(){Object.assign(wsList,{q:'',stages:[],category:'',page:0});renderApp()}
 function renderSettingsTableView(){
   const cats=[...new Set([...DOSSIER_CATEGORIES,...state.services.map(s=>s.type).filter(Boolean)])];
-  const category=['',...cats.filter(c=>wsCategoryMeta()[c]?.visible!==false)].map(c=>'<button class="ws-category" data-value="'+flE(c)+'" aria-pressed="'+String(wsList.category===c)+'" onclick="wsFilter(\'category\',this.dataset.value)"><span>'+flE(c||'Tất cả danh mục')+'</span><span>'+state.services.filter(s=>!c||s.type===c).length+'</span></button>').join('');
+  const category=['',...cats.filter(c=>wsCategoryMeta()[c]?.visible!==false)].map(c=>'<option value="'+flE(c)+'"'+(wsList.category===c?' selected':'')+'>'+flE(c||'Tất cả danh mục')+' ('+state.services.filter(s=>!c||s.type===c).length+')</option>').join('');
   const stages=[['','Tất cả'],['draft','Đang soạn'],['live','Đang dùng'],['off','Đã tắt']].map(([k,label])=>'<button data-value="'+k+'" aria-pressed="'+String(k?wsList.stages.includes(k):!wsList.stages.length)+'" onclick="wsStageToggle(this.dataset.value)">'+label+(()=>{const n=state.services.filter(s=>(!wsList.category||s.type===wsList.category)&&(!k||wsStage(s)===k)).length;return k&&n?' ('+n+')':''})()+'</button>').join('');
-  return '<div class="ws-shell"><section class="ws-card"><aside class="ws-side"><div class="ws-side-head"><h2>Danh mục</h2></div><div class="ws-category-list">'+category+'</div></aside>'
+  return '<div class="ws-shell"><section class="ws-card">'
     +'<div class="ws-main"><header class="ws-title"><h1>Quản lý Mẫu</h1></header><div class="ws-states" aria-label="Trạng thái Mẫu">'+stages+'</div>'
-    +'<div class="ws-toolbar"><div class="erp-search-box"><input type="search" aria-label="Tìm Mẫu" placeholder="Tìm theo tên Mẫu…" value="'+flE(wsList.q)+'" oninput="wsList.q=this.value;wsList.page=0;wsPaint()"></div><button class="btn btn-primary ws-create" onclick="openCreateServiceModal()">＋ Tạo Mẫu</button></div>'
+    +'<div class="ws-toolbar"><div class="erp-search-box"><input type="search" aria-label="Tìm Mẫu" placeholder="Tìm theo tên Mẫu…" value="'+flE(wsList.q)+'" oninput="wsList.q=this.value;wsList.page=0;wsPaint()"></div><select class="ws-catsel" aria-label="Danh mục" onchange="wsFilter(\'category\',this.value)">'+category+'</select><button class="btn btn-primary ws-create" onclick="openCreateServiceModal()">＋ Tạo Mẫu</button></div>'
     +'<div id="ws-results">'+wsRows()+'</div></div></section></div>';
 }
 function wsCategories(){
