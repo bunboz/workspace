@@ -1672,7 +1672,7 @@ body.role-user #g-set{display:none}
   #node-config-drawer .fl-sec>p{margin:4px 0 0;color:#66716f;line-height:1.45}
   #node-config-drawer .fl-f label{font-weight:600;line-height:1.4}
   #node-config-drawer .fl-sg{gap:16px}
-  #node-config-drawer .fl-errbox{margin:0}
+  #node-config-drawer .fl-errbox{margin:0;background:#FFFAEB;border-color:#FEDF89;color:#93370D}
   .kb-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;} .kb-bar .fl-in{width:280px;} .kb-mine{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--n-900);cursor:pointer;} .kb-bar .kb-sub{margin-left:auto;background:none;border:none;padding:0;} .kb-tot{font-size:12px;color:var(--n-800);} .kb-tot b{color:var(--n-900);} .kb-undo{border:none;background:none;color:var(--primary-500);font-weight:700;cursor:pointer;text-decoration:underline;padding:0 0 0 6px;font-size:inherit;} .fl-nth{margin:6px 0 0;font-size:13px;font-weight:600;color:var(--n-900);}
   /* ===== Canvas giống phần mềm vẽ sơ đồ: thẻ nổi, cổng nối, phân biệt khối người xử lý và tự động ===== */
   .fl-node:not(.fl-start){background:linear-gradient(180deg,var(--tb,var(--n-200)) 0,var(--tb,var(--n-200)) 56px,#fff 56px);border-color:#C9CFCF;box-shadow:0 3px 10px rgba(16,24,40,.14),0 1px 2px rgba(16,24,40,.08);} .fl-node:not(.fl-start):hover{box-shadow:0 6px 16px rgba(16,24,40,.2),0 1px 3px rgba(16,24,40,.1);} .fl-node.on:not(.fl-start){box-shadow:0 0 0 2px var(--primary-500),0 6px 16px rgba(16,24,40,.2);}
@@ -2675,7 +2675,27 @@ button.btn.btn-sm,a.btn.btn-sm{height:var(--ctl-sm)}
 @media(max-width:640px){#ws-403>header{padding:0 16px}#ws-403 section{padding:40px 20px}#ws-403 h1{font-size:20px;line-height:28px}}
 .ws-empty::before,.ws-empty-rec::before{content:"";display:block;width:96px;height:96px;flex:none;margin:0 auto 12px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2296%22%20height%3D%2296%22%20viewBox%3D%220%200%2096%2096%22%3E%3Crect%20x%3D%22.5%22%20y%3D%22.5%22%20width%3D%2295%22%20height%3D%2295%22%20rx%3D%2236%22%20fill%3D%22%23F3F7F6%22%20stroke%3D%22%23E6EEED%22/%3E%3Crect%20x%3D%2213%22%20y%3D%2213%22%20width%3D%2270%22%20height%3D%2270%22%20rx%3D%2235%22%20fill%3D%22%23E6EEED%22/%3E%3Cg%20transform%3D%22translate%2826%2026%29%20scale%28.6875%29%22%20fill%3D%22none%22%20stroke%3D%22%2307554B%22%20stroke-width%3D%222.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M16%207H38L50%2019V57H16Z%22%20fill%3D%22%23fff%22/%3E%3Cpath%20d%3D%22M38%207V19H50M25%2038H41M33%2030V46%22/%3E%3C/g%3E%3C/svg%3E")}
 .ws-empty.q::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2296%22%20height%3D%2296%22%20viewBox%3D%220%200%2096%2096%22%3E%3Crect%20x%3D%22.5%22%20y%3D%22.5%22%20width%3D%2295%22%20height%3D%2295%22%20rx%3D%2236%22%20fill%3D%22%23F3F7F6%22%20stroke%3D%22%23E6EEED%22/%3E%3Crect%20x%3D%2213%22%20y%3D%2213%22%20width%3D%2270%22%20height%3D%2270%22%20rx%3D%2235%22%20fill%3D%22%23E6EEED%22/%3E%3Cg%20transform%3D%22translate%2826%2026%29%20scale%28.6875%29%22%20fill%3D%22none%22%20stroke%3D%22%2307554B%22%20stroke-width%3D%222.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2228%22%20cy%3D%2228%22%20r%3D%2219%22%20fill%3D%22%23fff%22/%3E%3Cpath%20d%3D%22M42%2042L55%2055M21%2028H35%22/%3E%3C/g%3E%3C/svg%3E")}
-.fl-at.ws-ex-pop{max-height:216px;overflow-y:auto;z-index:1200}.ws-if{font-size:13px}.ws-then{display:flex;flex-direction:column;gap:8px}.ws-then-row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.fl-at.ws-ex-pop{max-height:216px;overflow-y:auto;z-index:1200}.ws-if{font-size:13px}#step-extra .ws-sw{grid-template-columns:30px minmax(0,1fr) 28px;column-gap:8px;row-gap:12px;padding:12px;align-items:start}
+#step-extra .ws-sw-h,#step-extra .ws-then{display:contents}
+#step-extra .ws-sw-h b,#step-extra .ws-if{grid-column:1;font-size:13px;color:var(--n-700);line-height:36px}
+#step-extra .ws-sw-h b{grid-row:1}#step-extra .ws-if{grid-row:2}
+#step-extra .ws-sw-r{grid-column:2;grid-row:1}#step-extra .ws-sw-r{display:grid;grid-template-columns:minmax(0,1.25fr) 78px minmax(0,1fr);gap:6px}
+#step-extra .ws-sw-x{grid-column:3;grid-row:1;align-self:center;position:static}
+#step-extra .ws-sw-r input.fl-in{background:#fff}#step-extra #sw-add,#sw-cases #sw-add{display:none}.fl-in.ws-pick{cursor:pointer;padding-right:26px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23667' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 8px center}
+#step-extra .ws-pickbtn{display:flex;align-items:center;justify-content:space-between;width:100%;height:36px;text-align:left;color:var(--n-600);background:#fff;cursor:pointer}
+#sw-cases .ws-sw{grid-template-columns:30px minmax(0,1fr) 28px;column-gap:8px;row-gap:12px;padding:12px;align-items:start}
+#sw-cases .ws-sw-h{display:contents}
+#sw-cases .ws-sw-h b,#sw-cases .ws-if{grid-column:1;font-size:13px;color:var(--n-700);line-height:36px}
+#sw-cases .ws-sw-h b{grid-row:1}
+#sw-cases .ws-sw-r:not(.ws-sw-go){grid-column:2;grid-row:1;display:grid;grid-template-columns:minmax(0,1.25fr) 78px minmax(0,1fr);gap:6px}
+#sw-cases .ws-sw-r:not(.ws-sw-go)>select:first-child{grid-column:auto}
+#sw-cases .ws-sw-x{grid-column:3;grid-row:1;align-self:center}
+#sw-cases .ws-sw-go{grid-column:1/-1;display:grid;grid-template-columns:30px minmax(0,1fr) 28px;gap:8px;align-items:center}
+#sw-cases .ws-sw-go select{grid-column:2}#sw-cases .ws-sw>[data-ar]{grid-column:2;grid-row:2;justify-self:start}#sw-cases .ws-sw-go{grid-row:3}
+#sw-cases .ws-sw-r input.fl-in{background:#fff}
+#step-extra .ws-then-r{grid-column:2/4;min-height:36px}
+#step-extra .ws-then>[data-pick]{grid-column:2/4;justify-self:start}
+.ws-then-r{display:grid;grid-template-columns:minmax(0,1fr) 140px 28px;gap:8px;align-items:center}.ws-then-n{border:0;background:none;padding:6px 0;font:inherit;font-size:14px;text-align:left;cursor:pointer;color:var(--n-900);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;border-bottom:1px dashed var(--n-400);justify-self:start;max-width:100%}.ws-then-n::after{content:' ▾';font-size:11px;color:var(--n-600)}.ws-then-n:hover{color:var(--primary-600,#1d5a4a)}.ws-then-r span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px}.ws-then-r .ws-ftype{width:100%}.ws-then-r .ws-rm{width:28px;height:28px}.ws-then>[data-pick]{align-self:flex-start}.ws-then{display:flex;flex-direction:column;gap:8px}.ws-then-row{display:inline-flex;align-items:center;gap:2px;padding:2px 4px 2px 10px;border:1px solid var(--n-300);border-radius:999px;background:#fff;font-size:13px;align-self:flex-start}.ws-then-row .ws-sw-x{padding:0 6px}
 .ws-synced-note{margin:0 0 12px;padding:10px 12px;border-radius:6px;background:var(--action-blue-bg);color:var(--node-navy)}
 .ws-more>div .btn.ws-del{color:#b42318}.ws-more>div .btn.ws-del:hover{background:var(--error-bg)}
 .ws-category-page .ws-set-tools .ws-set-actions{margin-left:auto}
@@ -4656,8 +4676,10 @@ function flValidate() {
   });
   const reachable=reach([FL.start.next],''), ends=Object.values(B).filter(b=>b.type==='end');
   if(FL.start.kind==='')add(N,'start','Thêm Bước khởi đầu cho Mẫu.');
+  /* Mẫu mới chỉ có Bắt đầu: chưa báo lỗi, người dùng chưa kịp làm gì */
+  if(Object.keys(B).length){
   if(!FL.start.next||!B[FL.start.next])add(N,'start','Nối Bước khởi đầu với luồng.');
-  if(!ends.length)add(N,'start','Thêm ít nhất một Bước kết thúc.');
+  if(!ends.length)add(N,'start','Thêm ít nhất một Bước kết thúc.');}
   for(const b of Object.values(B)){
     if(!reachable.has(b.id))add(N,b.id,'Bước không đến được từ khởi đầu.');
     if(!ends.some(end=>end.id===b.id||reach([b.id],'').has(end.id)))add(N,b.id,'Bước không có đường tới điểm kết thúc.');
@@ -5209,24 +5231,27 @@ function wsSwitchInit(d){
   const hid=d.querySelector('[data-f=cases]'),box=d.querySelector('#sw-cases');if(!hid||!box)return;
   const cs=JSON.parse(hid.value||'[]'),self=FL.draft?.id,dests=[['','Chọn Bước'],...Object.values(FL.B).filter(t=>t.id!==self).map(t=>[t.id,t.title])];
   wsCondUI(box,cs,{fields:FL.fields.map(f=>f.label),sync:()=>{hid.value=JSON.stringify(cs);flDirty=true},min:1,
-    foot:(c,i)=>'<div class="ws-sw-r ws-sw-go"><span>Chuyển đến Bước</span><select class="fl-in" data-dest="'+i+'">'+dests.map(([v,l])=>'<option value="'+flE(v)+'"'+(v===(c.dest||'')?' selected':'')+'>'+flE(l)+'</option>').join('')+'</select></div>',
+    foot:(c,i)=>'<div class="ws-sw-r ws-sw-go"><span class="ws-if">Thì</span><select class="fl-in" data-dest="'+i+'">'+dests.map(([v,l])=>'<option value="'+flE(v)+'"'+(v===(c.dest||'')?' selected':'')+'>'+flE(l)+'</option>').join('')+'</select></div>',
     change:(t)=>{if(t.dataset.dest!=null)cs[t.dataset.dest].dest=t.value}});
+  /* Nút thêm đặt ở góc phải tiêu đề, giống mục Danh sách dữ liệu */
+  const sec=box.closest('.fl-sec'),h=sec?.querySelector(':scope>h4');
+  if(h&&!dossierLocked()&&!sec.querySelector('.ws-fields-heading')){const w=document.createElement('div');w.className='ws-fields-heading';h.before(w);w.append(h);w.insertAdjacentHTML('beforeend','<button type="button" class="ws-plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Thêm điều kiện</span></button>');w.querySelector('button').onclick=()=>box.querySelector('#sw-add')?.click()}
 }
-function wsCondUI(box,cs,{fields:FLD,sync,min,foot,change,click}){
+function wsCondUI(box,cs,{fields:FLD,sync,min,foot,change,click,single}){
   const locked=dossierLocked();
   const opt=(a,v)=>a.map(x=>'<option'+(x===v?' selected':'')+'>'+flE(x)+'</option>').join('');
   const kindOf=label=>{const f=FL.fields.find(x=>x.label===label);if(!f)return {k:'text',ops:['Bằng','Khác','Chứa']};const t=f.type,vals=Array.isArray(f.values)?f.values:(f.sharedId?wsSharedValues(wsSharedFields().find(x=>x.id===f.sharedId)||{}):[]);if(t==='checkbox')return {k:'bool',ops:['Bằng'],vals:['Có','Không']};if(t==='multi')return {k:'list',ops:['Chứa','Khác'],vals};if(t==='single'||t==='catalog'||(vals&&vals.length&&!['text','int','number','money','date','range'].includes(t)))return {k:'list',ops:['Bằng','Khác'],vals};if(['int','number','money'].includes(t))return {k:'num',ops:['Bằng','Khác','Lớn hơn','Nhỏ hơn']};return {k:'text',ops:['Bằng','Khác','Chứa']}};
-  const valCell=(i,j,r,kd)=>{const key=i+':'+j+':v',v=r.v??'';if(kd.k==='bool')return '<select class="fl-in" data-k="'+key+'"><option value="">Chọn giá trị</option>'+opt(kd.vals,v)+'</select>';return '<input class="fl-in" data-k="'+key+'" value="'+flE(v)+'" autocomplete="off" aria-label="Giá trị" placeholder="'+(kd.k==='list'?'Chọn giá trị':'Nhập giá trị')+'"'+(kd.k==='num'?' inputmode="decimal"':'')+'>'};
-  const fixRow=r=>{const kd=kindOf(r.f);if(!kd.ops.includes(r.op))r.op=kd.ops[0];if(kd.k==='num'&&r.v!==''&&!Number.isFinite(Number(r.v)))r.v='';if(kd.k==='bool'&&r.v&&!kd.vals.includes(r.v))r.v='';delete r.o};
+  const valCell=(i,j,r,kd)=>{const key=i+':'+j+':v',v=r.v??'';if(kd.k==='bool')return '<select class="fl-in" data-k="'+key+'"><option value="">Chọn</option>'+opt(kd.vals,v)+'</select>';return '<input class="fl-in" data-k="'+key+'" value="'+flE(v)+'" autocomplete="off" aria-label="Giá trị" placeholder="'+(kd.k==='list'?'Chọn':'Nhập')+'"'+(kd.k==='num'?' inputmode="decimal"':'')+'>'};
+  const fixRow=r=>{const kd=kindOf(r.f);if(!kd.ops.includes(r.op))r.op=kd.ops[0];if(kd.k==='num'&&r.v!==''&&!Number.isFinite(Number(r.v)))r.v='';if((kd.k==='bool'||kd.k==='list')&&r.v&&Array.isArray(kd.vals)&&kd.vals.length&&!kd.vals.includes(r.v))r.v='';delete r.o};
   cs.forEach(c=>c.rows.forEach(fixRow));
   const draw=()=>{
     document.querySelectorAll('.ws-ex-pop').forEach(p=>p.remove());
-    box.innerHTML=(FLD.length?'':!min?'<p class="fl-mu">Chọn danh sách dữ liệu ở trên trước, rồi mới đặt điều kiện.</p>':'<p class="fl-mu">Mẫu chưa có danh sách dữ liệu để đặt điều kiện. <button type="button" class="fl-link" onclick="wsOpenData()">Thêm danh sách</button></p>')+cs.map((c,i)=>'<div class="ws-sw"><div class="ws-sw-h"><b>'+(min?'Điều kiện '+(i+1):'Nếu')+'</b>'+(c.rows.length>1?'<span>Thỏa</span><select class="fl-in" data-lg="'+i+'"><option value="Và"'+((c.logic||'Và')==='Và'?' selected':'')+'>tất cả các dòng</option><option value="Hoặc"'+(c.logic==='Hoặc'?' selected':'')+'>một trong các dòng</option></select>':'')+(cs.length>min&&!locked?'<button type="button" class="ws-sw-x" data-dc="'+i+'" aria-label="Xóa điều kiện '+(i+1)+'">✕</button>':'')+'</div>'
-      +c.rows.map((r,j)=>{const kd=kindOf(r.f);return '<div class="ws-sw-r"><select class="fl-in" data-k="'+i+':'+j+':f"><option value="">'+(min?'Chọn danh sách':'Chọn ô')+'</option>'+opt(FLD,r.f)+'</select><select class="fl-in" data-k="'+i+':'+j+':op">'+opt(kd.ops,r.op||kd.ops[0])+'</select><div class="ws-sw-v">'+valCell(i,j,r,kd)+'</div>'+(c.rows.length>1&&!locked?'<button type="button" class="ws-sw-x" data-dr="'+i+':'+j+'" aria-label="Xóa điều kiện">✕</button>':'')+'</div>'}).join('')
-      +(locked?'':'<button type="button" class="fl-link" data-ar="'+i+'">'+(min?'+ Thêm dòng':'+ Thêm điều kiện đi kèm')+'</button>')
+    box.innerHTML=(!min&&!cs.length&&FLD.length?'<p class="fl-mu">Chưa có điều kiện. Bấm Thêm điều kiện để thêm.</p>':'')+(FLD.length?'':!min?'<p class="fl-mu">Chọn danh sách dữ liệu ở trên trước, rồi mới đặt điều kiện.</p>':'<p class="fl-mu">Mẫu chưa có danh sách dữ liệu để đặt điều kiện. <button type="button" class="fl-link" onclick="wsOpenData()">Thêm danh sách</button></p>')+cs.map((c,i)=>'<div class="ws-sw"><div class="ws-sw-h"><b>Nếu</b>'+(c.rows.length>1?'<span>Thỏa</span><select class="fl-in" data-lg="'+i+'"><option value="Và"'+((c.logic||'Và')==='Và'?' selected':'')+'>tất cả các dòng</option><option value="Hoặc"'+(c.logic==='Hoặc'?' selected':'')+'>một trong các dòng</option></select>':'')+(cs.length>min&&!locked?'<button type="button" class="ws-sw-x" data-dc="'+i+'" aria-label="Xóa điều kiện '+(i+1)+'">✕</button>':'')+'</div>'
+      +c.rows.map((r,j)=>{const kd=kindOf(r.f);return '<div class="ws-sw-r"><select class="fl-in" title="'+flE(r.f||'')+'" data-k="'+i+':'+j+':f"><option value="">'+(min?'Chọn danh sách':'Chọn ô')+'</option>'+opt(FLD,r.f)+'</select><select class="fl-in" data-k="'+i+':'+j+':op">'+opt(kd.ops,r.op||kd.ops[0])+'</select><div class="ws-sw-v">'+valCell(i,j,r,kd)+'</div>'+(c.rows.length>1&&!locked?'<button type="button" class="ws-sw-x" data-dr="'+i+':'+j+'" aria-label="Xóa điều kiện">✕</button>':'')+'</div>'}).join('')
+      +(locked||single?'':'<button type="button" class="fl-link" data-ar="'+i+'">+ Thêm dòng</button>')
       +foot(c,i)+'</div>').join('')
-      +(locked?'':'<button type="button" class="btn btn-secondary btn-sm" id="sw-add">'+(min?'＋ Thêm điều kiện':'＋ Thêm trường hợp khác')+'</button>');
-    box.querySelectorAll('input[data-k]').forEach(inp=>{const [i,j]=inp.dataset.k.split(':'),kd=kindOf(cs[i].rows[j].f);if(kd.k==='list')wsValPop(inp,kd.vals,v=>{cs[i].rows[j].v=inp.value=v;sync()})});
+      +(locked?'':'<button type="button" class="btn btn-secondary btn-sm" id="sw-add">'+(min?'＋ Thêm điều kiện':'＋ Thêm điều kiện')+'</button>');
+    box.querySelectorAll('input[data-k]').forEach(inp=>{const [i,j]=inp.dataset.k.split(':'),kd=kindOf(cs[i].rows[j].f);if(kd.k==='list'){inp.readOnly=true;inp.classList.add('ws-pick')}if(kd.k==='list')wsValPop(inp,kd.vals,v=>{cs[i].rows[j].v=inp.value=v;sync()})});
   };
   box.onchange=box.oninput=e=>{const t=e.target;if(t.dataset.k){const [i,j,k]=t.dataset.k.split(':'),row=cs[i].rows[j];row[k]=t.value;if(k==='f'){row.v='';fixRow(row);sync();draw();return}}else if(t.dataset.lg!=null)cs[t.dataset.lg].logic=t.value;else change(t,e);sync()};
   box.onclick=e=>{const b=e.target.closest('button');if(!b)return;
@@ -5285,10 +5310,10 @@ function flDrawer(b, isNew, t) {
   const o = flOuts({ type: b.type, defOuts: b.defOuts == null ? true : b.defOuts, outDone: b.outDone, outFail: b.outFail }), outs = o ? o.map(x => x.l).join(', ') : '';
   const errs = (FL._val && b.id && FL._val.N[b.id]) || [], warns = (FL._val && b.id && FL._val.WARN[b.id]) || [];
   const hasPerson=SPEC.basic.includes(perf), first=wsFirst(b), basic=SPEC.basic.join('').replace(perf,'');
-  const body = (errs.length ? `<div class="fl-errbox"><b>⚠ Cần hoàn thiện trước khi bắt đầu dùng</b><ul>${errs.map(x => `<li>${flE(x)}</li>`).join('')}</ul></div>` : '') + (warns.length ? `<div class="fl-errbox w"><b>Lưu ý</b><ul>${warns.map(x => `<li>${flE(x)}</li>`).join('')}</ul></div>` : '') + `<div class="fl-intro t-${t.t}"><span class="wf-node-icon fl-ic">${t.i}</span><div><span>${t.d || ''}</span>${outs ? `<span class="fl-io">Kết quả: ${flE(outs)}</span>` : ''}</div></div>`
+  const body = (errs.length ? `<div class="fl-errbox"><b>Cần hoàn thiện trước khi bắt đầu dùng</b><ul>${errs.map(x => `<li>${flE(x)}</li>`).join('')}</ul></div>` : '') + (warns.length ? `<div class="fl-errbox w"><b>Lưu ý</b><ul>${warns.map(x => `<li>${flE(x)}</li>`).join('')}</ul></div>` : '') + `<div class="fl-intro t-${t.t}"><span class="wf-node-icon fl-ic">${t.i}</span><div><span>${t.d || ''}</span>${outs ? `<span class="fl-io">Kết quả: ${flE(outs)}</span>` : ''}</div></div>`
     + sec('Thông tin Bước', 'Đặt tên để mọi người nhận biết công việc trong lưu đồ.', fld('Tên Bước', inp('title', 'Ví dụ: Trưởng phòng duyệt', b.title || '').replace('data-f="title"', 'id="fl_t" maxlength="100" data-f="title"'), 1))
     + (hasPerson ? (first?'':sec('Người xử lý và thời hạn', '', perf+(SPEC.sla||''))) + '<section class="fl-sec"><div class="ws-fields-heading"><h4>Danh sách dữ liệu</h4>'+(dossierLocked()?'':'<button type="button" class="ws-plus" id="step-add" aria-haspopup="listbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Chọn danh sách</span></button>')+'</div><div class="fl-sg" id="step-fields"></div></section>' : '')
-    + (b.type==='form' ? '<section class="fl-sec"><h4>Điều kiện điền thêm</h4><div id="step-extra"></div></section>' : '')
+    + (b.type==='form' ? '<section class="fl-sec"><div class="ws-fields-heading"><h4>Điều kiện điền thêm</h4>'+(dossierLocked()?'':'<button type="button" class="ws-plus" id="extra-add"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Thêm điều kiện</span></button>')+'</div><div id="step-extra"></div></section>' : '')
     + (basic ? sec(({task:'Kết quả thực hiện',feedback:'Cách nhận góp ý',switch:'Điều kiện',wait:'Điều kiện chờ',webhook_out:'Kết nối hệ thống ngoài',auto:'Hành động tự động',end:'Kết quả cuối cùng'})[b.type]||'Cấu hình Bước', '', basic) : '')
     + (SPEC.sla&&!hasPerson&&!first ? `<details class="fl-sec fl-secd" ${!b.sla ? 'open' : ''}><summary><b>Thời hạn xử lý *</b><span class="fl-sum">${b.sla && +b.sla ? flE(b.sla) + ' giờ' : 'Chưa đặt'}</span></summary><div class="fl-sg">${SPEC.sla}</div></details>` : '')
     + (b.type!=='end' ? `<details class="fl-sec fl-secd"><summary><b>Nâng cao</b></summary><div class="fl-adv">` + acc('Số lần quay lại tối đa',(flPorts(b)||[{k:'next',l:'Đi tiếp'}]).map(o=>fld(portL(o),inp('loop_'+o.k,'Không giới hạn',b.loopLimits?.[o.k]||0,'number'))).join('')) : '')
@@ -5703,7 +5728,7 @@ function wsPrivateEdit(i){const f=FL.fields[i];if(!f)return;const vals=Array.isA
   const d=dossierModal('Sửa danh sách dữ liệu',dossierInput('pv_name','Tên danh sách dữ liệu *',f.label)+'<div class="fl-f"><label for="pv_values">Dữ liệu <small class="fl-mu">(mỗi dòng một giá trị, hoặc dán từ Excel)</small></label><textarea class="fl-in" id="pv_values" rows="7" style="height:auto" placeholder="Ví dụ: Laptop">'+flE(vals.join('\n'))+'</textarea></div><p class="fl-mu">Danh sách này chỉ dùng trong Mẫu này.</p><div id="pv_error" role="alert"></div>','<button class="btn btn-primary" id="pv_save">Lưu thay đổi</button>');
   d.querySelector('#pv_save').onclick=()=>{const name=dossierGet('pv_name'),err=d.querySelector('#pv_error'),seen=new Set(),list=[];dossierGet('pv_values').split('\n').map(s=>s.split('\t')[0].trim()).filter(Boolean).forEach(s=>{const k=flFold(s);if(!seen.has(k)){seen.add(k);list.push(s)}});
     const msg=!name?'Nhập tên danh sách.':FL.fields.some((x,j)=>j!==i&&flFold(x.label)===flFold(name))?'Mẫu đã có danh sách cùng tên.':'';if(msg){err.className='fl-errbox';err.textContent=msg;return}
-    flSnap();const old=f.label,prev=new Map((f.records||[]).map(x=>[flFold(x.name),x]));f.label=name;f.values=list;f.records=list.map(v=>prev.get(flFold(v))||{code:'',name:v,creator:'-',extra:{}});if(old!==name)FL.fields.forEach(x=>{if(x.cond&&x.cond.f===old)x.cond.f=name});
+    flSnap();const old=f.label,prev=new Map((f.records||[]).map(x=>[flFold(x.name),x]));f.label=name;f.values=list;f.records=list.map(v=>prev.get(flFold(v))||{code:'',name:v,creator:'-',extra:{}});if(old!==name){FL.fields.forEach(x=>{if(x.cond&&x.cond.f===old)x.cond.f=name});wsRelabel(FL,old,name)}
     dossierClose();flLog('Sửa danh sách “'+name+'”');flFieldsRefresh();wsRefreshTemplateFields();showToast('Đã lưu danh sách “'+name+'”.')};
   setTimeout(()=>d.querySelector('#pv_values')?.focus(),50)}
 function wsDataCatalogs(){try{return JSON.parse(localStorage.getItem('workspace-data-catalogs')||'[]')}catch{return []}}
@@ -5846,9 +5871,12 @@ function wsSetInfo(id){
     if(on===!!f.off)wsSetToggle(id); // changed: same confirm rule as the list switch
   };
 }
+/* Điều kiện lưu theo tên ô: đổi tên ô thì sửa cả dòng điều kiện ở Bước Điều kiện và Điều kiện điền thêm */
+function wsRelabel(config,old,name){for(const b of Object.values(config.B||{}))for(const c of [...(Array.isArray(b.cases)?b.cases:[]),...(b.extra||[])])for(const r of c.rows||[])if(r.f===old)r.f=name}
 function wsFieldRename(config,x,before,name){
   if(!x.sharedId||x.label!==before||before===name||config.fields.some(o=>o!==x&&flFold(o.label)===flFold(name)))return;
   for(const o of config.fields)if(o.cond?.f===before)o.cond.f=name;
+  wsRelabel(config,before,name);
   for(const b of Object.values(config.B||{}))for(const k of ['cField','target','assigneeRef'])if(b[k]===before)b[k]=name;
   for(const rule of config.info.rules||[])if(rule.condition?.field===before)rule.condition.field=name;
   x.label=name;
@@ -6244,12 +6272,23 @@ window.addEventListener('resize', flGuidePos);
 /* ===== Chạy thử: đưa một phiếu mẫu chạy qua lưu đồ, khối nào đang chạy thì sáng lên trên canvas ===== */
 function flRunSample(f) { return ['int','number','money'].includes(f.type) ? (/giá|tiền/i.test(f.label) ? 30000000 : 10) : 'Mẫu ' + f.label.toLowerCase(); }
 function flRunClose() { const bubble=document.getElementById('mbub');if(bubble)bubble.style.visibility='';if (FL.run) clearTimeout(FL.run.timer); FL.run = null; const a = document.getElementById('fl-run'); if (a) a.classList.add('hidden'); flRender(); }
+/* Ô nhập khi chạy thử theo đúng kiểu đã chọn: văn bản, số, ngày, có/không, hoặc chọn từ danh sách */
+function wsRunCtl(f,attr,cur,type){
+  const t=type||f.type,src=t?.startsWith('list:')?FL.fields.find(x=>x.id===t.slice(5)):f;
+  const own=x=>Array.isArray(x.values)?x.values:wsSharedValues(x.sharedId?wsSharedFields().find(y=>y.id===x.sharedId)||x:x);
+  const fix={checkbox:['Có','Không'],user:FUSERS,dept:FDEPTS,role:['Trưởng phòng','Phó phòng','Nhân viên','Kế toán trưởng']}[t];
+  const opts=fix||(['single','multi','catalog'].includes(t)||t?.startsWith('list:')?own(src):null);
+  const a=attr+'="'+flE(f.label)+'" aria-label="'+flE(f.label)+'"';
+  if(opts&&opts.length)return '<select class="fl-in" '+a+'><option value="">Chọn giá trị</option>'+opts.map((o,i)=>'<option'+(o===cur||(attr==='data-rf'&&!opts.includes(cur)&&!i)?' selected':'')+'>'+flE(o)+'</option>').join('')+'</select>';
+  const ty={int:'number',number:'number',money:'number',date:'date',file:'file'}[t]||'text',v=ty==='date'&&!/^\d{4}-\d{2}-\d{2}$/.test(cur||'')?'':cur??'';
+  return '<input class="fl-in" '+a+' type="'+ty+'"'+(t==='int'?' step="1"':ty==='number'?' step="any"':'')+(t==='range'?' placeholder="Từ ngày đến ngày"':'')+(ty==='file'?'':' value="'+flE(v)+'"')+' autocomplete="off">';
+}
 function flRunOpen() {
   const a = document.getElementById('fl-run'); if (!a) return; if (!FL.start.next) { showToast('Chưa chạy thử được. Quy trình chưa có Bước nào.'); return; }
   a.setAttribute('role','dialog');a.setAttribute('aria-modal','true');
   const d = document.getElementById('node-config-drawer'); if (d && !d.classList.contains('hidden')) flTryClose(); if(d && !d.classList.contains('hidden'))return; if (FL.run) clearTimeout(FL.run.timer); FL.run = null; flRender();
-  const sedit=Object.values(FL.start.perm||{}).some(p=>p.e),fs = flTicketFields(FL).filter(f => !f.cond&&(!sedit||FL.start.perm?.[f.id]?.e));
-  a.innerHTML = `<div class="fl-dh"><div class="fl-dt"><small>Chạy thử</small><b>Nhập dữ liệu mẫu</b></div><button class="fl-x" onclick="flRunClose()" aria-label="Đóng">✕</button></div><div class="fl-db"><p class="fl-mu">Phiếu thử chạy qua lưu đồ này, không lưu vào danh sách phiếu thật. Bước đang chạy sẽ sáng lên.</p>${Object.keys((FL._val || {}).N || {}).length ? `<div class="fl-errbox"><b>⚠ Lưu đồ đang có ${Object.keys(FL._val.N).length} Bước lỗi</b><ul>${Object.keys(FL._val.N).map(id => `<li>“${flE(FL.B[id] ? FL.B[id].title : id === 'start' ? 'Bước khởi đầu' : id)}”: ${flE(FL._val.N[id][0])}</li>`).join('')}</ul><span>Chạy thử sẽ dừng tại Bước lỗi đầu tiên mà phiếu đi qua.</span></div>` : ''}${fs.map(f => `<div class="fl-f"><label>${flE(f.label)}</label>${(f.type === 'catalog'||f.type==='single'||(f.sharedId&&Array.isArray(f.values))) ? `<select class="fl-in" data-rf="${flE(f.label)}" aria-label="${flE(f.label)}">${dossierOptions([['','Chọn giá trị'],...wsSharedValues(f.sharedId?wsSharedFields().find(x=>x.id===f.sharedId)||f:f).map(v=>[v,v])],f.defaultValue||'')}</select>` : `<input class="fl-in" data-rf="${flE(f.label)}" type="${f.type === 'int' ? 'number' : 'text'}" value="${flE(f.defaultValue||flRunSample(f))}" autocomplete="off">`}</div>`).join('') || '<p class="fl-mu">Dịch vụ chưa có danh sách dữ liệu. Phiếu thử sẽ chạy với dữ liệu trống.</p>'}</div><div class="fl-df"><button class="btn btn-secondary" onclick="flRunClose()">Đóng</button><button class="btn btn-primary" onclick="flRunStart()">▶ Chạy</button></div>`;
+  const sedit=Object.values(FL.start.perm||{}).some(p=>p.e),later=new Set(Object.values(FL.B).flatMap(x=>(x.extra||[]).flatMap(c=>c.ids||[]))),fs = flTicketFields(FL).filter(f => !f.cond&&!later.has(f.id)&&(!sedit||FL.start.perm?.[f.id]?.e));
+  a.innerHTML = `<div class="fl-dh"><div class="fl-dt"><small>Chạy thử</small><b>Nhập dữ liệu mẫu</b></div><button class="fl-x" onclick="flRunClose()" aria-label="Đóng">✕</button></div><div class="fl-db"><p class="fl-mu">Phiếu thử chạy qua lưu đồ này, không lưu vào danh sách phiếu thật. Bước đang chạy sẽ sáng lên.</p>${Object.keys((FL._val || {}).N || {}).length ? `<div class="fl-errbox"><b>⚠ Lưu đồ đang có ${Object.keys(FL._val.N).length} Bước lỗi</b><ul>${Object.keys(FL._val.N).map(id => `<li>“${flE(FL.B[id] ? FL.B[id].title : id === 'start' ? 'Bước khởi đầu' : id)}”: ${flE(FL._val.N[id][0])}</li>`).join('')}</ul><span>Chạy thử sẽ dừng tại Bước lỗi đầu tiên mà phiếu đi qua.</span></div>` : ''}${fs.map(f => `<div class="fl-f"><label>${flE(f.label)}</label>${wsRunCtl(f,'data-rf',f.defaultValue||flRunSample(f),sedit?FL.start.perm?.[f.id]?.t:'')}</div>`).join('') || '<p class="fl-mu">Dịch vụ chưa có danh sách dữ liệu. Phiếu thử sẽ chạy với dữ liệu trống.</p>'}</div><div class="fl-df"><button class="btn btn-secondary" onclick="flRunClose()">Đóng</button><button class="btn btn-primary" onclick="flRunStart()">▶ Chạy</button></div>`;
   const bubble=document.getElementById('mbub');if(bubble)bubble.style.visibility='hidden';
   a.classList.remove('hidden');
   a.querySelector('[data-rf],.fl-df .btn-primary')?.focus();
@@ -6265,7 +6304,9 @@ function flRunStart() {
   document.querySelectorAll('#fl-run .ws-inline-error').forEach(el=>el.remove());
   for(const input of document.querySelectorAll('#fl-run [data-rf]')){input.removeAttribute('aria-invalid');input.removeAttribute('aria-describedby')}
   const data = Object.create(null); document.querySelectorAll('#fl-run [data-rf]').forEach(i => { const v = i.value.trim(); if (v !== '') data[i.dataset.rf] = i.type === 'number' ? Number(v) : v; });
+  const shown=new Set([...document.querySelectorAll('#fl-run [data-rf]')].map(i=>i.dataset.rf));/* ô điền ở Bước sau (điền thêm) kiểm ở Bước đó, không chặn lúc bắt đầu */
   for(const f of flTicketFields(FL)){
+    if(!shown.has(f.label))continue;
     if(f.cond&&flCmp(f.cond.op,data[f.cond.f],f.cond.v)!==true)continue;
     if(flEmpty(data[f.label])&&f.defaultValue)data[f.label]=['int','money','number'].includes(f.type)?Number(f.defaultValue):f.defaultValue;
     const val=data[f.label];
@@ -6316,25 +6357,41 @@ function wsValPop(inp,items,pick){
   inp.onfocus=inp.onclick=()=>open(true);inp.addEventListener('input',()=>open());inp.onblur=close;inp.onkeydown=e=>{if(e.key==='Escape'&&pop){e.stopPropagation();close()}};
 }
 function wsExtraUI(){
-  const box=document.getElementById('step-extra');if(!box||!FL.draft?.extra)return;const L=FL.draft.extra,F=FL.fields.filter(f=>FL.draft.perm?.[f.id]?.v!==false),off=dossierLocked()?' disabled':'';
-  L.forEach(c=>{c.rows.forEach(r=>{if(r.f&&!F.some(x=>x.label===r.f))r.f=''});c.ids=c.ids.filter(id=>F.some(x=>x.id===id&&!c.rows.some(r=>r.f===x.label)))});
-  wsCondUI(box,L,{fields:F.map(x=>x.label),sync:()=>{flDirty=true},min:0,
-    foot:c=>'<div class="ws-then"><b class="ws-if">Thì hiện thêm</b>'+F.filter(x=>c.ids.includes(x.id)).map(x=>'<div class="ws-then-row"><span>'+flE(x.label)+'</span><button type="button" class="ws-sw-x" data-unpick="'+flE(x.id)+'" aria-label="Bỏ '+flE(x.label)+'"'+off+'>✕</button></div>').join('')+(off?'':wsThenSelect(c,L.indexOf(c)))+'</div>',
-    change:(t,e)=>{if(t.dataset.then==null||e.type!=='change'||!t.value)return;const c=L[t.dataset.then];if(t.value==='__new')wsThenModal(c);else wsThenAdd(c,t.value)},
-    click:b=>{if(b.dataset.new!=null){wsThenModal(L[b.dataset.new]);return false}
-      if(b.dataset.unpick==null)return false;const c=L[[...box.querySelectorAll('.ws-sw')].indexOf(b.closest('.ws-sw'))];c.ids=c.ids.filter(x=>x!==b.dataset.unpick);return true}});
+  const box=document.getElementById('step-extra');if(!box||!FL.draft?.extra)return;const L=FL.draft.extra,F=FL.fields.filter(f=>FL.draft.perm?.[f.id]?.v!==false),off=dossierLocked()?' disabled':'',hb=document.getElementById('extra-add');if(hb){hb.disabled=!F.length;hb.onclick=()=>box.querySelector('#sw-add')?.click()}
+  L.forEach(c=>{c.rows.forEach(r=>{if(r.f&&!F.some(x=>x.label===r.f)){r.f='';r.v=''}});c.ids=c.ids.filter(id=>F.some(x=>x.id===id&&!c.rows.some(r=>r.f===x.label)))});
+  wsCondUI(box,L,{fields:F.map(x=>x.label),sync:()=>{flDirty=true},min:0,single:true,
+    foot:c=>'<div class="ws-then"><b class="ws-if">Thì</b>'+F.filter(x=>c.ids.includes(x.id)).map(x=>{const p=FL.draft.perm?.[x.id],ro=['formula','readonly'].includes(x.type)||off;return '<div class="ws-then-r">'+(off?'<span title="'+flE(x.label)+'">'+flE(x.label)+'</span>':'<button type="button" class="ws-then-n" data-pick="'+L.indexOf(c)+'" data-swap="'+flE(x.id)+'" title="Đổi ô khác">'+flE(x.label)+'</button>')+(ro?'<small class="ws-ty">'+flE(wsKind(x))+'</small>':'<select class="fl-in ws-ftype" data-ftype="'+flE(x.id)+'" aria-label="Kiểu nhập của '+flE(x.label)+'">'+dossierTypes(p?.t||x.type).map(t=>'<option value="'+t[0]+'"'+(t[0]===(p?.t||x.type)?' selected':'')+'>'+t[1]+'</option>').join('')+wsListTypes(x,p?.t)+'</select>')+(off?'':'<button type="button" class="ws-rm" data-unpick="'+flE(x.id)+'" data-ci="'+L.indexOf(c)+'" aria-label="Bỏ '+flE(x.label)+'">✕</button>')+'</div>'}).join('')+(off?'':c.ids.length?'<button type="button" class="fl-link" data-pick="'+L.indexOf(c)+'">＋ Thêm ô</button>':'<button type="button" class="fl-in ws-pickbtn" data-pick="'+L.indexOf(c)+'"><span>Chọn ô cần điền thêm</span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>')+'</div>',
+    change:t=>{if(t.dataset.ftype==null)return;(FL.draft.perm||(FL.draft.perm={}))[t.dataset.ftype]={...(FL.draft.perm[t.dataset.ftype]||{v:true,e:true}),t:t.value};flDirty=true;wsStepRefresh()},
+    click:b=>{if(b.dataset.pick!=null){wsThenPick(b,L[b.dataset.pick],b.dataset.swap);return false}
+      if(b.dataset.unpick==null)return false;const c=L[b.dataset.ci];c.ids=c.ids.filter(x=>x!==b.dataset.unpick);return true}});
 }
 /* Ô "Thì": một popup cho cả ô mới và ô lấy từ danh sách; chọn xong tự thêm vào Danh sách dữ liệu của Bước */
-function wsThenSelect(c,i){
-  const mine=FL.fields.filter(x=>!c.rows.some(r=>r.f===x.label)&&!c.ids.includes(x.id)),lib=wsSharedLists().filter(l=>!FL.fields.some(x=>x.sharedId===l.id||flFold(x.label)===flFold(l.label)));
-  const opt=(v,t)=>'<option value="'+flE(v)+'">'+flE(t)+'</option>',grp=(t,a)=>a.length?'<optgroup label="'+t+'">'+a.join('')+'</optgroup>':'';
-  return '<select class="fl-in" data-then="'+i+'" aria-label="Chọn ô cần điền thêm"><option value="">Chọn ô cần điền thêm</option>'+grp('Ô của Mẫu',mine.map(x=>opt(x.id,x.label)))+grp('Dữ liệu dùng chung',lib.map(l=>opt('shared:'+l.id,l.label)))+'<option value="__new">＋ Tạo ô mới…</option></select>';
+function wsThenPick(btn,c,swap){
+  const o=document.getElementById('ws-fp-pop');if(o){o.remove();return}
+  const pop=document.createElement('div'),r=btn.getBoundingClientRect(),w=300;pop.id='ws-fp-pop';pop.style.cssText='left:'+Math.max(8,r.right-w)+'px;top:'+Math.max(8,Math.min(r.bottom+4,innerHeight-330))+'px;width:'+w+'px';
+  pop.innerHTML='<div class="ws-fp-top"><input type="search" placeholder="Tìm danh sách" aria-label="Tìm danh sách"><button type="button" class="ws-plus" aria-label="Tạo ô mới" title="Tạo ô mới"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div><div class="ws-fp-list"></div>';
+  const pl=pop.querySelector('.ws-fp-list'),box=pop.querySelector('input');
+  const draw=()=>{const q=flFold(box.value.trim()),ok=f=>flFold(f.label).includes(q)&&!c.rows.some(r=>r.f===f.label),
+    row=(f,at,sh)=>'<button type="button" '+at+'><i class="ws-x'+(sh?' sh':'')+'">{x}</i><span>'+flE(f.label)+'</span><small>'+flE(wsKind(f))+'</small>'+(c.ids.includes(f.id)?'<em class="ws-ck">✓</em>':'')+'</button>',
+    mine=FL.fields.filter(f=>!f.sharedId&&ok(f)),own=FL.fields.filter(f=>f.sharedId&&ok(f)),lib=wsSharedLists().filter(l=>!FL.fields.some(x=>x.sharedId===l.id||flFold(x.label)===flFold(l.label))&&ok(l));
+    const sh=own.map(f=>row(f,'data-id="'+flE(f.id)+'"',1)).join('')+lib.map(l=>row(l,'data-sid="'+flE(l.id)+'"',1)).join('');
+    pl.innerHTML=(mine.length?'<h5>Danh sách riêng của Mẫu</h5>'+mine.map(f=>row(f,'data-id="'+flE(f.id)+'"')).join(''):'')+(sh?'<h5>Danh sách chung</h5>'+sh:'')||'<p>Không có danh sách phù hợp</p>'};
+  draw();box.oninput=draw;
+  pl.onclick=ev=>{const b=ev.target.closest('button');if(!b)return;pop.remove();
+    if(swap)c.ids=c.ids.filter(x=>x!==swap);
+    if(b.dataset.sid)wsThenAdd(c,'shared:'+b.dataset.sid);
+    else if(c.ids.includes(b.dataset.id)){c.ids=c.ids.filter(x=>x!==b.dataset.id);flDirty=true;wsExtraUI()}
+    else wsThenAdd(c,b.dataset.id)};
+  pop.querySelector('.ws-plus').onclick=()=>{pop.remove();wsThenModal(c)};
+  document.body.append(pop);box.focus();
+  const off=ev=>{if(!pop.contains(ev.target)&&!btn.contains(ev.target)){pop.remove();document.removeEventListener('pointerdown',off,true)}};document.addEventListener('pointerdown',off,true);
+  pop.addEventListener('keydown',ev=>{if(ev.key==='Escape'){pop.remove();btn.focus()}});
 }
 function wsThenModal(c){
   const mine=FL.fields.filter(x=>!c.rows.some(r=>r.f===x.label)&&!c.ids.includes(x.id)),lib=wsSharedLists().filter(l=>!FL.fields.some(x=>x.sharedId===l.id||flFold(x.label)===flFold(l.label)));
   const opt=(v,t)=>'<option value="'+flE(v)+'">'+flE(t)+'</option>',grp=(t,a)=>a.length?'<optgroup label="'+t+'">'+a.join('')+'</optgroup>':'';
   const kinds=dossierTypes('text').filter(t=>t[0]!=='single').map(t=>opt(t[0],t[1])).join('')+grp('Chọn từ danh sách',lib.map(l=>opt('shared:'+l.id,l.label)));
-  const d=dossierModal('Thêm ô cần điền',''+'<div id="then_new"><div class="fl-f"><label for="then_name">Tên ô *</label><input class="fl-in" id="then_name" maxlength="100" placeholder="Ví dụ: Tên phần mềm" autocomplete="off"></div><div class="fl-f"><label for="then_kind">Người dùng nhập kiểu gì</label><select class="fl-in" id="then_kind">'+kinds+'</select></div></div>','<button class="btn btn-primary" id="then_ok">Thêm</button>');
+  const d=dossierModal('Thêm ô cần điền',''+'<div id="then_new"><div class="fl-f"><label for="then_name">Tên ô *</label><input class="fl-in" id="then_name" maxlength="100" placeholder="Ví dụ: Tên phần mềm" autocomplete="off"></div><div class="fl-f"><label for="then_kind">Kiểu dữ liệu</label><select class="fl-in" id="then_kind">'+kinds+'</select></div></div>','<button class="btn btn-primary" id="then_ok">Thêm</button>');
   const old=null;
   const kind=d.querySelector('#then_kind'),name=d.querySelector('#then_name');kind.onchange=()=>{if(kind.value.startsWith('shared:')&&!name.value)name.value=kind.selectedOptions[0].text};
   d.querySelector('#then_ok').onclick=()=>{
@@ -6359,17 +6416,23 @@ document.addEventListener('input',e=>{if(e.target.closest?.('#fl-run'))wsExtraSy
 const wsRunEditable=(b,F)=>flTicketFields(F||FL).filter(f=>b.perm?.[f.id]?.e&&!['formula','readonly'].includes(f.type));
 function wsRunForm(b){
   const ed=wsRunEditable(b),t=FL.run.t;
-  const lv=f=>Array.isArray(f.values)?f.values:(f.sharedId?wsSharedValues(wsSharedFields().find(x=>x.id===f.sharedId)||{}):[]);
-  const inp0=f=>{const opts=f.type==='checkbox'?['Có','Không']:(['single','multi','catalog'].includes(f.type)||lv(f).length)&&!['text','int','number','money','date','range'].includes(f.type)?lv(f):null;if(!opts)return null;const cur=t.data[f.label]??'';return `<div class="fl-f"><label>${flE(f.label)}${f.req?' *':''}</label><select class="fl-in" data-rs="${flE(f.label)}"><option value="">Chọn</option>${opts.map(o=>`<option${o===cur?' selected':''}>${flE(o)}</option>`).join('')}</select></div>`};
-  const inp=f=>`<div class="fl-f"><label>${flE(f.label)}${f.req?' *':''}</label><input class="fl-in" data-rs="${flE(f.label)}" type="${['int','money','number'].includes(f.type)?'number':'text'}" value="${flE(t.data[f.label]??'')}" autocomplete="off"></div>`;
-  const draw=f=>{const k=b.perm?.[f.id]?.t,src=k?.startsWith('list:')&&FL.fields.find(x=>x.id===k.slice(5));const g=src?{...f,type:'single',values:src.values||[],sharedId:undefined}:f;return inp0(g)||inp(g)};
+  const draw=f=>'<div class="fl-f"><label>'+flE(f.label)+(f.req?' *':'')+'</label>'+wsRunCtl(f,'data-rs',t.data[f.label],b.perm?.[f.id]?.t)+'</div>';
   const more=new Set((b.extra||[]).flatMap(c=>c.ids)),base=ed.filter(f=>!more.has(f.id)),seen=new Set();
   const extra=(b.extra||[]).map((c,i)=>'<div data-when="'+i+'" data-b="'+flE(b.id)+'" hidden>'+FL.fields.filter(f=>c.ids.includes(f.id)&&!seen.has(f.id)&&seen.add(f.id)).map(draw).join('')+'</div>').join('');
   if(extra)setTimeout(wsExtraSync);
   return base.length||extra?base.map(draw).join('')+extra:'<small class="fl-mu">Bước này chưa có trường nào được sửa. Mở Bước, thêm trường ở mục Danh sách dữ liệu.</small>';
 }
+/* Duyệt một người: Đồng ý hỏi người theo dõi (không bắt buộc); Từ chối và Trả lại bắt buộc có lý do, giống Duyệt nhiều người */
+function wsRunAsk(idx,key){
+  const up=d=>{const o=d.closest('.modal-overlay');if(o)o.style.zIndex=2000;return d};
+  const t=FL.run.t,token=t.tokens[idx],b=FL.B[token.b],go=extra=>{if(FL.run?.t!==t||t.tokens[idx]!==token)return;t.hist.push({at:Date.now(),block:b.title,act:key,...extra});flRunStep(t,idx,key);flRunPlay()};
+  if(key==='ok'){const d=up(dossierModal(b.outOk||'Đồng ý','<div class="fl-f"><label>Người theo dõi</label>'+flChips('review_fol',[],'Gõ @ để chọn người')+'</div>','<button class="btn btn-primary" id="review_ok_save">Xác nhận</button>'));d.querySelector('#review_ok_save').onclick=()=>{const followers=flChipList('review_fol');flAtClose();dossierClose();go({followers})};return}
+  const d=up(dossierModal(key==='rej'?'Từ chối':'Trả lại',dossierInput('review_reason','Lý do *','')+'<div id="review_reason_error" role="alert"></div>','<button class="btn btn-primary" id="review_reason_save">Xác nhận</button>'));
+  d.querySelector('#review_reason_save').onclick=()=>{const reason=dossierGet('review_reason');if(!reason){d.querySelector('#review_reason_error').textContent='Nhập lý do.';d.querySelector('#review_reason').focus();return}dossierClose();go({reason})};
+}
 function flRunAct(idx, key) {
   const t=FL.run.t,b=FL.B[t.tokens[idx]?.b];
+  if(b?.type==='approval'&&!b.reviewOrder&&['ok','rej','more'].includes(key))return wsRunAsk(idx,key);
   if(b?.type==='form'){
     const box=[...document.querySelectorAll('#fl-run [data-rs]')].filter(el=>!el.closest('[data-when][hidden]'));
     for(const el of box){const f=FL.fields.find(x=>x.label===el.dataset.rs),v=el.value.trim();if(f?.req&&v===''){showToast('Nhập trường bắt buộc: '+f.label);el.focus();return}}
