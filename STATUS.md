@@ -28,3 +28,10 @@
 
 - Canvas nền `#E6EEED` dùng style bảng Chuyên mục đã có trong Workspace, bắt đầu với ô tiêu đề `Tên` và nút `+` liền cạnh để thêm cột. Bấm vào ô bất kỳ để sửa trực tiếp. `Thêm hàng` tạo dòng nhập mới. Dữ liệu tự lưu khi rời ô hoặc nhấn Enter. Dữ liệu danh mục lưu cùng nguồn mà Mẫu sử dụng.
 - Browser MCP đã kiểm tạo bảng trống, thêm cột, nhập và lưu hàng, tải lại, kiểm tra tên trùng và thao tác trên mobile.
+
+### Duyệt song song · BRD v8 F08 · 2026-12-08
+
+- Đã mở lại cấu hình Duyệt tuần tự/song song và thêm kiểm tra chung cho số người nguyên hoặc tỷ lệ lớn hơn 0 đến 100%. Tỷ lệ làm tròn lên theo danh sách người duyệt thực tế. Cấu hình cũ gồm người duyệt dạng đối tượng và ngưỡng dạng `60%` vẫn đọc được.
+- Chạy thử hiển thị tiến độ đồng ý, đi tiếp khi đủ ngưỡng và yêu cầu lý do khi từ chối hoặc trả lại theo F22. Trả lại đi về Bước đã chọn hoặc chuyển Phiếu sang Cần bổ sung nếu trả về người tạo.
+- Đã kiểm Browser MCP bằng phiên Chrome riêng ở 1440 × 900 và kiểm độ rộng ô ngưỡng ở 390 × 844. Đã thử lưu/tải lại, dữ liệu cũ, chờ và đủ ngưỡng, từ chối và hai đích trả lại. [Prototype](http://127.0.0.1:8765/index.html#/studio) · [Cấu hình](prototype/f08-cau-hinh.png) · [Mô phỏng](prototype/f08-mo-phong.png).
+- Điều kiện Điền thông tin đang chờ chủ sở hữu xác định tác dụng.
