@@ -4354,7 +4354,7 @@ try{const categories=JSON.parse(localStorage.getItem('workspace-template-categor
 DOSSIER_CATEGORIES.sort((a,b)=>a.localeCompare(b,'vi'));
 const DOSSIER_ASSIGNEES = ['','Quản lý trực tiếp','Trưởng phòng','Người cố định'];
 /* US_12 AC10: các cách xác định người thực hiện của Bước Điền thông tin (giá trị giữ tên cũ để Mẫu cũ vẫn đọc được) */
-const WS_FORM_WHO=[['Người đã xử lý Bước N','Người ở Bước trước (mặc định)'],['Do Bước trước chọn','Bước trước chọn'],['Quản lý trực tiếp','Quản lý trực tiếp'],['Trưởng phòng','Trưởng phòng'],['Giám đốc khối','Giám đốc khối'],['Người cố định','Người cố định']];
+const WS_FORM_WHO=[['Người đã xử lý Bước N','Người ở Bước trước'],['Do Bước trước chọn','Bước trước chọn'],['Quản lý trực tiếp','Quản lý trực tiếp'],['Trưởng phòng','Trưởng phòng'],['Giám đốc khối','Giám đốc khối'],['Người cố định','Người cố định']];
 const DOSSIER_MODES = ['Một người đủ','Tất cả phải duyệt','Tỷ lệ hoặc số lượng','Tuần tự','Ai nhận trước xử lý'];
 const DOSSIER_EVENTS = ['Phiếu được gửi','Bước bắt đầu','Bước hoàn thành','Bước bị từ chối','Bước bị trả lại','Bước quá hạn SLA','Phiếu Hoàn tất','Phiếu Hủy','Trường đổi giá trị','Đến thời điểm cấu hình'];
 Object.assign(FT,{form:{...FT.form,l:'Điền thông tin'},approval:{...FT.approval,l:'Duyệt'},task:{...FT.task,l:'Ghi nhận'},switch:{...FT.switch,l:'Điều kiện'},auto:{...FT.auto,l:'Tự động',i:'🔄'},webhook_out:{...FT.webhook_out,l:'Gọi API'},webhook_in:{...FT.webhook_in,l:'Nhận từ hệ thống ngoài'},feedback:{l:'Góp ý',i:'📋',t:'info',perf:1},wait:{l:'Chờ',i:'🔗',t:'info'}});
@@ -5458,7 +5458,7 @@ function flDrawer(b, isNew, t) {
   const sec = (title, hint, inner) => `<section class="fl-sec"><h4>${title}</h4><div class="fl-sg">${inner}</div></section>`;
   const mu = x => '';
   const portL = p => (flPorts(b)||[]).length>1 ? 'Nếu '+p.l : 'Bước tiếp theo';
-  const legacyPerf = fld(b.type==='form'?'Người thực hiện':'Giao cho',b.type==='form'?sel('assignee',WS_FORM_WHO.concat(!b.assignee||WS_FORM_WHO.some(x=>x[0]===b.assignee)?[]:[[b.assignee,b.assignee+' (không còn trong tài liệu)']]),'Người đã xử lý Bước N'):sel('assignee',DOSSIER_ASSIGNEES),1)
+  const legacyPerf = fld(b.type==='form'?'Người thực hiện':'Giao cho',b.type==='form'?sel('assignee',WS_FORM_WHO.concat(!b.assignee||WS_FORM_WHO.some(x=>x[0]===b.assignee)?[]:[[b.assignee,b.assignee]]),'Người đã xử lý Bước N'):sel('assignee',DOSSIER_ASSIGNEES),1)
     + fld('Người xử lý cụ thể',inp('assigneeRef','Ví dụ: Nhóm mua sắm'))
 
     + (b.type==='form'?'<div class="fl-f"><label>Dự phòng</label><small class="fl-mu">Không xác định được người thực hiện thì chuyển lên cấp trên kế tiếp, rồi đến nhóm Admin. Không tắt được.</small></div>':'');
