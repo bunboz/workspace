@@ -5387,7 +5387,7 @@ function wsDrawerTabs(d){
   if(who){const g=who.querySelector('.fl-sg');
     if(sla){[...sla.querySelector('.fl-sg').children].forEach(f=>{if(/^(Nhắc lần|Người nhận khi quá hạn|Nhóm nhận thêm)/.test(f.textContent.trim()))box.append(f);else g.append(f)});sla.remove()}
     [...who.querySelectorAll('.fl-f')].filter(f=>/^Dự phòng/.test(f.textContent.trim())).forEach(f=>f.remove());
-    who.querySelector('h4').childNodes[0].textContent='Người thực hiện và hạn xử lý'}
+    who.querySelector('h4').childNodes[0].textContent='Người thực hiện và thời hạn'}
   more.open=!!(FL.draft?.extra?.length||FL.draft?.runIfOn||FL.B[FL.draft?.id]?.runIfOn);
   {const ad=by('Tùy chọn khác');ad?.querySelectorAll('details.fl-acc').forEach(d=>{const f=d.querySelectorAll('.fl-f'),n=d.querySelector('summary span')?.textContent.trim();if(f.length===1&&n){const l=f[0].querySelector('label'),i=f[0].querySelector('input,select');if(l)l.textContent=n;if(i)i.setAttribute('aria-label',n);d.replaceWith(f[0])}})}
   const adv=by('Tùy chọn khác');if(adv&&box.children.length){const t=adv.querySelector('.fl-sg')||adv;[...box.children].forEach(c=>c.classList.add('ws-stack'));t.append(...box.children)}else if(box.children.length)body.append(more);
@@ -5458,7 +5458,7 @@ function flDrawer(b, isNew, t) {
   const sec = (title, hint, inner) => `<section class="fl-sec"><h4>${title}</h4><div class="fl-sg">${inner}</div></section>`;
   const mu = x => '';
   const portL = p => (flPorts(b)||[]).length>1 ? 'Nếu '+p.l : 'Bước tiếp theo';
-  const legacyPerf = fld(b.type==='form'?'Người thực hiện':'Giao cho',b.type==='form'?sel('assignee',WS_FORM_WHO.concat(!b.assignee||WS_FORM_WHO.some(x=>x[0]===b.assignee)?[]:[[b.assignee,b.assignee]]),'Người đã xử lý Bước N'):sel('assignee',DOSSIER_ASSIGNEES),1)
+  const legacyPerf = fld('Giao cho',b.type==='form'?sel('assignee',WS_FORM_WHO.concat(!b.assignee||WS_FORM_WHO.some(x=>x[0]===b.assignee)?[]:[[b.assignee,b.assignee]]),'Người đã xử lý Bước N'):sel('assignee',DOSSIER_ASSIGNEES),1)
     + fld('Người xử lý cụ thể',inp('assigneeRef','Ví dụ: Nhóm mua sắm'))
 
     + (b.type==='form'?'<div class="fl-f"><label>Dự phòng</label><small class="fl-mu">Không xác định được người thực hiện thì chuyển lên cấp trên kế tiếp, rồi đến nhóm Admin. Không tắt được.</small></div>':'');
@@ -5468,7 +5468,7 @@ function flDrawer(b, isNew, t) {
     + mu('Ví dụ: 8 giờ là một ngày làm việc. Hệ thống tự nhắc khi gần đến hạn.')
     + mu('Hệ thống nhắc khi đã dùng 50% và 80% thời gian; quá hạn báo người xử lý và quản lý trực tiếp.');
   /* US_12 AC12: kỳ vọng số + giờ/ngày, hai mốc nhắc, người nhận khi quá hạn */
-  const slaForm = () => fld('Kỳ vọng (SLA, giờ)',inp('slaN','Số giờ, ví dụ: 24',b.sla>0?b.sla:24,'number'),1)
+  const slaForm = () => fld('Thời hạn (giờ)',inp('slaN','Số giờ, ví dụ: 24',b.sla>0?b.sla:24,'number'),1)
     + fld('Nhắc lần 1 (% thời gian đã dùng)',inp('warnFirst','50',50,'number'))
     + fld('Nhắc lần 2 (%, không bắt buộc)',inp('warnSecond','80',80,'number'))
     + fld('Người nhận khi quá hạn',sel('overdueTo',['Người thực hiện và quản lý trực tiếp','Người thực hiện, quản lý trực tiếp và thêm nhóm'],'Người thực hiện và quản lý trực tiếp')+'<div class="fl-f" id="overdue-grp" '+(String(b.overdueTo||'').includes('thêm nhóm')?'':'hidden')+'><label>Nhóm nhận thêm</label>'+sel('overdueGroup',[['','Chọn nhóm'],...['Nhóm mua sắm','Nhóm IT','Nhóm nhân sự','Nhóm quản lý'].map(x=>[x,x])],'')+'</div>');
