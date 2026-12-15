@@ -5874,7 +5874,7 @@ function flFieldModal(i, scope) { if(!dossierCanEdit())return;
    mr.closest('label').before(box);mr.closest('label').style.display='none';rc.closest('label').style.display='none';box.after(rcb);
    const rm=box.querySelector('select');rm.value=mr.checked?'yes':'no';
    const up=()=>{mr.checked=rm.value==='yes';rc.checked=rm.value==='cond';rcb.style.display=rc.checked?'flex':'none'};rm.onchange=up;up()}
-  if(!mfPrev().length&&!f?.cond){const c=document.getElementById('mf_c');c.disabled=true;c.title='Chưa có trường nào đứng trước';const h=document.createElement('small');h.className='fl-mu';h.style.margin='-4px 0 0';h.textContent='Chưa bật được: chưa có trường nào đứng trước để làm điều kiện.';c.closest('label').after(h)}
+  if(!mfPrev().length&&!f?.cond){const c=document.getElementById('mf_c'),h=document.createElement('small');h.className='fl-mu';h.style.margin='-4px 0 0';h.hidden=true;h.textContent='Chưa có trường nào đứng trước để làm điều kiện. Thêm trường trước, hoặc tắt điều kiện này.';c.closest('label').after(h);c.addEventListener('change',()=>{h.hidden=!c.checked})}
   {const T=document.getElementById('mf_t'),TC=()=>document.getElementById('mf_typeconfig'),KS=['Văn bản','Văn bản đoạn','Văn bản định dạng'],V=document.createElement('select');V.className='fl-in';V.id='mf_tv';
    V.innerHTML=T.innerHTML.replace(/ selected(="[^"]*")?/g,'').replace(/<option value="text">[^<]*<\/option>/,KS.map(k=>'<option value="text|'+k+'">'+k+'</option>').join(''));
    const hide=()=>{const tcw=TC()?.closest('.fl-f');if(tcw)tcw.style.setProperty('display',T.value==='text'?'none':'','important')};
