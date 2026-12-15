@@ -138,3 +138,8 @@
 .rf-nd .react-flow__handle:not(.rf-hon):hover { background: var(--primary); color: #fff }
 /* vùng rê chuột của chấm nối rộng hơn hình chấm (vô hình) */
 .rf-nd .react-flow__handle::before { content: ''; position: absolute; inset: -14px; border-radius: 50% }
+
+/* dấu ! nằm ngay cạnh tên trong hình thoi */
+.rf-dm .rf-dt { display: flex; align-items: center; justify-content: center; -webkit-line-clamp: unset }
+.rf-dm .rf-dt > span { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; text-align: center }
+.rf-dm .rf-dbd { position: static; display: inline-flex; vertical-align: -3px; margin-left: 4px; font-style: normal; width: 16px; height: 16px }

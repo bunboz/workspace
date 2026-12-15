@@ -46,7 +46,7 @@ function ProtoNode({ id, data: d, selected }) {
       <div className={cls + ' rf-dia'} style={{ '--c': d.color }} title={d.bad || (d.orphan ? 'Chưa có dây nối vào Bước này' : undefined)}>
         {sides()}
         {!readOnly && <div className="rf-tb nodrag nopan"><button aria-label="Thao tác trên Bước" title="Thao tác" onClick={(e) => { e.stopPropagation(); host.onMenu?.(id, e.clientX, e.clientY) }}>⋯</button></div>}
-        <div className="rf-dm"><svg viewBox="0 0 160 160"><polygon points="80,3 157,80 80,157 3,80" /></svg><span className="rf-dt" title={d.title}>{d.title}</span>{d.bad && <span className="rf-bd rf-dbd">!</span>}</div>
+        <div className="rf-dm"><svg viewBox="0 0 160 160"><polygon points="80,3 157,80 80,157 3,80" /></svg><span className="rf-dt" title={d.title}><span>{d.title}{d.bad && <i className="rf-bd rf-dbd">!</i>}</span></span></div>
       </div>
     )
   }
