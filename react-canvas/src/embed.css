@@ -72,3 +72,21 @@
 .rf-note textarea{display:block;width:100%;height:80px;box-sizing:border-box;resize:both;border:0;background:none;padding:6px 10px;font:13px/1.5 Inter,sans-serif;color:#262727;outline:0}
 .rf-note button{position:absolute;top:0;right:2px;width:18px;height:18px;border:0;border-radius:4px;background:none;color:#8a7a2a;cursor:pointer;font-size:11px;padding:0;display:none}
 .rf-note:hover button{display:block}
+
+/* Điều kiện: hình thoi, các nhánh là danh sách chip bên phải */
+.rf-dia { width: auto; background: none; border: 0; box-shadow: none; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 0 14px; width: 250px; min-height: 150px }
+.rf-dia.sel .rf-dm polygon { stroke-width: 3 }
+.rf-dm { position: relative; width: 120px; height: 120px; flex: none }
+.rf-dm svg { width: 120px; height: 120px; display: block; filter: drop-shadow(0 1px 3px #10182826) }
+.rf-dm polygon { fill: #fff; stroke: var(--c); stroke-width: 2 }
+.rf-dm .rf-ni { position: absolute; left: 48px; top: 48px }
+.rf-dt { position: absolute; left: 0; top: 124px; width: 120px; text-align: center; font-weight: 600; font-size: 13px; line-height: 1.25; display: flex; justify-content: center; align-items: center; gap: 4px; word-break: break-word }
+.rf-dr { flex: 1; min-width: 0; padding-top: 8px; position: relative }
+.rf-dr .rf-row { position: relative; background: #fff; border: 1px solid var(--c); border-radius: 8px; margin-bottom: 4px; border-top: 1px solid var(--c) }
+.rf-dia .react-flow__handle { width: 12px; height: 12px; background: #fff; border: 2px solid var(--line); box-sizing: border-box }
+.rf-dia .react-flow__handle-right { right: -6px }
+.rf-dia .react-flow__handle-left { left: -6px }
+.rf-dia .rf-tb { top: -30px; right: auto; left: 40px }
+.rf-ni svg { display: block }
+.rf-nd .react-flow__handle-top { top: -6px }
+.rf-nd .react-flow__handle-bottom { bottom: auto }

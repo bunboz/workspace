@@ -1,11 +1,16 @@
 import { useContext } from 'react'
-import { BaseEdge, EdgeLabelRenderer } from '@xyflow/react'
+import { BaseEdge, EdgeLabelRenderer, getSmoothStepPath } from '@xyflow/react'
 import { Actions, Info } from './context.js'
 import AddMenu from './AddMenu.jsx'
 
 /** Dây vuông góc. Các dây vào cùng một cột được chia đều chỗ rẽ để không chồng lên nhau. */
 export function route(p, nodes, edges) {
   const { sourceX: sx, sourceY: sy, targetX: tx, targetY: ty } = p
+  // Dây nối ở cổng trên, dưới hoặc cổng khác hai cổng mặc định (phải → trái): để React Flow tự vẽ đường vuông góc
+  if (p.sourcePosition !== 'right' || p.targetPosition !== 'left') {
+    const [d, lx, ly] = getSmoothStepPath({ sourceX: sx, sourceY: sy, sourcePosition: p.sourcePosition, targetX: tx, targetY: ty, targetPosition: p.targetPosition, borderRadius: 12 })
+    return [d, lx, ly]
+  }
   const pos = (id) => nodes.find((n) => n.id === id)?.position ?? { x: 0, y: 0 }
   const bottom = (id) => { const n = nodes.find((x) => x.id === id); return n ? n.position.y + (n.measured?.height ?? 130) : 0 }
   const col = (e) => Math.round(pos(e.source).x / 10)

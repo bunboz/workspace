@@ -40,7 +40,8 @@ function Inner({ graph, host, run, readOnly, selected, fitKey }) {
         onMove={(_, vp) => host.onView?.(vp)}
         onNodeContextMenu={(e, n) => { e.preventDefault(); n.type === 'proto' && host.onMenu?.(n.id, e.clientX, e.clientY) }}
         onPaneContextMenu={(e) => { e.preventDefault(); host.onPaneMenu?.(e.clientX, e.clientY) }}
-        onConnect={(c) => host.onConnect?.(c.source, c.sourceHandle, c.target)}
+        connectionMode="loose"
+        onConnect={(c) => host.onConnect?.(c.source, c.sourceHandle, c.target, c.targetHandle)}
       >
         <Background variant="dots" gap={18} size={1.2} color="#cfd4dc" />
         <Panel position="bottom-center" className="rf-tool">
