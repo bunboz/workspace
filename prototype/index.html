@@ -5277,7 +5277,7 @@ function flOpenDrawer(id, type) {
   if(id||!type||!FL.pend||!FT[type]||!dossierCanEdit()||['parallel','join'].includes(type))return open(id,type);
   flSnap();const fr=FL.pend.free,quiet=FL.pend.quiet,{o,k}=FL.pend,old=fr?null:flGet(o,k),nid=flId(),names=new Set(Object.values(FL.B).map(x=>flFold(x.title)));let tt=FT[type].l,n=1;while(names.has(flFold(tt)))tt=FT[type].l+' '+(++n);const b={id:nid,type,next:null,title:['end','parallel','join'].includes(type)?tt:'',sla:0,perm:Object.fromEntries((FL.fields||[]).map(f=>[f.id,{v:false,e:false}]))};FL.B[nid]=b;
   if(type==='end'){/* khối cuối: bỏ phần phía sau */}else if(flOuts(b))flSet(nid,flOuts(b)[0].k,old);else b.next=old;
-  if(!fr)flSet(o,k,nid);flPlaceNew(b,o,k,old);if(fr&&WSRF.vp&&window.WSCanvas){const r=document.getElementById('rf-root').getBoundingClientRect(),v=WSRF.vp;const cl=FL.pend.cl;b.rx=((cl?cl.x-r.left:r.width/2)-v.x)/v.zoom-110;b.ry=((cl?cl.y-r.top:r.height/2)-v.y)/v.zoom-30}FL.fresh=nid;flLog('Thêm Bước “'+b.title+'”');FL.pend=null;closeActionPicker();
+  if(!fr)flSet(o,k,nid);flPlaceNew(b,o,k,old);if(fr&&WSRF.vp&&window.WSCanvas){const r=document.getElementById('rf-root').getBoundingClientRect(),v=WSRF.vp;const cl=FL.pend.cl;b.rx=((cl?cl.x-r.left:r.width/2)-v.x)/v.zoom-110;b.ry=((cl?cl.y-r.top:r.height/2)-v.y)/v.zoom-30}if(FL.pend.rpos){b.rx=FL.pend.rpos.x;b.ry=FL.pend.rpos.y}FL.fresh=nid;flLog('Thêm Bước “'+b.title+'”');FL.pend=null;closeActionPicker();
   if(quiet){FL.sel=null;flRender();return}
   return open(nid);
 }})();
@@ -7360,7 +7360,7 @@ const WSRF_HOST={
   onDropNew(o,h,pos){if(!dossierCanEdit())return;const b=o==='start'?FL.start:FL.B[o];if(!b||b.type==='end')return;
     const ps=o==='start'?[{k:'next'}]:flPorts(b)||[{k:'next'}],sd=String(h).startsWith('s-')?h.slice(2):'r',k=(ps.find(p=>!flGet(o,p.k))||{}).k;
     if(!k){showToast('Mọi kết quả của Bước này đã có dây nối.');return}
-    FL.pend={o,k,at:{x:(pos.y-30)/WSRF.ay,y:(pos.x-20)/WSRF.ax}};b.sides=b.sides||{};b.sides[k]=[sd,{r:'l',l:'r',t:'b',b:'t'}[sd]];
+    FL.pend={o,k,at:{x:(pos.y-30)/WSRF.ay,y:(pos.x-20)/WSRF.ax},rpos:{x:pos.x-({l:260,t:130,b:130}[sd]||0),y:pos.y-({r:32,l:32,t:64}[sd]||0)}};b.sides=b.sides||{};b.sides[k]=[sd,{r:'l',l:'r',t:'b',b:'t'}[sd]];
     handleMenuAddBlock()},
   onPlus(o,k,sd){if(!dossierCanEdit())return;FL.pend={o,k};
     if(sd){const b=o==='start'?FL.start:FL.B[o],n=document.querySelector(`.react-flow__node[data-id="${o}"]`),w=n?n.offsetWidth/(WSRF.vp?.zoom||1):260,h=n?n.offsetHeight/(WSRF.vp?.zoom||1):90,p=wsRfPos(b),opp={r:'l',l:'r',t:'b',b:'t'}[sd],ps=o==='start'?[{k:'next'}]:flPorts(b)||[{k:'next'}];
