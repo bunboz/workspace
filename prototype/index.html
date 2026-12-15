@@ -6952,10 +6952,10 @@ function wsRunCtl(f,attr,cur,type){
   const opts=fix||(['single','multi','opt','optm','catalog'].includes(t)||t?.startsWith('list:')?own(src):null);
   if(t==='title')return '';
   const a=attr+'="'+flE(f.label)+'" aria-label="'+flE(f.label)+'"';
-  if(opts&&opts.length)return '<select class="fl-in" '+a+(f.multi&&fix?' multiple':'')+'>'+(f.multi&&fix?'':'<option value="">Chọn giá trị</option>')+opts.map((o,i)=>'<option'+(o===cur||(attr==='data-rf'&&!opts.includes(cur)&&!i)?' selected':'')+'>'+flE(o)+'</option>').join('')+'</select>';
-  if(t==='text'&&['Văn bản đoạn','Văn bản định dạng','Nhiều dòng','Có định dạng'].includes(f.typeConfig))return '<textarea class="fl-in" '+a+' rows="3">'+flE(cur??'')+'</textarea>';
+  if(opts&&opts.length)return '<select class="fl-in" '+a+(f.multi&&fix?' multiple':'')+'>'+(f.multi&&fix?'':'<option value="">'+(f.desc?flE(f.desc):'Chọn giá trị')+'</option>')+opts.map((o,i)=>'<option'+(o===cur||(attr==='data-rf'&&!opts.includes(cur)&&!i)?' selected':'')+'>'+flE(o)+'</option>').join('')+'</select>';
+  if(t==='text'&&['Văn bản đoạn','Văn bản định dạng','Nhiều dòng','Có định dạng'].includes(f.typeConfig))return '<textarea class="fl-in" '+a+' rows="3"'+(f.desc?' placeholder="'+flE(f.desc)+'"':'')+'>'+flE(cur??'')+'</textarea>';
   const ty={int:'number',number:'number',money:'number',date:'date',datetime:'datetime-local',file:'file'}[t]||'text',v=(ty==='date'&&!/^\d{4}-\d{2}-\d{2}$/.test(cur||''))||(ty==='datetime-local'&&!/^\d{4}-\d{2}-\d{2}T/.test(cur||''))?'':cur??'';
-  return '<input class="fl-in" '+a+' type="'+ty+'"'+(t==='int'?' step="1"':ty==='number'?' step="any"':'')+(t==='range'?' placeholder="Từ ngày đến ngày"':'')+(ty==='file'?(f.multi?' multiple':''):' value="'+flE(v)+'"')+' autocomplete="off">';
+  return '<input class="fl-in" '+a+' type="'+ty+'"'+(t==='int'?' step="1"':ty==='number'?' step="any"':'')+(t==='range'?' placeholder="'+flE(f.desc||'Từ ngày đến ngày')+'"':f.desc&&!['date','datetime','file'].includes(t)?' placeholder="'+flE(f.desc)+'"':'')+(ty==='file'?(f.multi?' multiple':''):' value="'+flE(v)+'"')+' autocomplete="off">';
 }
 function flRunOpen() { wsMigExtra(FL);
   const a = document.getElementById('fl-run'); if (!a) return; if (!FL.start.next) { showToast('Chưa chạy thử được. Quy trình chưa có Bước nào.'); return; }
