@@ -180,6 +180,6 @@
 .rf-elab { text-wrap: balance }
 .rf-pchip { white-space: normal; width: max-content; max-width: 190px; text-align: left; word-break: break-word }
 .rf-pchip .rf-dot { flex: none }
-/* Bước đã nối hết kết quả: rê vào chỉ hiện chấm đang có dây, bỏ các chấm trống (không tạo thêm nhánh) */
-.rf-nd:hover .react-flow__handle.rf-full:not(.rf-hon) { opacity: 0; pointer-events: none }
-#rf-root:has(.react-flow__connection) .rf-nd .react-flow__handle.rf-full:not(.rf-hon) { opacity: 1; pointer-events: auto }
+/* Bước đã có dây ra: rê vào chỉ hiện chấm đang có dây, bỏ các chấm trống (kết quả còn thiếu nối bằng ô nét đứt bên phải) */
+.rf-nd:hover .react-flow__handle.rf-out:not(.rf-hon) { opacity: 0; pointer-events: none }
+#rf-root:has(.react-flow__connection) .rf-nd .react-flow__handle.rf-out:not(.rf-hon) { opacity: 1; pointer-events: auto }

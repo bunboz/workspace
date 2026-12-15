@@ -20,7 +20,7 @@ function ProtoNode({ id, data: d, selected }) {
   }
   const ports = d.ports || [], multi = ports.length > 1, base = HEAD + (d.sub ? SUB : 0)
   const hon = new Set(edges.flatMap((e) => [e.source === id && e.sourceHandle, e.target === id && e.targetHandle]).filter(Boolean)) // cổng đã có dây thì luôn hiện
-  const hc = (h) => [hon.has(h) && 'rf-hon', !(d.ports || []).some((p) => !edges.some((e) => e.id === id + ':' + p.k)) && 'rf-full'].filter(Boolean).join(' ') || undefined // rf-full: mọi kết quả đã có dây, chỉ còn nhận dây vào
+  const hc = (h) => [hon.has(h) && 'rf-hon', !(d.ports || []).some((p) => !edges.some((e) => e.id === id + ':' + p.k)) && 'rf-full', edges.some((e) => e.source === id) && 'rf-out'].filter(Boolean).join(' ') || undefined // rf-full: mọi kết quả đã có dây, chỉ còn nhận dây vào
   const used = (k) => edges.some((e) => e.id === id + ':' + k)
   // kiểu draw.io: rê vào Bước hiện 4 mũi tên ở 4 cạnh; bấm thì thêm Bước mới phía đó và nối luôn
   const free = (d.ports || []).find((p) => !used(p.k))
