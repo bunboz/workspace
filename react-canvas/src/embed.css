@@ -1,7 +1,7 @@
 /* Biến màu của bản nhúng (bản độc lập có :root riêng). Thiếu --line làm viền cổng nối mất, cổng trắng trên thẻ trắng. */
 #rf-root { --primary: #07554b; --line: #667085 }
 /* Thẻ Bước */
-.rf-nd { width: 260px; background: #fff; border: 1.5px solid #fff; border-radius: 12px; box-shadow: 0 1px 3px #10182814, 0 1px 2px #1018280f; position: relative }
+.rf-nd { width: 260px; background: color-mix(in srgb, var(--c, #fff) 12%, #fff); border: 1.5px solid color-mix(in srgb, var(--c, #fff) 28%, #fff); border-radius: 12px; box-shadow: 0 1px 3px #10182814, 0 1px 2px #1018280f; position: relative }
 .rf-nd.sel { border-color: var(--c); box-shadow: 0 0 0 3px color-mix(in srgb, var(--c) 18%, transparent) }
 .rf-nd.orphan { border: 1.5px dashed #f79009 }
 .rf-nd.rcur { border-color: var(--primary); box-shadow: 0 0 0 5px #07554b33 }
@@ -193,3 +193,5 @@
 /* ô kết quả chưa nối chỉ hiện khi rê vào hoặc chọn Bước, không nằm lơ lửng trên sơ đồ */
 .rf-pend { opacity: 0; pointer-events: none; transition: opacity .12s .35s }
 .rf-nd:hover .rf-pend, .rf-nd.sel .rf-pend, .rf-pend:hover { opacity: 1; pointer-events: auto; transition-delay: 0s }
+/* nền thẻ theo màu loại Bước; nhãn loại đổi nền trắng cho dễ đọc */
+.rf-nk { background: #fff }
