@@ -38,22 +38,20 @@ function ProtoNode({ id, data: d, selected }) {
     hid(Position.Left, 's-l', { top: h ? h / 2 : HEAD / 2 }),
   ]
   if (d.diamond) {
+    // Hình thoi chỉ chứa tên Bước; mỗi nhánh là một dây đi ra từ đỉnh phải hoặc đỉnh dưới, tên nhánh ghi trên dây
+    const W = 160, M = W / 2, off = (k) => (k ? (k % 2 ? -1 : 1) * Math.ceil(k / 2) * 16 : 0)
+    const slot = (i) => { const k = Math.floor(i / 2), o = off(k); return i % 2 === 0 ? { pos: Position.Right, style: { left: W - Math.abs(o), top: M + o }, btn: { left: W + 14, top: M + o - 12 } } : { pos: Position.Bottom, style: { left: M + o, top: W - Math.abs(o), bottom: 'auto' }, btn: { left: M + o - 12, top: W + 14 } } }
     return (
       <div className={cls + ' rf-dia'} style={{ '--c': d.color }} title={d.bad || (d.orphan ? 'Chưa có dây nối vào Bước này' : undefined)}>
-        {sides(120, 120)}
+        {hid(Position.Left, 's-l', { top: M })}
+        {hid(Position.Top, 's-t', { left: M })}
         {!readOnly && <div className="rf-tb nodrag nopan"><button aria-label="Thao tác trên Bước" title="Thao tác" onClick={(e) => { e.stopPropagation(); host.onMenu?.(id, e.clientX, e.clientY) }}>⋯</button></div>}
-        <div className="rf-dm"><svg viewBox="0 0 120 120"><polygon points="60,3 117,60 60,117 3,60" /></svg><span className="rf-ni"><Ic d={d} /></span></div>
-        <div className="rf-dt" title={d.title}>{d.title}{d.bad && <span className="rf-bd">!</span>}</div>
-        <div className="rf-dr">
-          {ports.map((p, i) => (
-            <div key={p.k} className="rf-row" title={p.l}>
-              <span className="rf-dot" style={{ background: DOT[p.c] || DOT.neu }} />
-              <span className="rf-tx">{p.l}</span>
-              <Handle id={p.k} type="source" position={Position.Right} style={{ top: 14 + i * 28 }} isConnectable={!readOnly} />
-              {!used(p.k) && !readOnly && <button className="rf-pb nodrag nopan" style={{ right: -36, top: 2 }} aria-label="Thêm Bước" title="Thêm Bước" onClick={(e) => { e.stopPropagation(); host.onPlus(id, p.k) }}>+</button>}
-            </div>
-          ))}
-        </div>
+        <div className="rf-dm"><svg viewBox="0 0 160 160"><polygon points="80,3 157,80 80,157 3,80" /></svg><span className="rf-dt" title={d.title}>{d.title}</span>{d.bad && <span className="rf-bd rf-dbd">!</span>}</div>
+        {ports.map((p, i) => { const sl = slot(i); return (
+          <span key={p.k}>
+            <Handle id={p.k} type="source" position={sl.pos} style={sl.style} isConnectable={!readOnly} />
+            {!used(p.k) && !readOnly && <button className="rf-pb nodrag nopan" style={sl.btn} aria-label={'Thêm Bước cho ' + p.l} title={'Thêm Bước cho ' + p.l} onClick={(e) => { e.stopPropagation(); host.onPlus(id, p.k) }}>+</button>}
+          </span>) })}
       </div>
     )
   }
