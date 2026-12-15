@@ -22,14 +22,20 @@ function ProtoNode({ id, data: d, selected }) {
   const hon = new Set(edges.flatMap((e) => [e.source === id && e.sourceHandle, e.target === id && e.targetHandle]).filter(Boolean)) // cổng đã có dây thì luôn hiện
   const hc = (h) => (hon.has(h) ? 'rf-hon' : undefined)
   const used = (k) => edges.some((e) => e.source === id && (e.sourceHandle === k || (ports.length === 1 && String(e.sourceHandle).startsWith('s-'))))
+  // kiểu draw.io: rê vào Bước hiện 4 mũi tên ở 4 cạnh; bấm thì thêm Bước mới phía đó và nối luôn
+  const free = (d.ports || []).find((p) => !used(p.k))
+  const arrows = !readOnly && free && ['t', 'r', 'b', 'l'].map((sd) => (
+    <div key={sd} className={'rf-aw rf-aw-' + sd + ' nodrag nopan'}>
+      <button className="rf-ar" aria-label="Thêm Bước phía này" title="Bấm để thêm Bước, hoặc kéo từ chấm tròn để nối" onClick={(e) => { e.stopPropagation(); host.onPlus(id, free.k, sd) }}>
+        <svg viewBox="0 0 12 12" width="12" height="12"><path d="M2 1l9 5-9 5z" fill="currentColor" /></svg>
+      </button>
+    </div>
+  ))
   const cls = ['rf-nd', selected && 'sel', d.orphan && 'orphan', d.bad && 'bad',
     run?.cur === id ? 'rcur' : run?.trail.includes(id) && 'rdone'].filter(Boolean).join(' ')
   const out = (k, top) => (
     <span key={k}>
       <Handle id={k} className={hc(k)} type="source" position={Position.Right} style={{ top }} isConnectable={!readOnly} />
-      {!used(k) && !readOnly && (
-        <button className="rf-pb rf-ob nodrag nopan" style={{ right: -46, top: top - 12 }} aria-label="Thêm Bước" title="Thêm Bước" onClick={(e) => { e.stopPropagation(); host.onPlus(id, k) }}>+</button>
-      )}
     </span>
   )
   const hid = (pos, sid, st, type = 'source') => <Handle key={sid} id={sid} className={hc(sid)} type={type} position={pos} style={st} isConnectable={!readOnly} />
@@ -47,12 +53,13 @@ function ProtoNode({ id, data: d, selected }) {
       <div className={cls + ' rf-dia'} style={{ '--c': d.color }} title={d.bad || (d.orphan ? 'Chưa có dây nối vào Bước này' : undefined)}>
         {hid(Position.Left, 's-l', { top: M })}
         {hid(Position.Top, 's-t', { left: M })}
+        <Handle id="s-r" type="target" position={Position.Right} className={hc('s-r') || 'rf-sr'} style={{ top: M + 16 }} isConnectable={!readOnly} />
+        {arrows}
         {!readOnly && <div className="rf-tb nodrag nopan"><button aria-label="Thao tác trên Bước" title="Thao tác" onClick={(e) => { e.stopPropagation(); host.onMenu?.(id, e.clientX, e.clientY) }}>⋯</button></div>}
         <div className="rf-dm"><svg viewBox="0 0 160 160"><polygon points="80,3 157,80 80,157 3,80" /></svg><span className="rf-dt" title={d.title}>{d.title}</span>{d.bad && <span className="rf-bd rf-dbd">!</span>}</div>
         {ports.map((p, i) => { const sl = slot(i); return (
           <span key={p.k}>
             <Handle id={p.k} className={hc(p.k)} type="source" position={sl.pos} style={sl.style} isConnectable={!readOnly} />
-            {!used(p.k) && !readOnly && <button className="rf-pb rf-ob nodrag nopan" style={sl.btn} aria-label={'Thêm Bước cho ' + p.l} title={'Thêm Bước cho ' + p.l} onClick={(e) => { e.stopPropagation(); host.onPlus(id, p.k) }}>+</button>}
           </span>) })}
       </div>
     )
@@ -61,6 +68,8 @@ function ProtoNode({ id, data: d, selected }) {
     <div className={cls} style={{ '--c': d.color }} title={d.bad || (d.orphan ? 'Chưa có dây nối vào Bước này' : undefined)}>
       {d.hasIn && sides(260)}
       {!d.hasIn && ports.length === 1 && sides(260).filter((h) => h.key !== 's-l')}
+      {arrows}
+      <Handle id="s-r" type="target" position={Position.Right} className={hc('s-r') || 'rf-sr'} style={{ top: HEAD / 2 + 16 }} isConnectable={!readOnly} />
       {!readOnly && (
         <div className="rf-tb nodrag nopan">
           <button aria-label="Thao tác trên Bước" title="Thao tác" onClick={(e) => { e.stopPropagation(); host.onMenu?.(id, e.clientX, e.clientY) }}>⋯</button>

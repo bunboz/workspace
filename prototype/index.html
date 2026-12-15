@@ -2143,7 +2143,7 @@ body{font-size:14px}
 .ws-template-data{max-width:912px;margin:0 auto;width:100%}
 .ws-info1 .fl-card>p.fl-mu{margin:0;padding:32px 0;text-align:center;color:var(--n-700)}
 /* Ít nút trên lưu đồ: Lưu nháp, Hoàn tác, Làm lại chỉ hiện khi có thay đổi; ⋮ trên Bước chỉ hiện khi rê chuột hoặc chọn; Vừa nội dung gộp vào ô phần trăm. */
-#fl_save[disabled],#fl_undo[disabled],#fl_redo[disabled]{display:none}
+#fl_undo[disabled],#fl_redo[disabled]{display:none}
 .ws-stage .fl-node:not(:hover):not(.on) .fl-kb{visibility:hidden}
 button.ws-zoom-gauge{min-width:56px;font-variant-numeric:tabular-nums}
 .ws-main .ws-table th.ws-act,.ws-main .ws-table td.ws-act{width:110px;text-align:center}
@@ -2259,7 +2259,7 @@ body:not(.app-inside) #sevago-sidebar .sbn-setup .sbn-child{padding-left:40px}
 .fl-dh-warn b::before{content:"!";display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;margin-right:10px;border-radius:50%;background:#f79009;color:#fff;font-size:13px;font-weight:700;vertical-align:1px}
 .ws-bc .ws-back,.ws-backline .ws-back{font-size:14px;font-weight:500;color:#000}.ws-bc>.ws-back{font-weight:400;color:var(--primary-500)}.ws-bc .ws-back:hover{color:var(--primary-500)}
 </style>
-<link rel="stylesheet" href="ws-canvas.css?v=17">
+<link rel="stylesheet" href="ws-canvas.css?v=19">
 <style>
 .ws-main .ws-table.ws-list th:first-child{width:30%!important;text-align:left}.ws-main .ws-table.ws-list td:first-child{width:auto}
 .ws-main .ws-table.ws-list th:last-child,.ws-main .ws-table.ws-list td:last-child{width:auto;text-align:left;border-right:0}
@@ -6066,7 +6066,7 @@ const FSET=[['#/studio','Quy trình'],['#/info','Thông tin chung'],['#/data','D
 function flShell(tab, body) {
   const set = FSET.some(x => x[0] === tab);
   return `<div id="canvas-studio-view"><h1 class="sr-only">${flE(currentTitle())}${(FTABS.find(x => x[0] === tab) || [0, tab === '#/kanban' ? 'Kanban' : ''])[1] ? ' – ' + (FTABS.find(x => x[0] === tab) || [0, 'Kanban'])[1] : ''}</h1><div class="canvas-top-bar ws-studio-top"><div class="canvas-top-left">${set ? `<nav class="ws-bc" aria-label="Đường dẫn"><button type="button" class="ws-back" onclick="backToSettingsList()">Mẫu</button><span aria-hidden="true">›</span><h2 class="ws-studio-title" aria-current="page">${flE(currentTitle())}</h2></nav><span class="ws-status ${dossierStage()==='pilot'?'draft':dossierStage()}">${dossierStages[dossierStage()]==='Thử nghiệm'?'Nháp':dossierStages[dossierStage()]}</span>` : `<div class="canvas-service-title"><select class="fl-svsel" onchange="flSwitchSvc(this.value)" aria-label="Chọn Mẫu">${state.services.map(x => `<option value="${flE(x.name)}" ${x.name === FL.svc ? 'selected' : ''}>${flE(dossierTitle(x))}</option>`).join('')}</select><span class="canvas-status-pill">● Đang hoạt động</span></div>`}</div>
-    <div class="canvas-top-right">${tab === '#/studio' ? `<button class="btn btn-secondary btn-sm" id="fl_run" onclick="flRunOpen()" title="Chạy thử lưu đồ với dữ liệu mẫu">▶ Chạy thử</button><button class="btn btn-blue btn-sm" id="fl_save" onclick="flCommit()" disabled title="Lưu bản nháp">Lưu nháp</button>${dossierToolbar()}` : ''}</div></div>
+    <div class="canvas-top-right">${tab === '#/studio' ? `<button class="btn btn-secondary btn-sm" id="fl_run" onclick="flRunOpen()" title="Chạy thử lưu đồ với dữ liệu mẫu">▶ Chạy thử</button><button class="btn btn-secondary btn-sm" id="fl_save" onclick="flCommit()" title="Lưu thành phiên bản nháp mới">Lưu nháp</button>${dossierToolbar()}` : ''}</div></div>
     ${!set ? '' : `<nav class="fl-tabs${tab==='#/studio'?' ws-hide':''}" aria-label="Thiết lập dịch vụ">${FSET.filter(([h]) => ROLE === 'admin' || !ADMIN_ONLY.includes(h)).map(([h, l]) => `<a href="${h==='#/studio'?flE(wsCurrentStudioRoute()):h}" class="${h === tab ? 'on' : ''}"${h === tab ? ' aria-current="page"' : ''}>${l}</a>`).join('')}</nav>`}${body}</div>`;
 }
 function flSwitchSvc(n) { if(getRoute()==='#/studio')openStudio(n);else{flLoad(n);renderApp()} }
@@ -6788,7 +6788,7 @@ const flSnapShot = () => JSON.stringify({start:FL.start,B:FL.B,n:FL.n,fields:FL.
 function flSnap() { FL.undo.push(flSnapShot()); if (FL.undo.length > 50) FL.undo.shift(); FL.redo = []; flUndoUI(); }
 function flDirtyUI() {
   if (FL.saved == null) FL.saved = flSnapShot();
-  const d = flSnapShot() !== FL.saved; ['fl_cancel', 'fl_save'].forEach(i => { const b = document.getElementById(i); if (b) b.disabled = !d; }); if (d && dossierCanEdit()) { clearTimeout(flDirtyUI.t); flDirtyUI.t = setTimeout(() => { if (!dossierCanEdit() || flSnapShot() === FL.saved) return; FL.saved = flSnapShot(); FL.savedAt = new Date(); dossierPersist(); flDirtyUI(); }, 1200); }
+  const d = flSnapShot() !== FL.saved; ['fl_cancel'].forEach(i => { const b = document.getElementById(i); if (b) b.disabled = !d; }); if (d && dossierCanEdit()) { clearTimeout(flDirtyUI.t); flDirtyUI.t = setTimeout(() => { if (!dossierCanEdit() || flSnapShot() === FL.saved) return; FL.saved = flSnapShot(); FL.savedAt = new Date(); dossierPersist(); flDirtyUI(); }, 1200); }
   const t = document.getElementById('ws-autosave'); if (t) t.textContent = wsAutosaveText();
 }
 /* Dòng trạng thái kiểu Dify: tự lưu bản nháp + trạng thái phát hành */
@@ -7240,7 +7240,7 @@ document.addEventListener('mouseover', e => { if (FL.tool !== 'cut') return; con
 document.addEventListener('keydown', e => { if (e.ctrlKey || e.metaKey || e.altKey || !document.getElementById('canvas-work-area')) return; const t = e.target; if (t && (/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName) || t.isContentEditable)) return; if (e.key === 'Delete' || e.key === 'Backspace') { if (FL.selEdge) { const [o, k] = FL.selEdge.split(':'); FL.selEdge = null; e.preventDefault(); flCut({ stopPropagation() {} }, o, k); } else if (FL.sel && FL.B[FL.sel]) { e.preventDefault(); flDel(FL.sel); } return; }
   const k = e.key.toLowerCase(); if (k === 'v') flTool('select'); else if (k === 'h') flTool('hand'); else if (k === 'x') flTool('cut'); });
 </script>
-<script src="ws-canvas.js?v=21"></script>
+<script src="ws-canvas.js?v=23"></script>
 <script>
 /* ===== Canvas React Flow nhúng: đọc FL, vẽ bằng WSCanvas (ws-canvas.js), gọi lại các hàm có sẵn của prototype ===== */
 const WSRF={api:null,el:null,key:0,ax:2.4,ay:0.8};
@@ -7291,7 +7291,11 @@ const WSRF_HOST={
     if(String(k).startsWith('s-')){if(ps.length!==1){showToast('Bước này có nhiều kết quả: kéo từ chấm của từng kết quả để nối.');return}sd=k.slice(2);k=ps[0].k}
     const r=flConnCheck(o,k,to);if(!r.ok){showToast(r.msg||'Không nối được hai Bước này.');return}flCnApply(o,k,r.plan);
     const td=String(th||'').startsWith('s-')?th.slice(2):'l',cur=o==='start'?FL.start:FL.B[o];if(cur){cur.sides=cur.sides||{};if(sd==='r'&&td==='l')delete cur.sides[k];else cur.sides[k]=[sd,td]}},
-  onPlus(o,k){if(!dossierCanEdit())return;FL.pend={o,k};handleMenuAddBlock()},
+  onPlus(o,k,sd){if(!dossierCanEdit())return;FL.pend={o,k};
+    if(sd){const b=o==='start'?FL.start:FL.B[o],n=document.querySelector(`.react-flow__node[data-id="${o}"]`),w=n?n.offsetWidth/(WSRF.vp?.zoom||1):260,h=n?n.offsetHeight/(WSRF.vp?.zoom||1):90,p=wsRfPos(b),opp={r:'l',l:'r',t:'b',b:'t'}[sd],ps=o==='start'?[{k:'next'}]:flPorts(b)||[{k:'next'}];
+      const q=sd==='r'?{x:p.x+w+110,y:p.y}:sd==='l'?{x:p.x-w-110,y:p.y}:sd==='b'?{x:p.x,y:p.y+h+70}:{x:p.x,y:p.y-h-70};
+      FL.pend.at={x:q.y/WSRF.ay,y:q.x/WSRF.ax};b.sides=b.sides||{};if(ps.length===1||sd==='r'){b.sides[k]=[ps.length===1?sd:'r',opp]}else b.sides[k]=['r',opp]}
+    handleMenuAddBlock()},
   onCut(o,k){const s=o==='start'?FL.start:FL.B[o];if(s?.sides)delete s.sides[k];flCut({stopPropagation(){}},o,k)},
   /* Menu "⋯" và chuột phải trên Bước: dùng lại đúng mục của flKebab */
   onMenu(id,x,y){const ev={stopPropagation(){},currentTarget:{getBoundingClientRect:()=>({left:x,right:x+250,bottom:y})}};flMenu(ev,[['Sửa',()=>flOpenDrawer(id)],['Đổi tên',()=>flRename({stopPropagation(){}},id)],['Nhân đôi',()=>flDup(id)],['Xóa',()=>flDel(id),'del']],x,y+4)},

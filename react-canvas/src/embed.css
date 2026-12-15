@@ -108,3 +108,18 @@
 /* Nút ＋ của từng kết quả chỉ hiện khi rê vào đúng cổng của kết quả đó */
 .rf-ob { opacity: 0; pointer-events: none; transition: opacity .1s .4s }
 .rf-nd .react-flow__handle:hover + .rf-ob, .rf-ob:hover { opacity: 1; pointer-events: auto; transition-delay: 0s }
+
+.rf-sr:not(.rf-hon) { display: none }
+/* 4 mũi tên kiểu draw.io: nằm sát ngoài cổng nối nên rê từ Bước sang mũi tên không bị mất hover */
+.rf-aw { position: absolute; width: 30px; height: 26px; display: flex; align-items: center; justify-content: center; opacity: 0; pointer-events: none; transition: opacity .1s }
+.rf-nd:hover > .rf-aw, .rf-nd.sel > .rf-aw { opacity: 1; pointer-events: auto }
+.rf-aw-r { left: calc(100% + 6px); top: calc(50% - 13px) }
+.rf-aw-l { right: calc(100% + 6px); top: calc(50% - 13px) }
+.rf-aw-t { bottom: calc(100% + 6px); left: calc(50% - 15px) }
+.rf-aw-b { top: calc(100% + 6px); left: calc(50% - 15px) }
+.rf-aw-l svg { transform: rotate(180deg) } .rf-aw-t svg { transform: rotate(-90deg) } .rf-aw-b svg { transform: rotate(90deg) }
+.rf-ar { width: 24px; height: 24px; border: 0; border-radius: 6px; background: #e8f0ff; color: #2e6bd9; cursor: pointer; display: grid; place-items: center; padding: 0 }
+.rf-ar:hover { background: #2e6bd9; color: #fff }
+.rf-aw-t { bottom: calc(100% + 6px) }
+/* cầu nối vô hình giữa Bước và thanh ⋯ để rê chuột lên không bị mất hover */
+.rf-tb::after { content: ''; position: absolute; left: -6px; right: -6px; top: 100%; height: 14px }
