@@ -2259,7 +2259,7 @@ body:not(.app-inside) #sevago-sidebar .sbn-setup .sbn-child{padding-left:40px}
 .fl-dh-warn b::before{content:"!";display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;margin-right:10px;border-radius:50%;background:#f79009;color:#fff;font-size:13px;font-weight:700;vertical-align:1px}
 .ws-bc .ws-back,.ws-backline .ws-back{font-size:14px;font-weight:500;color:#000}.ws-bc>.ws-back{font-weight:400;color:var(--primary-500)}.ws-bc .ws-back:hover{color:var(--primary-500)}
 </style>
-<link rel="stylesheet" href="ws-canvas.css?v=22">
+<link rel="stylesheet" href="ws-canvas.css?v=23">
 <style>
 .ws-main .ws-table.ws-list th:first-child{width:30%!important;text-align:left}.ws-main .ws-table.ws-list td:first-child{width:auto}
 .ws-main .ws-table.ws-list th:last-child,.ws-main .ws-table.ws-list td:last-child{width:auto;text-align:left;border-right:0}
@@ -7240,7 +7240,7 @@ document.addEventListener('mouseover', e => { if (FL.tool !== 'cut') return; con
 document.addEventListener('keydown', e => { if (e.ctrlKey || e.metaKey || e.altKey || !document.getElementById('canvas-work-area')) return; const t = e.target; if (t && (/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName) || t.isContentEditable)) return; if (e.key === 'Delete' || e.key === 'Backspace') { if (FL.selEdge) { const [o, k] = FL.selEdge.split(':'); FL.selEdge = null; e.preventDefault(); flCut({ stopPropagation() {} }, o, k); } else if (FL.sel && FL.B[FL.sel]) { e.preventDefault(); flDel(FL.sel); } return; }
   const k = e.key.toLowerCase(); if (k === 'v') flTool('select'); else if (k === 'h') flTool('hand'); else if (k === 'x') flTool('cut'); });
 </script>
-<script src="ws-canvas.js?v=29"></script>
+<script src="ws-canvas.js?v=31"></script>
 <script>
 /* ===== Canvas React Flow nhúng: đọc FL, vẽ bằng WSCanvas (ws-canvas.js), gọi lại các hàm có sẵn của prototype ===== */
 const WSRF={api:null,el:null,key:0,ax:2.4,ay:0.8};
@@ -7263,7 +7263,7 @@ function wsRfGraph(){
     if(b.type==='end'||(id==='start'&&empty))return;
     (id==='start'?[{k:'next'}]:flPorts(b)||[{k:'next'}]).forEach(p=>{
       const to=flGet(id,p.k),e=id+':'+p.k;
-      if(to&&FL.B[to]){const sd=b.sides?.[p.k]||['r','l'],single=id==='start'||!flPorts(b)||flPorts(b).length===1;edges.push({id:e,source:id,sourceHandle:sd[0]==='r'||!single?p.k:'s-'+sd[0],targetHandle:'s-'+sd[1],target:to,type:'proto',markerEnd:{type:'arrowclosed',color:'#98a2b3',width:14,height:14},data:{bad:V.W[e],back:id!=='start'&&flBack(b,p.k),label:b.type==='switch'?p.l:''}})}
+      if(to&&FL.B[to]){const sd=b.sides?.[p.k]||['r','l'];edges.push({id:e,source:id,sourceHandle:'s-'+sd[0],targetHandle:'s-'+sd[1],target:to,type:'proto',markerEnd:{type:'arrowclosed',color:'#98a2b3',width:14,height:14},data:{bad:V.W[e],back:id!=='start'&&flBack(b,p.k),label:id!=='start'&&(flPorts(b)||[]).length>1?p.l:''}})}
     });
   });
   (FL.notes||[]).forEach(n=>nodes.push({id:n.id,type:'note',position:{x:n.x,y:n.y},data:{text:n.text},zIndex:1000}));
@@ -7285,23 +7285,23 @@ const WSRF_HOST={
   onNoteEdit(id,text){const n=(FL.notes||[]).find(x=>x.id===id);if(n){n.text=text;wsRfUpdate()}},
   onNoteDel(id){FL.notes=(FL.notes||[]).filter(x=>x.id!==id);wsRfUpdate()},
   onMove(id,x,y){const nt=(FL.notes||[]).find(n=>n.id===id);if(nt){nt.x=x;nt.y=y;return}const b=id==='start'?FL.start:FL.B[id];if(b){b.rx=x;b.ry=y}},
-  onConnect(o,k,to,th){if(!dossierCanEdit())return;
+  onConnect(o,h,to,th){if(!dossierCanEdit())return;
     if(o!=='start'&&FL.B[o]?.type==='end'){showToast('Bước kết thúc không có kết quả để nối đi.');return}
-    const src=o==='start'?FL.start:FL.B[o],ps=o==='start'?[{k:'next'}]:flPorts(src)||[{k:'next'}];let sd='r';
-    if(String(k).startsWith('s-')){if(ps.length!==1){showToast('Bước này có nhiều kết quả: kéo từ chấm của từng kết quả để nối.');return}sd=k.slice(2);k=ps[0].k}
+    const src=o==='start'?FL.start:FL.B[o],ps=o==='start'?[{k:'next',l:''}]:flPorts(src)||[{k:'next',l:''}],sd=String(h).startsWith('s-')?h.slice(2):'r';
+    const k=(ps.find(p=>!flGet(o,p.k))||{}).k;
+    if(!k){showToast('Mọi kết quả của Bước này đã có dây nối. Hãy xóa một dây trước.');return}
     const r=flConnCheck(o,k,to);if(!r.ok){showToast(r.msg||'Không nối được hai Bước này.');return}flCnApply(o,k,r.plan);
-    const td=String(th||'').startsWith('s-')?th.slice(2):'l',cur=o==='start'?FL.start:FL.B[o];if(cur){cur.sides=cur.sides||{};if(sd==='r'&&td==='l')delete cur.sides[k];else cur.sides[k]=[sd,td]}},
+    const td=String(th||'').startsWith('s-')?th.slice(2):'l';src.sides=src.sides||{};src.sides[k]=[sd,td];
+    if(ps.length>1)showToast('Đã nối kết quả “'+(ps.find(p=>p.k===k).l||k)+'”.')},
   onDropNew(o,h,pos){if(!dossierCanEdit())return;const b=o==='start'?FL.start:FL.B[o];if(!b||b.type==='end')return;
-    const ps=o==='start'?[{k:'next'}]:flPorts(b)||[{k:'next'}];let k=h,sd='r';
-    if(String(h).startsWith('s-')){if(ps.length!==1){showToast('Bước này có nhiều kết quả: kéo từ chấm của từng kết quả.');return}k=ps[0].k;sd=h.slice(2)}
-    if(flGet(o,k)){showToast('Kết quả này đã có dây nối. Bấm chấm giữa dây để chèn Bước.');return}
-    FL.pend={o,k,at:{x:(pos.y-30)/WSRF.ay,y:(pos.x-20)/WSRF.ax}};b.sides=b.sides||{};
-    const mine=sd==='r'?'r':ps.length===1?sd:'r';b.sides[k]=[mine,{r:'l',l:'r',t:'b',b:'t'}[mine]];
+    const ps=o==='start'?[{k:'next'}]:flPorts(b)||[{k:'next'}],sd=String(h).startsWith('s-')?h.slice(2):'r',k=(ps.find(p=>!flGet(o,p.k))||{}).k;
+    if(!k){showToast('Mọi kết quả của Bước này đã có dây nối.');return}
+    FL.pend={o,k,at:{x:(pos.y-30)/WSRF.ay,y:(pos.x-20)/WSRF.ax}};b.sides=b.sides||{};b.sides[k]=[sd,{r:'l',l:'r',t:'b',b:'t'}[sd]];
     handleMenuAddBlock()},
   onPlus(o,k,sd){if(!dossierCanEdit())return;FL.pend={o,k};
     if(sd){const b=o==='start'?FL.start:FL.B[o],n=document.querySelector(`.react-flow__node[data-id="${o}"]`),w=n?n.offsetWidth/(WSRF.vp?.zoom||1):260,h=n?n.offsetHeight/(WSRF.vp?.zoom||1):90,p=wsRfPos(b),opp={r:'l',l:'r',t:'b',b:'t'}[sd],ps=o==='start'?[{k:'next'}]:flPorts(b)||[{k:'next'}];
       const q=sd==='r'?{x:p.x+w+110,y:p.y}:sd==='l'?{x:p.x-w-110,y:p.y}:sd==='b'?{x:p.x,y:p.y+h+70}:{x:p.x,y:p.y-h-70};
-      FL.pend.at={x:q.y/WSRF.ay,y:q.x/WSRF.ax};b.sides=b.sides||{};if(ps.length===1||sd==='r'){b.sides[k]=[ps.length===1?sd:'r',opp]}else b.sides[k]=['r',opp]}
+      FL.pend.at={x:q.y/WSRF.ay,y:q.x/WSRF.ax};b.sides=b.sides||{};b.sides[k]=[sd,opp]}
     handleMenuAddBlock()},
   onCut(o,k){const s=o==='start'?FL.start:FL.B[o];if(s?.sides)delete s.sides[k];flCut({stopPropagation(){}},o,k)},
   /* Menu "⋯" và chuột phải trên Bước: dùng lại đúng mục của flKebab */
