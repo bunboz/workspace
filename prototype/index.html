@@ -1981,7 +1981,7 @@ body,#main-viewport{background:var(--ws-bg)}
 #canvas-studio-view .fl-tabs{border-bottom:1px solid var(--ws-line);padding:0 14px;gap:16px}
 #canvas-studio-view .fl-tabs a,#canvas-studio-view .fl-tabs a.on{border-radius:0;background:none;border:0;border-bottom:2px solid transparent;margin:0;padding:11px 0;color:#555}
 #canvas-studio-view .fl-tabs a.on{border-color:var(--ws-green);color:var(--ws-green);font-weight:650}
-.ws-more{position:relative}.ws-more summary{list-style:none}.ws-more summary::-webkit-details-marker{display:none}
+.ws-sec-h>.btn.ws-more{font-weight:700;background:transparent!important;border:0!important;box-shadow:none!important;color:var(--primary-500,#07554b)!important}.ws-sec-h>.btn.ws-more:hover{background:var(--primary-light,#e6f2f0)!important}.ws-more{position:relative}.ws-more summary{list-style:none}.ws-more summary::-webkit-details-marker{display:none}
 .ws-more>div{position:absolute;right:0;top:calc(100% + 4px);z-index:90;background:#fff;border:1px solid var(--ws-line);border-radius:var(--r-sm);box-shadow:0 6px 20px #10182820;padding:5px;display:grid;min-width:174px}
 .ws-more .btn{text-align:left}.ws-studio-top{z-index:15}
 @media(max-width:760px){#canvas-studio-view:has(.ws-studio){margin:8px;width:auto;height:calc(100% - 16px)}.ws-stage .fl-hudr{right:8px;gap:4px}}
@@ -3294,7 +3294,7 @@ function wsRows(){
   if(!wsList.category){/* mỗi Nhóm Mẫu một hàng ngang, chỉ 2 dòng; Xem thêm mở trang riêng của nhóm */
     const by=[];matches.forEach(s=>{const c=s.type||'-',g=by.find(x=>x[0]===c);g?g[1].push(s):by.push([c,[s]])});
     setTimeout(wsMoreCheck,0);
-    return by.map(([c,a])=>{last=null;return '<section class="ws-sec"><div class="ws-sec-h"><h3 class="ws-grp">'+flE(c)+' ('+a.length+')</h3><button type="button" class="btn btn-secondary btn-sm ws-more" hidden data-c="'+flE(c)+'" onclick="wsFilter(\'category\',this.dataset.c)">Xem thêm</button></div><div class="ws-grid ws-2r">'+mk(a).replace(/<h3 class="ws-grp">.*?<\/h3>/,'')+'</div></section>'}).join('')}
+    return by.map(([c,a])=>{last=null;return '<section class="ws-sec"><div class="ws-sec-h"><h3 class="ws-grp">'+flE(c)+' ('+a.length+')</h3><button type="button" class="btn btn-ghost btn-sm ws-more" hidden data-c="'+flE(c)+'" onclick="wsFilter(\'category\',this.dataset.c)">Xem thêm</button></div><div class="ws-grid ws-2r">'+mk(a).replace(/<h3 class="ws-grp">.*?<\/h3>/,'')+'</div></section>'}).join('')}
   const rows=mk(matches.slice(wsList.page*wsList.size,(wsList.page+1)*wsList.size));
   let pager='';if(matches.length>20){const cur=wsList.page,pg=i=>'<button class="ws-pg'+(i===cur?' on':'')+'" aria-label="Trang '+(i+1)+'"'+(i===cur?' aria-current="page"':'')+' onclick="wsList.page='+i+';wsPaint()">'+(i+1)+'</button>',nav=(l,t,i,off)=>'<button class="ws-pg" aria-label="'+l+'" '+(off?'disabled':'')+' onclick="wsList.page='+i+';wsPaint()">'+t+'</button>';const set=[...new Set([0,cur-1,cur,cur+1,pages-1].filter(i=>i>=0&&i<pages))].sort((x,y)=>x-y);let mid='',prev=-1;for(const i of set){if(prev>=0&&i-prev>1)mid+='<span class="ws-dots">…</span>';mid+=pg(i);prev=i}
     pager='<div class="ws-page-actions">'+nav('Trang đầu','⏮',0,cur===0)+nav('Trang trước','‹',cur-1,cur===0)+mid+nav('Trang tiếp','›',cur+1,cur+1===pages)+nav('Trang cuối','⏭',pages-1,cur+1===pages)+'<select class="fl-in" aria-label="Số Mẫu mỗi trang" onchange="wsList.size=Number(this.value);wsList.page=0;wsPaint()">'+dossierOptions([['20','20 / trang'],['50','50 / trang'],['100','100 / trang']],String(wsList.size))+'</select></div>'}
