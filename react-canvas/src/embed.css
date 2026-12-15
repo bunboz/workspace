@@ -176,3 +176,7 @@
 /* Bước đã nối đủ kết quả (vd Duyệt: Đồng ý, Từ chối, Trả lại): cổng chỉ nhận dây vào, không có dấu + */
 .rf-nd .react-flow__handle.rf-full:hover { width: 12px; height: 12px; background: #fff; border-color: var(--line); cursor: default }
 .rf-nd .react-flow__handle.rf-full:hover::after { content: none }
+/* Chữ dài tự xuống 2–3 hàng, chữ ngắn giữ một hàng */
+.rf-elab { text-wrap: balance }
+.rf-pchip { white-space: normal; width: max-content; max-width: 190px; text-align: left; word-break: break-word }
+.rf-pchip .rf-dot { flex: none }
