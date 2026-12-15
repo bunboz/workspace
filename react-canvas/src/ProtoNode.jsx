@@ -43,7 +43,7 @@ function ProtoNode({ id, data: d, selected }) {
   if (d.diamond) {
     // Hình thoi chỉ chứa tên Bước; mỗi nhánh là một dây đi ra từ đỉnh phải hoặc đỉnh dưới, tên nhánh ghi trên dây
     return (
-      <div className={cls + ' rf-dia'} style={{ '--c': d.color }} title={d.bad || (d.orphan ? 'Chưa có dây nối vào Bước này' : undefined)}>
+      <div className={cls + ' rf-dia' + (d.rect ? ' rf-rect' : '')} style={{ '--c': d.color }} title={d.bad || (d.orphan ? 'Chưa có dây nối vào Bước này' : undefined)}>
         {sides()}
         {ports.some((p) => !used(p.k)) && (
           <div className="rf-pend nodrag nopan">
@@ -55,7 +55,7 @@ function ProtoNode({ id, data: d, selected }) {
           </div>
         )}
         {!readOnly && <div className="rf-tb nodrag nopan"><button aria-label="Thao tác trên Bước" title="Thao tác" onClick={(e) => { e.stopPropagation(); host.onMenu?.(id, e.clientX, e.clientY) }}>⋯</button></div>}
-        <div className="rf-dm"><svg viewBox="0 0 160 160"><polygon points="80,3 157,80 80,157 3,80" /></svg><span className="rf-dt" title={d.title}><span>{d.title}{d.bad && <i className="rf-bd rf-dbd">!</i>}</span></span></div>
+        <div className="rf-dm">{d.rect ? <svg viewBox="0 0 200 100"><rect x="2" y="2" width="196" height="96" rx="14" /></svg> : <svg viewBox="0 0 160 160"><polygon points="80,3 157,80 80,157 3,80" /></svg>}<span className="rf-dt" title={d.title}><span>{d.title}{d.bad && <i className="rf-bd rf-dbd">!</i>}</span></span></div>
       </div>
     )
   }
