@@ -25,6 +25,8 @@ function ProtoNode({ id, data: d, selected }) {
   // kiểu draw.io: rê vào Bước hiện 4 mũi tên ở 4 cạnh; bấm thì thêm Bước mới phía đó và nối luôn
   const free = (d.ports || []).find((p) => !used(p.k))
   // đã tắt: thêm Bước bằng cách kéo chấm nối ra chỗ trống (kiểu Lucidchart)
+  // bấm vào chấm (dấu +) để thêm Bước ngay phía đó; kéo thì nối hoặc thả ra chỗ trống để tạo
+  const clickAdd = (k, sd) => { const key = k && !used(k) ? k : !k && free ? free.k : null; if (!readOnly && key) host.onPlus(id, key, sd) }
   const arrows = false && !readOnly && free && ['t', 'r', 'b', 'l'].map((sd) => (
     <div key={sd} className={'rf-aw rf-aw-' + sd + ' nodrag nopan'}>
       <button className="rf-ar" aria-label="Thêm Bước phía này" title="Bấm để thêm Bước, hoặc kéo từ chấm tròn để nối" onClick={(e) => { e.stopPropagation(); host.onPlus(id, free.k, sd) }}>
@@ -36,10 +38,10 @@ function ProtoNode({ id, data: d, selected }) {
     run?.cur === id ? 'rcur' : run?.trail.includes(id) && 'rdone'].filter(Boolean).join(' ')
   const out = (k, top) => (
     <span key={k}>
-      <Handle id={k} className={hc(k)} type="source" position={Position.Right} style={{ top }} isConnectable={!readOnly} />
+      <Handle id={k} className={hc(k)} type="source" position={Position.Right} style={{ top }} isConnectable={!readOnly} onClick={() => clickAdd(k, 'r')} />
     </span>
   )
-  const hid = (pos, sid, st, type = 'source') => <Handle key={sid} id={sid} className={hc(sid)} type={type} position={pos} style={st} isConnectable={!readOnly} />
+  const hid = (pos, sid, st, type = 'source') => <Handle key={sid} id={sid} className={hc(sid)} type={type} position={pos} style={st} isConnectable={!readOnly} onClick={() => clickAdd(null, sid.slice(2))} />
   // 4 cổng ở bốn cạnh (connectionMode loose): kéo từ cổng bất kỳ, thả vào cổng bất kỳ của Bước đích
   const sides = (w, h) => [
     hid(Position.Top, 's-t', { left: w / 2 }),
@@ -60,7 +62,7 @@ function ProtoNode({ id, data: d, selected }) {
         <div className="rf-dm"><svg viewBox="0 0 160 160"><polygon points="80,3 157,80 80,157 3,80" /></svg><span className="rf-dt" title={d.title}>{d.title}</span>{d.bad && <span className="rf-bd rf-dbd">!</span>}</div>
         {ports.map((p, i) => { const sl = slot(i); return (
           <span key={p.k}>
-            <Handle id={p.k} className={hc(p.k)} type="source" position={sl.pos} style={sl.style} isConnectable={!readOnly} />
+            <Handle id={p.k} className={hc(p.k)} type="source" position={sl.pos} style={sl.style} isConnectable={!readOnly} onClick={() => clickAdd(p.k, sl.pos === Position.Right ? 'r' : 'b')} />
           </span>) })}
       </div>
     )

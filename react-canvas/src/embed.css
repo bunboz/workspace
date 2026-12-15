@@ -131,3 +131,9 @@
 .rf-aw-t { bottom: calc(100% + 4px); left: calc(50% - 15px); align-items: flex-start }
 .rf-aw-b { top: calc(100% + 4px); left: calc(50% - 15px); align-items: flex-end }
 .rf-dia .rf-tb { left: 112px; top: -34px }
+
+/* Rê vào Bước: chấm nối thành dấu + (kéo để nối hoặc thả ra chỗ trống, bấm để thêm Bước) */
+.rf-nd:hover .react-flow__handle:not(.rf-hon), .rf-nd.sel .react-flow__handle:not(.rf-hon) { width: 20px; height: 20px; border-color: var(--primary); color: var(--primary); display: flex; align-items: center; justify-content: center; cursor: pointer }
+.rf-nd:hover .react-flow__handle:not(.rf-hon)::after, .rf-nd.sel .react-flow__handle:not(.rf-hon)::after { content: '+'; font-size: 16px; line-height: 1; font-weight: 600; pointer-events: none }
+.rf-nd:hover .react-flow__handle:not(.rf-hon):hover { background: var(--primary); color: #fff }
+.rf-nd .react-flow__handle-right { right: -10px } .rf-nd .react-flow__handle-left { left: -10px } .rf-nd .react-flow__handle-top { top: -10px }

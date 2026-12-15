@@ -40,7 +40,7 @@ function Inner({ graph, host, run, readOnly, selected, fitKey }) {
         onMove={(_, vp) => host.onView?.(vp)}
         onNodeContextMenu={(e, n) => { e.preventDefault(); n.type === 'proto' && host.onMenu?.(n.id, e.clientX, e.clientY) }}
         onPaneContextMenu={(e) => { e.preventDefault(); host.onPaneMenu?.(e.clientX, e.clientY) }}
-        connectionMode="loose"
+        connectionMode="loose" connectOnClick={false}
         // kéo dây ra chỗ trống rồi thả (kiểu Lucidchart): host mở bảng chọn loại Bước, tạo Bước tại chỗ thả và nối dây
         onConnectEnd={(e, st) => {
           if (readOnly || st.isValid || !st.fromHandle || !st.fromNode) return
