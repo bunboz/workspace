@@ -150,3 +150,4 @@
 .rf-pchip .rf-dot { width: 8px; height: 8px; border-radius: 50% }
 .rf-pchip b { color: var(--primary); font-size: 14px }
 .rf-pchip:hover { background: #f2f4f7 }
+.rf-pend { top: 50%; transform: translateY(-50%) }
