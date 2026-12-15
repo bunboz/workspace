@@ -150,7 +150,8 @@
 .rf-pchip .rf-dot { width: 8px; height: 8px; border-radius: 50% }
 .rf-pchip b { color: var(--primary); font-size: 14px }
 .rf-pchip:hover { background: #f2f4f7 }
-.rf-pend { top: 50%; transform: translateY(-50%) }
+/* ô kết quả chưa nối nằm dưới Bước, không đè lên dây đi ra bên phải */
+.rf-pend { left: 0; top: calc(100% + 10px); transform: none }
 
 .rf-dia.rf-rect { width: 200px; height: 100px }
 .rf-rect .rf-dm, .rf-rect .rf-dm svg { width: 200px; height: 100px }
