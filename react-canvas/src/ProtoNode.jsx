@@ -28,7 +28,7 @@ function ProtoNode({ id, data: d, selected }) {
     <span key={k}>
       <Handle id={k} className={hc(k)} type="source" position={Position.Right} style={{ top }} isConnectable={!readOnly} />
       {!used(k) && !readOnly && (
-        <button className="rf-pb rf-ob nodrag nopan" style={{ right: -36, top: top - 12 }} aria-label="Thêm Bước" title="Thêm Bước" onClick={(e) => { e.stopPropagation(); host.onPlus(id, k) }}>+</button>
+        <button className="rf-pb rf-ob nodrag nopan" style={{ right: -46, top: top - 12 }} aria-label="Thêm Bước" title="Thêm Bước" onClick={(e) => { e.stopPropagation(); host.onPlus(id, k) }}>+</button>
       )}
     </span>
   )
@@ -42,7 +42,7 @@ function ProtoNode({ id, data: d, selected }) {
   if (d.diamond) {
     // Hình thoi chỉ chứa tên Bước; mỗi nhánh là một dây đi ra từ đỉnh phải hoặc đỉnh dưới, tên nhánh ghi trên dây
     const W = 160, M = W / 2, off = (k) => (k ? (k % 2 ? -1 : 1) * Math.ceil(k / 2) * 16 : 0)
-    const slot = (i) => { const k = Math.floor(i / 2), o = off(k); return i % 2 === 0 ? { pos: Position.Right, style: { left: W - Math.abs(o), top: M + o }, btn: { left: W + 14, top: M + o - 12 } } : { pos: Position.Bottom, style: { left: M + o, top: W - Math.abs(o), bottom: 'auto' }, btn: { left: M + o - 12, top: W + 14 } } }
+    const slot = (i) => { const k = Math.floor(i / 2), o = off(k); return i % 2 === 0 ? { pos: Position.Right, style: { left: W - Math.abs(o), top: M + o }, btn: { left: W + 30, top: M + o - 12 } } : { pos: Position.Bottom, style: { left: M + o, top: W - Math.abs(o), bottom: 'auto' }, btn: { left: M + o - 12, top: W + 30 } } }
     return (
       <div className={cls + ' rf-dia'} style={{ '--c': d.color }} title={d.bad || (d.orphan ? 'Chưa có dây nối vào Bước này' : undefined)}>
         {hid(Position.Left, 's-l', { top: M })}
