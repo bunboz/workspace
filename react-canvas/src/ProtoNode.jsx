@@ -40,20 +40,21 @@ function ProtoNode({ id, data: d, selected }) {
   // 4 cổng ở bốn cạnh (connectionMode loose): kéo từ cổng bất kỳ, thả vào cổng bất kỳ của Bước đích
   // mỗi Bước chỉ có đúng 4 điểm nối ở giữa 4 cạnh (trên, phải, dưới, trái)
   const sides = () => [['t', Position.Top], ['r', Position.Right], ['b', Position.Bottom], ['l', Position.Left]].map(([k, pos]) => hid(pos, 's-' + k))
+  const pend = ports.some((p) => !used(p.k)) && (
+      <div className="rf-pend nodrag nopan">
+        {ports.filter((p) => !used(p.k)).map((p) => (
+          <button key={p.k} className="rf-pchip" title={'Kết quả này chưa nối. Bấm để thêm Bước, hoặc kéo dây từ điểm nối rồi chọn.'} disabled={readOnly} onClick={(e) => { e.stopPropagation(); host.onPlus(id, p.k, 'r') }}>
+            <span className="rf-dot" style={{ background: DOT[p.c] || DOT.neu }} />{p.l}<b>+</b>
+          </button>
+        ))}
+      </div>
+  )
   if (d.diamond) {
     // Hình thoi chỉ chứa tên Bước; mỗi nhánh là một dây đi ra từ đỉnh phải hoặc đỉnh dưới, tên nhánh ghi trên dây
     return (
       <div className={cls + ' rf-dia' + (d.rect ? ' rf-rect' : '')} style={{ '--c': d.color }} title={d.bad || (d.orphan ? 'Chưa có dây nối vào Bước này' : undefined)}>
         {sides()}
-        {ports.some((p) => !used(p.k)) && (
-          <div className="rf-pend nodrag nopan">
-            {ports.filter((p) => !used(p.k)).map((p) => (
-              <button key={p.k} className="rf-pchip" title={'Kết quả này chưa nối. Bấm để thêm Bước, hoặc kéo dây từ điểm nối rồi chọn.'} disabled={readOnly} onClick={(e) => { e.stopPropagation(); host.onPlus(id, p.k, 'r') }}>
-                <span className="rf-dot" style={{ background: DOT[p.c] || DOT.neu }} />{p.l}<b>+</b>
-              </button>
-            ))}
-          </div>
-        )}
+        {pend}
         {!readOnly && <div className="rf-tb nodrag nopan"><button aria-label="Thao tác trên Bước" title="Thao tác" onClick={(e) => { e.stopPropagation(); host.onMenu?.(id, e.clientX, e.clientY) }}>⋯</button></div>}
         <div className="rf-dm">{d.rect ? <svg viewBox="0 0 200 100"><rect x="2" y="2" width="196" height="96" rx="14" /></svg> : <svg viewBox="0 0 160 160"><polygon points="80,3 157,80 80,157 3,80" /></svg>}{d.rect && <span className="rf-ni"><Ic d={d} /></span>}<span className="rf-dt" title={d.title}><span>{d.title}{d.bad && <i className="rf-bd rf-dbd">!</i>}</span></span></div>
       </div>
@@ -74,12 +75,7 @@ function ProtoNode({ id, data: d, selected }) {
         <span className="rf-nk">{d.label}</span>
       </div>
       {d.sub && <div className="rf-ns">{d.sub}</div>}
-      {multi && ports.map((p) => (
-        <div key={p.k} className="rf-row" title={p.l}>
-          <span className="rf-dot" style={{ background: DOT[p.c] || DOT.neu }} />
-          <span className="rf-tx">{p.l}</span>
-        </div>
-      ))}
+      {multi && pend}
       <div className="rf-pad" />
     </div>
   )
