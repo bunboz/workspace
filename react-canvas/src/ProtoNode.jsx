@@ -28,7 +28,7 @@ function ProtoNode({ id, data: d, selected }) {
     <span key={k}>
       <Handle id={k} className={hc(k)} type="source" position={Position.Right} style={{ top }} isConnectable={!readOnly} />
       {!used(k) && !readOnly && (
-        <button className="rf-pb nodrag nopan" style={{ right: -36, top: top - 12 }} aria-label="Thêm Bước" title="Thêm Bước" onClick={(e) => { e.stopPropagation(); host.onPlus(id, k) }}>+</button>
+        <button className="rf-pb rf-ob nodrag nopan" style={{ right: -36, top: top - 12 }} aria-label="Thêm Bước" title="Thêm Bước" onClick={(e) => { e.stopPropagation(); host.onPlus(id, k) }}>+</button>
       )}
     </span>
   )
@@ -52,7 +52,7 @@ function ProtoNode({ id, data: d, selected }) {
         {ports.map((p, i) => { const sl = slot(i); return (
           <span key={p.k}>
             <Handle id={p.k} className={hc(p.k)} type="source" position={sl.pos} style={sl.style} isConnectable={!readOnly} />
-            {!used(p.k) && !readOnly && <button className="rf-pb nodrag nopan" style={sl.btn} aria-label={'Thêm Bước cho ' + p.l} title={'Thêm Bước cho ' + p.l} onClick={(e) => { e.stopPropagation(); host.onPlus(id, p.k) }}>+</button>}
+            {!used(p.k) && !readOnly && <button className="rf-pb rf-ob nodrag nopan" style={sl.btn} aria-label={'Thêm Bước cho ' + p.l} title={'Thêm Bước cho ' + p.l} onClick={(e) => { e.stopPropagation(); host.onPlus(id, p.k) }}>+</button>}
           </span>) })}
       </div>
     )
