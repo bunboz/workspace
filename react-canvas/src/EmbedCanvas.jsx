@@ -97,6 +97,8 @@ function Inner({ graph, host, run, readOnly, selected, fitKey, focus }) {
         onNodeDragStart={() => host.onMoveStart?.()}
         onNodeDragStop={(_, n) => host.onMove?.(n.id, n.position.x, n.position.y)}
         onNodeClick={(_, n) => n.type === 'proto' && host.onSelect?.(n.id)}
+        onNodeDoubleClick={(_, n) => n.type === 'proto' && host.onOpen?.(n.id)}
+        zoomOnDoubleClick={false}
         onPaneClick={() => host.onPane?.()}
         onEdgeClick={(_, e) => host.onEdgeSelect?.(e.id)}
         onMove={(_, vp) => host.onView?.(vp)}
