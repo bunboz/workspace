@@ -4547,7 +4547,7 @@ function dossierHydrate(){
 }
 function flStartDrawer(){
   if(!dossierCanEdit())return;
-  const d=dossierModal('Bước bắt đầu',dossierInput('begin_title','Tên Bước (Bắt buộc)',FL.start.title||'Bắt đầu').replace('id="begin_title"','id="begin_title" maxlength="100"'),'<button class="btn btn-primary" id="begin_save">Lưu</button>');
+  const d=dossierModal('Bước bắt đầu',dossierInput('begin_title','Tên Bước *',FL.start.title||'Bắt đầu').replace('id="begin_title"','id="begin_title" maxlength="100"'),'<button class="btn btn-primary" id="begin_save">Lưu</button>');
   d.querySelector('#begin_save').onclick=()=>{const t=dossierGet('begin_title');
     if(!t){showToast('Nhập tên Bước bắt đầu.','error');return}
     if(Object.values(FL.B).some(b=>flFold(b.title)===flFold(t))){showToast('Tên Bước đã có trong Mẫu. Đặt tên khác.','error');return}
@@ -5500,7 +5500,7 @@ function flDrawer(b, isNew, t) {
   const inp = (k, ph, d, ty) => `<input class="fl-in" ${ty ? `type="${ty}" min="0"` : ''} data-f="${k}" value="${flE(v(k, d))}" placeholder="${flE(ph || '')}" autocomplete="off">`;
   const ta = (k, ph, d, h) => `<textarea class="fl-in" style="height:${h || 72}px;padding:8px 10px" data-f="${k}" placeholder="${flE(ph || '')}">${flE(v(k, d))}</textarea>`;
   const sw = (k, text, d) => `<label class="fl-sw"><input type="checkbox" data-f="${k}" ${(b[k] == null ? d : b[k]) ? 'checked' : ''}><i></i><span>${text}</span></label>`;
-  const fld = (label, inner, req) => `<div class="fl-f"><label>${label}${req ? ' <em>(Bắt buộc)</em>' : ''}</label>${inner}</div>`;
+  const fld = (label, inner, req) => `<div class="fl-f"><label>${label}${req ? ' <em>*</em>' : ''}</label>${inner}</div>`;
   const acc = (title, inner, badge) => `<details class="fl-acc"><summary><span>${title}</span>${badge ? `<em>${badge}</em>` : ''}</summary><div>${inner}</div></details>`;
   const sec = (title, hint, inner) => `<section class="fl-sec"><h4>${title}</h4><div class="fl-sg">${inner}</div></section>`;
   const mu = x => '';
@@ -5510,7 +5510,7 @@ function flDrawer(b, isNew, t) {
 
     + (b.type==='form'?'<div class="fl-f"><label>Dự phòng</label><small class="fl-mu">Không xác định được người thực hiện thì chuyển lên cấp trên kế tiếp, rồi đến nhóm Admin. Không tắt được.</small></div>':'');
   const threshold = wsReviewThresholdConfig(b);
-  const perf=b.type==='approval'?`<div class="fl-f"><label>Kiểu duyệt</label>${sel('reviewOrder',[['','Theo cách gán hiện tại'],['sequential','Tuần tự'],['parallel','Nhiều người cùng duyệt']])}</div><div id="review-list" ${b.reviewOrder?'':'hidden'}><div class="fl-f"><label>Người duyệt (Bắt buộc)</label>${flChips('approvers',wsReviewPeople(b.approvers||[]).filter(Boolean),'Chọn người duyệt')}</div><div id="review-parallel" class="fl-f"><label>Chế độ duyệt</label>${sel('reviewParallel',[['one','Một người đủ'],['all','Tất cả phải duyệt'],['threshold','Tỷ lệ hoặc số lượng']],b.reviewParallel||'all')}</div><div id="review-threshold" class="fl-f"><label>Ngưỡng đồng ý (Bắt buộc)</label><div class="ws-review-threshold-controls">${sel('reviewThresholdKind',[['count','Số người'],['percent','Tỷ lệ (%)']],threshold.kind).replace('data-f=', 'aria-label="Đơn vị ngưỡng" data-f=')}<input class="fl-in" data-f="reviewThreshold" aria-label="Ngưỡng đồng ý" aria-describedby="review-error" inputmode="decimal" value="${flE(threshold.value)}" autocomplete="off"></div><small class="fl-mu">Tỷ lệ được làm tròn lên thành số người.</small><div id="review-error" class="ws-ferr" role="alert"></div></div></div><div id="review-legacy" ${b.reviewOrder?'hidden':''}>${legacyPerf}</div>`:legacyPerf;
+  const perf=b.type==='approval'?`<div class="fl-f"><label>Kiểu duyệt</label>${sel('reviewOrder',[['','Theo cách gán hiện tại'],['sequential','Tuần tự'],['parallel','Nhiều người cùng duyệt']])}</div><div id="review-list" ${b.reviewOrder?'':'hidden'}><div class="fl-f"><label>Người duyệt *</label>${flChips('approvers',wsReviewPeople(b.approvers||[]).filter(Boolean),'Chọn người duyệt')}</div><div id="review-parallel" class="fl-f"><label>Chế độ duyệt</label>${sel('reviewParallel',[['one','Một người đủ'],['all','Tất cả phải duyệt'],['threshold','Tỷ lệ hoặc số lượng']],b.reviewParallel||'all')}</div><div id="review-threshold" class="fl-f"><label>Ngưỡng đồng ý *</label><div class="ws-review-threshold-controls">${sel('reviewThresholdKind',[['count','Số người'],['percent','Tỷ lệ (%)']],threshold.kind).replace('data-f=', 'aria-label="Đơn vị ngưỡng" data-f=')}<input class="fl-in" data-f="reviewThreshold" aria-label="Ngưỡng đồng ý" aria-describedby="review-error" inputmode="decimal" value="${flE(threshold.value)}" autocomplete="off"></div><small class="fl-mu">Tỷ lệ được làm tròn lên thành số người.</small><div id="review-error" class="ws-ferr" role="alert"></div></div></div><div id="review-legacy" ${b.reviewOrder?'hidden':''}>${legacyPerf}</div>`:legacyPerf;
   const slaBody = () => fld('Thời hạn (giờ)',inp('sla','Ví dụ: 8',0,'number'),1)
     + mu('Ví dụ: 8 giờ là một ngày làm việc. Hệ thống tự nhắc khi gần đến hạn.')
     + mu('Hệ thống nhắc khi đã dùng 50% và 80% thời gian; quá hạn báo người xử lý và quản lý trực tiếp.');
@@ -5551,7 +5551,7 @@ function flDrawer(b, isNew, t) {
     + (hasPerson ? (first?'':b.type==='form'?sec('Người thực hiện','',perf)+sec('SLA','',SPEC.sla||''):sec('Người xử lý và thời hạn', '', perf+(SPEC.sla||''))) + '<section class="fl-sec"><div class="ws-fields-heading"><h4>'+(b.type==='form'?'Trường dữ liệu':'Quyền trên trường')+'</h4>'+(dossierLocked()?'':'<button type="button" class="ws-plus" id="step-add" aria-haspopup="listbox"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" aria-hidden=\"true\"><path d=\"M12 5v14M5 12h14\"/></svg><span>'+(b.type==='form'?'Thêm trường dữ liệu':'Chọn danh sách')+'</span></button>')+'</div>'+''+'<div class="fl-sg" id="step-fields"></div>'+(b.type==='form'?'<div class="ws-step-acts"><button type="button" class="btn btn-ghost btn-sm" id="step-preview">Xem trước</button></div>':'')+'</section>' : '')
         + (false ? sec('Điều kiện điền thêm', '', '<div id="runif-box"><input type="hidden" data-f="runIfs" value="'+flE(JSON.stringify(wsRunIfRows(b)))+'"><div class="fl-f" id="runif-mode"><label>Bước này chỉ chạy khi</label>'+sel('runIfMode',[['all','Tất cả điều kiện sau đều đúng'],['any','Một trong các điều kiện sau đúng']],'all')+'</div><div id="runif-list"></div></div>') : '')
     + (basic ? sec(({task:'Kết quả thực hiện',feedback:'Cách nhận góp ý',switch:'Danh sách nhánh',wait:'Điều kiện chờ',webhook_out:'Kết nối hệ thống ngoài',auto:'Hành động tự động',end:'Kết quả cuối cùng'})[b.type]||'Cấu hình Bước', '', basic) : '')
-    + (SPEC.sla&&!hasPerson&&!first ? `<details class="fl-sec fl-secd" ${!b.sla ? 'open' : ''}><summary><b>Thời hạn xử lý (Bắt buộc)</b><span class="fl-sum">${b.sla && +b.sla ? flE(b.sla) + ' giờ' : 'Chưa đặt'}</span></summary><div class="fl-sg">${SPEC.sla}</div></details>` : '')
+    + (SPEC.sla&&!hasPerson&&!first ? `<details class="fl-sec fl-secd" ${!b.sla ? 'open' : ''}><summary><b>Thời hạn xử lý *</b><span class="fl-sum">${b.sla && +b.sla ? flE(b.sla) + ' giờ' : 'Chưa đặt'}</span></summary><div class="fl-sg">${SPEC.sla}</div></details>` : '')
     + (b.type!=='end' ? `<details class="fl-sec fl-secd"><summary><b>Tùy chọn khác</b></summary><div class="fl-adv">` + (b.type==='approval' ? acc('Số lần quay lại tối đa',(flPorts(b)||[{k:'next',l:'Đi tiếp'}]).map(o=>fld(portL(o),inp('loop_'+o.k,'Không giới hạn',b.loopLimits?.[o.k]||0,'number'))).join('')) : '') : '')
     + (b.type!=='end' ? (SPEC.adv ? SPEC.adv.join('') : '') + '</div></details>' : '');
   return `<div class="fl-dh"><div class="fl-dt"><small>${isNew ? 'Thêm Bước mới' : 'Sửa Bước'}</small><b>${t.l}</b></div><button class="fl-x" onclick="flTryClose()" aria-label="Đóng">✕</button></div><div class="fl-db">${body}</div><div class="fl-df"><button class="btn btn-secondary" onclick="flTryClose()">Hủy</button><button class="btn btn-primary" onclick="flSave()">${isNew ? 'Thêm Bước' : 'Lưu thay đổi'}</button></div>`;
@@ -5577,6 +5577,19 @@ function flFoot(b) {
     default: return DOSSIER_HUMAN.includes(b.type) ? (b.assigneeRef || b.assignee || 'Chưa chọn người xử lý') + ' · ' + sla : sla;
   }
 }
+/* Khung "Cần hoàn thiện" cập nhật ngay theo các ô đang nhập, không dùng dữ liệu đã lưu lúc mở */
+function wsLiveErrs(){const d=document.getElementById('node-config-drawer');if(!d||d.classList.contains('hidden')||!FL.draft)return;
+  const vals={};d.querySelectorAll('[data-f]').forEach(e=>{const k=e.dataset.f;if(e.type==='hidden'){if(['approvers','todos','reports','cases','runIfs'].includes(k)){try{vals[k]=JSON.parse(e.value||'[]')}catch(_){}}return}vals[k]=e.type==='checkbox'?e.checked:e.value});
+  if('slaN' in vals)vals.sla=Number(vals.slaN)*(vals.slaUnit==='ngày'?24:1);
+  const id=FL.draft.id,base=id?FL.B[id]:{type:FL.draft.type};if(!base)return;
+  const tmp={...base,...vals,id:id||'_new',type:base.type,perm:FL.draft.perm||base.perm};
+  let errs=[];try{const lb=new Set(FL.fields.map(f=>f.label)),old=id?flCfg(base,lb):[];errs=flCfg(tmp,lb).concat(((FL._val&&id&&FL._val.N[id])||[]).filter(x=>!old.includes(x)))}catch(_){return}
+  const box=d.querySelector('.fl-errbox:not(.w)');
+  if(!errs.length){if(box)box.remove();return}
+  const html='<b>Cần hoàn thiện trước khi bắt đầu dùng</b><ul>'+errs.map(x=>'<li>'+flE(x)+'</li>').join('')+'</ul>';
+  if(box)box.innerHTML=html;else{const b=document.createElement('div');b.className='fl-errbox';b.innerHTML=html;const body=d.querySelector('.fl-dbody,.fl-db')||d.firstElementChild;const h=d.querySelector('.fl-dh');h?h.after(b):d.prepend(b)}}
+document.addEventListener('input',e=>{if(e.target.closest&&e.target.closest('#node-config-drawer'))setTimeout(wsLiveErrs,0)});
+document.addEventListener('change',e=>{if(e.target.closest&&e.target.closest('#node-config-drawer'))setTimeout(wsLiveErrs,0)});
 function flSave() { if(!dossierCanEdit())return;
   const d = document.getElementById('node-config-drawer'), vals = {};
   const hasFol = !!document.getElementById('fl_fol'); if (hasFol) flFolSync();
@@ -5647,7 +5660,7 @@ function openStudio(name) {
 function openCreateServiceModal(){
   if(!DOSSIER_CATEGORIES.length){showToast('Tạo Nhóm Mẫu trước khi tạo Mẫu.');location.hash='#/categories';return}
   const visibleCategories=DOSSIER_CATEGORIES.filter(c=>wsCategoryMeta()[c]?.visible!==false).sort((a,b)=>a.localeCompare(b,'vi'));if(!visibleCategories.length){showToast('Cần có ít nhất một Nhóm Mẫu đang dùng.');return}
-  const fields=dossierInput('cs_name','Tên Mẫu (Bắt buộc)').replace('id="cs_name"','id="cs_name" maxlength="200"')+dossierSelect('cs_grp','Nhóm Mẫu (Bắt buộc)',visibleCategories,visibleCategories.includes(wsList.category)?wsList.category:visibleCategories[0])
+  const fields=dossierInput('cs_name','Tên Mẫu *').replace('id="cs_name"','id="cs_name" maxlength="200"')+dossierSelect('cs_grp','Nhóm Mẫu *',visibleCategories,visibleCategories.includes(wsList.category)?wsList.category:visibleCategories[0])
     +'<div class="fl-f"><label for="cs_desc">Mô tả</label><textarea id="cs_desc" class="fl-in" rows="3" maxlength="1000" style="height:auto"></textarea></div>'
     +'<div class="fl-f"><label for="cs_expected">Thời gian xử lý dự kiến (giờ)</label><div class="ws-dur"><input class="fl-in" id="cs_expected" type="number" min="0" autocomplete="off"></div></div>'
     +'<div class="fl-f"><label>Sử dụng cho</label>'+flChips('cs_dept',[],'Chọn phòng ban (để trống: toàn công ty)')+'</div>'
@@ -6359,7 +6372,7 @@ function wsCategoryPage(){
   return wsShell(wsListNav('Nhóm Mẫu'),'<header class="ws-category-header"><h1>Danh sách Nhóm Mẫu</h1></header>'+(DOSSIER_CATEGORIES.length?wsFilters('groups','Tìm Nhóm Mẫu','wsCategoryEdit()','Tạo Nhóm Mẫu')+'<div id="ws-e0-results">'+wsGroupTable()+'</div>':'<div class="ws-empty"><strong>Chưa có Nhóm Mẫu</strong><button type="button" class="btn btn-primary" onclick="wsCategoryEdit()">Tạo Nhóm Mẫu</button></div>'));
 }
 function wsCategoryEdit(previous){
-  const d=dossierModal(previous?'Sửa Nhóm Mẫu':'Tạo Nhóm Mẫu',dossierInput('ws-cat-name','Tên Nhóm Mẫu (Bắt buộc)',previous||'').replace('id="ws-cat-name"','id="ws-cat-name" maxlength="100" placeholder="Ví dụ: Mua sắm"')+'<div id="ws-cat-err" class="ws-ferr" role="alert"></div><div class="fl-f"><label for="ws-cat-desc">Mô tả</label><textarea class="fl-in" id="ws-cat-desc" rows="3" maxlength="500" style="height:auto">'+flE(wsCategoryMeta()[previous]?.desc||'')+'</textarea></div>'+(previous?wsStatusField(wsGroupOff(previous)):''),'<button class="btn btn-primary" id="ws-save-cat">Lưu</button>');
+  const d=dossierModal(previous?'Sửa Nhóm Mẫu':'Tạo Nhóm Mẫu',dossierInput('ws-cat-name','Tên Nhóm Mẫu *',previous||'').replace('id="ws-cat-name"','id="ws-cat-name" maxlength="100" placeholder="Ví dụ: Mua sắm"')+'<div id="ws-cat-err" class="ws-ferr" role="alert"></div><div class="fl-f"><label for="ws-cat-desc">Mô tả</label><textarea class="fl-in" id="ws-cat-desc" rows="3" maxlength="500" style="height:auto">'+flE(wsCategoryMeta()[previous]?.desc||'')+'</textarea></div>'+(previous?wsStatusField(wsGroupOff(previous)):''),'<button class="btn btn-primary" id="ws-save-cat">Lưu</button>');
   d.querySelector('#ws-save-cat').onclick=()=>{
     const name=dossierGet('ws-cat-name');
     const error=!name?'Vui lòng nhập Tên Nhóm Mẫu':DOSSIER_CATEGORIES.some(o=>o!==previous&&flFold(o)===flFold(name))?'Tên Nhóm Mẫu đã tồn tại':'';
@@ -7099,7 +7112,7 @@ function wsRunAsk(idx,key){
   const up=d=>{const o=d.closest('.modal-overlay');if(o)o.style.zIndex=2000;return d};
   const t=FL.run.t,token=t.tokens[idx],b=FL.B[token.b],go=extra=>{if(FL.run?.t!==t||t.tokens[idx]!==token)return;t.hist.push({at:Date.now(),block:b.title,act:key,...extra});flRunStep(t,idx,key);flRunPlay()};
   if(key==='ok'){const d=up(dossierModal(b.outOk||'Đồng ý','<div class="fl-f"><label>Người theo dõi</label>'+flChips('review_fol',[],'Chọn người hoặc phòng ban')+'</div>','<button class="btn btn-primary" id="review_ok_save">Xác nhận</button>'));d.querySelector('#review_ok_save').onclick=()=>{const followers=flChipList('review_fol');flAtClose();dossierClose();go({followers})};return}
-  const d=up(dossierModal(key==='rej'?'Từ chối':'Trả lại',dossierInput('review_reason','Lý do (Bắt buộc)','')+'<div id="review_reason_error" role="alert"></div>','<button class="btn btn-primary" id="review_reason_save">Xác nhận</button>'));
+  const d=up(dossierModal(key==='rej'?'Từ chối':'Trả lại',dossierInput('review_reason','Lý do *','')+'<div id="review_reason_error" role="alert"></div>','<button class="btn btn-primary" id="review_reason_save">Xác nhận</button>'));
   d.querySelector('#review_reason_save').onclick=()=>{const reason=dossierGet('review_reason');if(!reason){d.querySelector('#review_reason_error').textContent='Nhập lý do.';d.querySelector('#review_reason').focus();return}dossierClose();go({reason})};
 }
 /* Bắt buộc: luôn, hoặc khi thỏa điều kiện của chính ô đó (AC7) */
