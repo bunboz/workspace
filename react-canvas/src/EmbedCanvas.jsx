@@ -45,6 +45,7 @@ function Inner({ graph, host, run, readOnly, selected, fitKey }) {
       >
         <Background variant="dots" gap={18} size={1.2} color="#cfd4dc" />
         <Panel position="bottom-center" className="rf-tool">
+          {!readOnly && <button aria-label="Thêm Bước" title="Thêm Bước: mở danh sách, kéo thả vào sơ đồ" onClick={() => host.onAddStep?.()}><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>}
           {!readOnly && <button aria-label="Thêm ghi chú" title="Thêm ghi chú" onClick={() => { const a = document.querySelector('.react-flow')?.getBoundingClientRect(); host.onNote?.(rf.screenToFlowPosition({ x: a.left + a.width / 2 - 80, y: a.top + a.height / 2 - 40 })) }}><svg viewBox="0 0 24 24"><path d="M14 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h8l6-6V6a2 2 0 0 0-2-2h-4M14 20v-4a2 2 0 0 1 2-2h4M8 9h8"/></svg></button>}
           {!readOnly && <hr />}
           <button className={mode === 'select' ? 'on' : ''} aria-label="Chế độ chọn" title="Chế độ chọn" aria-pressed={mode === 'select'} onClick={() => setMode('select')}><svg viewBox="0 0 24 24"><path d="M5 3l14 8-6 2-2 6z" fill="currentColor"/></svg></button>
