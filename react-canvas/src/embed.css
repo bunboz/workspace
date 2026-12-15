@@ -130,3 +130,4 @@
 .rf-aw-l { right: calc(100% + 4px); justify-content: flex-start }
 .rf-aw-t { bottom: calc(100% + 4px); left: calc(50% - 15px); align-items: flex-start }
 .rf-aw-b { top: calc(100% + 4px); left: calc(50% - 15px); align-items: flex-end }
+.rf-dia .rf-tb { left: 112px; top: -34px }
