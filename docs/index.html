@@ -2179,6 +2179,8 @@ button.ws-zoom-gauge{min-width:56px;font-variant-numeric:tabular-nums}
 .ws-bc{display:flex;align-items:center;gap:8px;padding:12px 16px 0;font-size:14px;color:var(--n-700)}
 .ws-bc button{border:0;background:none;padding:0;font:inherit;color:var(--n-700);cursor:pointer}.ws-bc button:hover{color:var(--primary-500);text-decoration:underline}
 .ws-bc [aria-current]{color:var(--n-900)}
+.ws-bc .ws-bc-back{display:grid;place-items:center;width:32px;height:32px;margin-right:4px;border:1px solid var(--n-300,#d0d5dd);border-radius:8px;background:#fff;color:var(--n-900,#101828);text-decoration:none!important}.ws-bc .ws-bc-back:hover{background:var(--n-100,#f2f4f7);color:var(--primary-500);text-decoration:none}
+
 .ws-studio-title{margin:0;font-size:16px;font-weight:500;color:var(--n-900)}
 .ws-studio-top .canvas-top-left{display:flex;align-items:center;gap:12px}
 .fl-tabs{gap:8px}.fl-tabs a{font-size:16px;padding:14px 16px;color:var(--n-800);font-weight:400}
@@ -2681,6 +2683,7 @@ button.btn.btn-sm,a.btn.btn-sm{height:var(--ctl-sm)}
 .ws-more{position:relative}.ws-more>summary{list-style:none;cursor:pointer;min-width:36px;justify-content:center}.ws-more>summary::-webkit-details-marker{display:none}.ws-more>div{position:absolute;right:0;top:calc(100% + 4px);z-index:20;min-width:160px;padding:4px;background:#fff;border:1px solid var(--n-300);border-radius:6px;box-shadow:0 6px 20px #10182820;display:flex;flex-direction:column}.ws-more>div .btn{width:100%;justify-content:flex-start;margin:0}
 </style>
 <style>
+#ws-empty-hint{position:absolute;left:50%;top:calc(50% + 56px);transform:translateX(-50%);z-index:3;display:flex;flex-direction:column;gap:4px;align-items:center;text-align:center;max-width:320px;color:#475467;font-size:13px;pointer-events:none}#ws-empty-hint b{color:#101828;font-size:14px}
 #ws-403{position:fixed;inset:0;z-index:10000;display:flex;flex-direction:column;background:#f3f7f6}
 #ws-403>header{height:56px;flex:none;display:flex;align-items:center;padding:0 48px;background:#07554b}
 #ws-403>main{flex:1;display:flex;overflow:auto;padding:16px}
@@ -2831,7 +2834,6 @@ button.btn.btn-sm,a.btn.btn-sm{height:var(--ctl-sm)}
           <a href="#/settings" class="sbn sbn-child" data-route="#/settings"><span>Mẫu</span></a>
           <a href="#/shared-fields" class="sbn sbn-child" data-route="#/shared-fields"><span>Dữ liệu dùng chung</span></a>
           <a href="#/categories" class="sbn sbn-child" data-route="#/categories"><span>Nhóm Mẫu</span></a>
-          <a href="#/sla" class="sbn sbn-child" data-route="#/sla"><span>Thiết lập</span></a>
         </div>
       </nav>
       <div class="sb-footer">
@@ -3223,6 +3225,7 @@ function renderApp() {
   document.body.classList.remove('nav-open');
   wsCloseFieldPicker();
   flKmClose();
+  document.getElementById('ws-pop2')?.remove();document.getElementById('ws-tile-menu')?.remove();
   const route=getRoute();
   if(location.hash&&route!=='#/404'&&route!==location.hash.split('?')[0])history.replaceState(null,'',route);
   state.activeRoute=route;
@@ -3276,7 +3279,7 @@ function wsRows(){
   }).sort((a,b)=>wsList.sort==='name'?dossierTitle(a).localeCompare(dossierTitle(b),'vi'):wsList.sort==='reverse'?dossierTitle(b).localeCompare(dossierTitle(a),'vi'):(b.updated||0)-(a.updated||0)).sort((a,b)=>{const i=x=>{const k=DOSSIER_CATEGORIES.indexOf(x.type);return k<0?99:k};return i(a)-i(b)});
   const pages=Math.max(1,Math.ceil(matches.length/wsList.size));wsList.page=Math.min(wsList.page,pages-1);
   if(!matches.length){
-    return '<div class="ws-empty'+(state.services.length?' q':'')+'"><strong>'+(state.services.length?'Không có Mẫu phù hợp':'Chưa có Mẫu nào')+'</strong>'+(state.services.length?'Thử đổi bộ lọc hoặc từ khóa.':'Tạo Mẫu đầu tiên để bắt đầu.')+'<br><button class="btn btn-secondary" onclick="'+(state.services.length?'wsReset()':'openCreateServiceModal()')+'">'+(state.services.length?'Xóa bộ lọc':'Tạo Mẫu')+'</button></div>';
+    return '<div class="ws-empty'+(state.services.length?' q':'')+'"><strong>'+(state.services.length?'Không có Mẫu phù hợp':'Chưa có Mẫu nào')+'</strong>'+(state.services.length?(wsList.stages.length&&!wsList.q.trim()&&!wsList.category?'Chưa có Mẫu nào ở trạng thái này.':'Thử đổi bộ lọc hoặc từ khóa.'):'Tạo Mẫu đầu tiên để bắt đầu.')+'<br><button class="btn btn-secondary" onclick="'+(state.services.length?'wsReset()':'openCreateServiceModal()')+'">'+(state.services.length?'Xóa bộ lọc':'Tạo Mẫu')+'</button></div>';
   }
   let last=null;const av=nm=>'<span class="ws-who"><i>'+flE(String(nm||'?').trim().split(/\s+/).slice(-1)[0][0]||'?')+'</i>'+flE(nm||'-')+'</span>';const when=s=>s.updated?new Date(s.updated).toLocaleDateString('vi-VN'):(s.date||'');
   const mk=arr=>arr.map(s=>{
@@ -3295,20 +3298,20 @@ function wsRows(){
 function wsMoreCheck(){document.querySelectorAll('.ws-2r').forEach(g=>{const b=g.parentNode.querySelector('.ws-more');if(b)b.hidden=!(g.scrollHeight>g.clientHeight+1)})}
 window.addEventListener('resize',wsMoreCheck);
 function wsPaint(){const region=document.getElementById('ws-results');if(region)region.innerHTML=wsRows()}
-function wsTileMenu(btn){document.getElementById('ws-tile-menu')?.remove();const t=btn.closest('.ws-tile'),r=btn.getBoundingClientRect(),m=document.createElement('div');m.id='ws-tile-menu';m.setAttribute('role','menu');m.style.cssText='left:'+Math.max(8,r.right-168)+'px;top:'+(r.bottom+6)+'px';m.innerHTML='<button type="button" role="menuitem" data-a="open">Mở</button>'+(ROLE==='admin'?'<button type="button" role="menuitem" data-a="pub">Phát hành</button>':'')+'<hr><button type="button" role="menuitem" class="danger" data-a="del">Xóa Mẫu</button>';document.body.appendChild(m);const close=()=>{m.remove();document.removeEventListener('click',off,true);document.removeEventListener('keydown',esc,true)},off=e=>{if(!m.contains(e.target))close()},esc=e=>{if(e.key==='Escape')close()};m.onclick=e=>{const a=e.target.closest('button')?.dataset.a;if(!a)return;close();if(a==='open')openStudio(t.dataset.name);else if(a==='pub')wsPublishFromCard(t.dataset.name);else deleteService(t.dataset.id)};setTimeout(()=>{document.addEventListener('click',off,true);document.addEventListener('keydown',esc,true)},0);m.querySelector('button').focus()}
+function wsTileMenu(btn){document.getElementById('ws-tile-menu')?.remove();const t=btn.closest('.ws-tile'),r=btn.getBoundingClientRect(),m=document.createElement('div');m.id='ws-tile-menu';m.setAttribute('role','menu');m.style.cssText='left:'+Math.max(8,r.right-168)+'px;top:'+(r.bottom+6)+'px';m.innerHTML='<button type="button" role="menuitem" data-a="open">Mở</button>'+(ROLE==='admin'?'<button type="button" role="menuitem" data-a="pub">Xuất bản</button>':'')+'<hr><button type="button" role="menuitem" class="danger" data-a="del">Xóa Mẫu</button>';document.body.appendChild(m);const close=()=>{m.remove();document.removeEventListener('click',off,true);document.removeEventListener('keydown',esc,true)},off=e=>{if(!m.contains(e.target))close()},esc=e=>{if(e.key==='Escape')close()};m.onclick=e=>{const a=e.target.closest('button')?.dataset.a;if(!a)return;close();if(a==='open')openStudio(t.dataset.name);else if(a==='pub')wsPublishFromCard(t.dataset.name);else deleteService(t.dataset.id)};setTimeout(()=>{document.addEventListener('click',off,true);document.addEventListener('keydown',esc,true)},0);m.querySelector('button').focus()}
 function wsStageToggle(k){const a=wsList.stages,i=a.indexOf(k);k?(i<0?a.push(k):a.splice(i,1)):(a.length=0);wsList.page=0;renderApp()}
 function wsFilter(key,value){wsList[key]=value;wsList.page=0;renderApp()}
 function wsReset(){Object.assign(wsList,{q:'',stages:[],category:'',page:0});renderApp()}
 function renderSettingsTableView(){
   const cats=[...new Set([...DOSSIER_CATEGORIES,...state.services.map(s=>s.type).filter(Boolean)])];
   const category=['',...cats.sort((a,b)=>a.localeCompare(b,'vi'))].map(c=>'<option value="'+flE(c)+'"'+(wsList.category===c?' selected':'')+'>'+flE(c||'Tất cả Nhóm Mẫu')+' ('+state.services.filter(s=>!c||s.type===c).length+')</option>').join('');
-  const stages=[['','Tất cả'],['draft','Nháp'],['live','Đang hoạt động'],['off','Ngưng hoạt động']].map(([k,label])=>'<button data-value="'+k+'" aria-pressed="'+String(k?wsList.stages.includes(k):!wsList.stages.length)+'" onclick="wsStageToggle(this.dataset.value)">'+label+(()=>{const n=state.services.filter(s=>(!wsList.category||s.type===wsList.category)&&(!k||wsStage(s)===k)).length;return k&&n?' ('+n+')':''})()+'</button>').join('');
+  const stages=[['','Tất cả'],['draft','Nháp'],['live','Đang hoạt động'],['off','Ngưng hoạt động']].map(([k,label])=>'<button data-value="'+k+'" aria-pressed="'+String(k?wsList.stages.includes(k):!wsList.stages.length)+'" onclick="wsStageToggle(this.dataset.value)">'+label+(()=>{const n=state.services.filter(s=>(!wsList.category||s.type===wsList.category)&&(!k||wsStage(s)===k)).length;return k?' ('+n+')':''})()+'</button>').join('');
   return '<div class="ws-shell">'+wsListNav('Danh sách Mẫu','Mẫu')+'<section class="ws-card">'
     +'<div class="ws-main"><header class="ws-title"><h1>Danh sách Mẫu</h1></header><div class="ws-states" aria-label="Trạng thái Mẫu">'+stages+'</div>'
     +'<div class="ws-toolbar"><div class="erp-search-box"><input type="search" aria-label="Tìm Mẫu" placeholder="Tìm theo tên Mẫu…" value="'+flE(wsList.q)+'" oninput="wsList.q=this.value;wsList.page=0;wsPaint()"></div><select class="ws-catsel" aria-label="Nhóm Mẫu" onchange="wsFilter(\'category\',this.value)">'+category+'</select><button class="btn btn-primary ws-create" onclick="openCreateServiceModal()">＋ Tạo Mẫu</button></div>'
     +'<div id="ws-results">'+wsRows()+'</div></div></section></div>';
 }
-function wsCategoryMeta(){try{return JSON.parse(localStorage.getItem('workspace-category-meta')||'{}')}catch{return {}}}
+function wsCategoryMeta(){const d={'Nhân sự':{desc:'Nghỉ phép, tuyển dụng, điều chuyển, nghỉ việc'},'Tài chính':{desc:'Thanh toán, tạm ứng, hoàn ứng, hoàn tiền'},'Mua sắm':{desc:'Đề nghị mua hàng, báo giá, nhập kho'},'IT':{desc:'Cấp thiết bị, tài khoản, báo lỗi hệ thống'},'Hành chính':{desc:'Văn phòng phẩm, phòng họp, xe, thẻ ra vào'}};try{const m=JSON.parse(localStorage.getItem('workspace-category-meta')||'{}');Object.keys(d).forEach(k=>{m[k]={...d[k],...m[k]};if(!m[k].desc)m[k].desc=d[k].desc});return m}catch{return d}}
 function wsCategoryMetaSave(meta){localStorage.setItem('workspace-category-meta',JSON.stringify(meta))}
 
 /* ================= VIEW 2: CANVAS STUDIO VIEW (SUBTABS REMOVED, 100% NATIVE) ================= */
@@ -4183,7 +4186,7 @@ function deleteService(id) {
   const service=state.services.find(row=>row.id===id);
   if(!service)return;
   const info=service.name===FL.svc?FL.info:FLS[service.name]?.info;
-  if(info?.stage&&info.stage!=='draft'||info?.versions?.length){/* demo: prototype chưa có số Phiếu thật, lấy số bản phát hành */const n=info.tickets||info.versions?.length||1,d=dossierModal('Không thể xóa Mẫu','<p>Mẫu <b>'+flE(dossierTitle(service))+'</b> đã có '+n+' Phiếu nên không xóa được. Hãy dùng Tắt Mẫu này để gỡ Mẫu khỏi thư viện.</p>','');d.querySelector('.fl-df .btn-secondary').textContent='Đóng';return}
+  if(info?.stage&&info.stage!=='draft'||info?.versions?.length){/* demo: prototype chưa có số Phiếu thật, lấy số bản xuất bản */const n=info.tickets||info.versions?.length||1,d=dossierModal('Không thể xóa Mẫu','<p>Mẫu <b>'+flE(dossierTitle(service))+'</b> đã có '+n+' Phiếu nên không xóa được. Hãy dùng Tắt Mẫu này để gỡ Mẫu khỏi thư viện.</p>','');d.querySelector('.fl-df .btn-secondary').textContent='Đóng';return}
   dossierModal('Xóa Mẫu?','<p>Mẫu <b>'+flE(dossierTitle(service))+'</b> sẽ bị xóa vĩnh viễn và không khôi phục được.</p>','<button class="btn btn-danger" id="dossier_delete">Xóa</button>');
   document.getElementById('dossier_delete').onclick=()=>{
     try{
@@ -4557,6 +4560,7 @@ function dossierIssues(){
   const issues=Object.entries(flValidate().N).flatMap(([id,list])=>list.map(message=>({title:FL.B[id]?.title||'Bước khởi đầu',message,target:id})));
   if(!FL.info.desc?.trim())issues.push({message:'Nhập mô tả dùng khi nào trong Thông tin chung.',target:'inf_d'});
   if(!FL.info.managers?.length)issues.push({message:'Chọn Admin phụ trách.',target:'inf_m'});
+  if(!Object.keys(FL.B).length)issues.push({message:'Mẫu chưa có Bước nào. Thêm Bước rồi nối từ Bắt đầu.',target:'start'});
   const s=FL.start,kind=s.kind||'form',need={task:['source'],webhook_in:['account','auth','reference','address','mapping'],schedule:['cycle','time','mapping'],event:['event','mapping']}[kind]||[];
   if(need.some(k=>!s[k]))issues.push({message:'Bước khởi đầu thiếu tham số bắt buộc.',target:'start'});
   if(DOSSIER_HUMAN.includes(kind)){
@@ -4582,20 +4586,21 @@ function dossierResolve(target){
 }
 function dossierIssueRows(issues){return issues.map(i=>'<li data-hot="'+flE(i.target)+'" onmouseenter="wsIssueHot(this.dataset.hot)" onmouseleave="wsIssueHot()" onfocusin="wsIssueHot(this.dataset.hot)" onfocusout="wsIssueHot()"><div>'+(i.title?'<strong>'+flE(i.title)+'</strong>':'')+'<p>'+flE(i.message)+'</p></div><button class="btn btn-secondary btn-sm" data-target="'+flE(i.target)+'" onclick="dossierResolve(this.dataset.target)">'+(i.target==='run'?'Chạy thử':i.target==='matrix'?'Phân quyền trường':i.target.startsWith('inf_')?'Mở thông tin':'Mở Bước')+'</button></li>').join('')}
 /* Kiểu Dify: nút kiểm tra có số lỗi ngay trên thanh, bấm xem từng lỗi và nhảy tới chỗ sửa */
-function dossierChecklist(btn){const issues=dossierIssues().filter(i=>i.target!=='run'),body=issues.length?'<ul class="ws-release-checks">'+dossierIssueRows(issues)+'</ul>':'<p>Không còn lỗi cần sửa trước khi lưu.</p>',t='Thông báo lỗi ('+issues.length+')';btn?dossierPop(btn,t,body):dossierModal(t,body,'')}
+function dossierChecklist(btn){FL.tried=true;const issues=dossierIssues().filter(i=>i.target!=='run'),body=issues.length?'<ul class="ws-release-checks">'+dossierIssueRows(issues)+'</ul>':'<p>Không còn lỗi cần sửa trước khi xuất bản.</p>',t='Thông báo lỗi ('+issues.length+')';btn?dossierPop(btn,t,body):dossierModal(t,body,'')}
 function wsIssueHot(id){document.querySelectorAll('.react-flow__node.ws-hot').forEach(e=>e.classList.remove('ws-hot'));if(id)document.querySelector('.react-flow__node[data-id="'+CSS.escape(id)+'"]')?.classList.add('ws-hot')}
-function dossierCheckPaint(){const b=document.getElementById('ws_check');if(!b)return;const is=dossierIssues().filter(i=>i.target!=='run'),n=is.length,c=b.querySelector('b');document.querySelector('.ws-more>summary')?.classList.toggle('has-err',is.some(i=>String(i.target).startsWith('inf_')));b.classList.toggle('ok',!n);c.hidden=!n;c.textContent=n}
+function dossierCheckPaint(){const b=document.getElementById('ws_check');if(!b)return;const is=dossierIssues().filter(i=>i.target!=='run'),n=(Object.keys(FL.B).length||FL.tried)?is.length:0,c=b.querySelector('b');document.querySelector('.ws-more>summary')?.classList.toggle('has-err',is.some(i=>String(i.target).startsWith('inf_')));b.classList.toggle('ok',!n);c.hidden=!n;c.textContent=n}
 function dossierRelease(){
+  FL.tried=true;dossierCheckPaint();
   if(ROLE!=='admin'||!['draft','pilot'].includes(dossierStage()))return;
   const issues=dossierIssues();
   if(issues.length){
     const onlyRun=issues.length===1&&issues[0].target==='run';
     const rows=dossierIssueRows(issues);
-    dossierModal(onlyRun?'Chạy thử trước khi lưu':'Thông báo lỗi trước khi lưu','<ul class="ws-release-checks">'+rows+'</ul>','');return;
+    dossierModal(onlyRun?'Chạy thử trước khi xuất bản':'Thông báo lỗi trước khi xuất bản','<ul class="ws-release-checks">'+rows+'</ul>','');return;
   }
   const form=dossierSelect('release_mode','Đối tượng',[['live','Theo phạm vi sử dụng'],['pilot','Nhóm thử nghiệm']],'live')
-    +'<div id="release_group" hidden>'+dossierInput('release_team','Nhóm thử nghiệm')+'</div><p class="fl-mu">Phiên bản mới áp dụng cho Phiếu tạo sau thời điểm phát hành.</p>';
-  dossierModal('Lưu Mẫu',form,'<button class="btn btn-primary" id="release_confirm">Lưu</button>');
+    +'<div id="release_group" hidden>'+dossierInput('release_team','Nhóm thử nghiệm')+'</div><p class="fl-mu">Mẫu chuyển từ Nháp sang Đang hoạt động. Phiên bản mới áp dụng cho Phiếu tạo sau khi xuất bản.</p>';
+  dossierModal('Xuất bản Mẫu',form,'<button class="btn btn-primary" id="release_confirm">Xuất bản</button>');
   document.getElementById('release_mode').onchange=e=>document.getElementById('release_group').hidden=e.target.value!=='pilot';
   document.getElementById('release_confirm').onclick=()=>{
     const mode=dossierGet('release_mode'),team=dossierGet('release_team');
@@ -4606,24 +4611,24 @@ function dossierRelease(){
       list.push({at:new Date().toISOString(),snapshot:flSnapShot()});
     }
     const sv=state.services.find(x=>x.name===FL.svc);if(sv){sv.status=mode==='live'?'active':'draft';sv.version=FL.info.versions?.length?'v'+FL.info.versions.length:'-'}
-    flRunClose();FL.saved=flSnapShot();flLog(mode==='live'?'Phát hành v'+FL.info.versions.length:'Thử nghiệm · '+team);dossierPersist();dossierClose();renderApp();
+    flRunClose();FL.saved=flSnapShot();flLog(mode==='live'?'Xuất bản v'+FL.info.versions.length:'Thử nghiệm · '+team);dossierPersist();dossierClose();renderApp();
   };
 }
-/* Phát hành từ thẻ Mẫu: chọn phiên bản đã lưu, bản được chọn thành bản đang hoạt động */
+/* Xuất bản từ thẻ Mẫu: chọn phiên bản đã lưu, bản được chọn thành bản đang hoạt động */
 function wsPublishFromCard(name){let n=0;const go=()=>{if(FL.svc===name&&getRoute()==='#/studio')return wsPublishPick();if(++n<40)setTimeout(go,60)};if(FL.svc!==name||getRoute()!=='#/studio')openStudio(name);go()}
 function wsPublishPick(){
   if(ROLE!=='admin')return;const vs=FL.info.versions||[];
   if(!vs.length){showToast('Chưa có phiên bản nào. Bấm Lưu nháp để tạo phiên bản.');return}
   const live=FL.info.liveVer;
-  const rows=vs.map((v,i)=>'<label class="fl-sw" style="display:flex;gap:10px;align-items:center;padding:8px 0"><input type="radio" name="pub_v" value="'+i+'"'+(i===vs.length-1?' checked':'')+'><span><b>v'+(i+1)+'</b> · '+flE(new Date(v.at).toLocaleString('vi-VN'))+' · '+(i===live&&dossierStage()==='live'?'Đang hoạt động':v.draft?'Nháp':'Đã phát hành')+'</span></label>').reverse().join('');
-  dossierModal('Chọn phiên bản để phát hành','<div style="max-height:320px;overflow:auto">'+rows+'</div><p class="fl-mu">Phiên bản được chọn sẽ chuyển Mẫu sang Đang hoạt động. Phiếu tạo sau đó dùng phiên bản này.</p>','<button class="btn btn-primary" id="pub_ok">Phát hành</button>');
+  const rows=vs.map((v,i)=>'<label class="fl-sw" style="display:flex;gap:10px;align-items:center;padding:8px 0"><input type="radio" name="pub_v" value="'+i+'"'+(i===vs.length-1?' checked':'')+'><span><b>v'+(i+1)+'</b> · '+flE(new Date(v.at).toLocaleString('vi-VN'))+' · '+(i===live&&dossierStage()==='live'?'Đang hoạt động':v.draft?'Nháp':'Đã xuất bản')+'</span></label>').reverse().join('');
+  dossierModal('Chọn phiên bản để xuất bản','<div style="max-height:320px;overflow:auto">'+rows+'</div><p class="fl-mu">Phiên bản được chọn sẽ chuyển Mẫu sang Đang hoạt động. Phiếu tạo sau đó dùng phiên bản này.</p>','<button class="btn btn-primary" id="pub_ok">Xuất bản</button>');
   document.getElementById('pub_ok').onclick=()=>{
     const i=Number(document.querySelector('input[name=pub_v]:checked')?.value);if(!vs[i])return;
     flRestore(vs[i].snapshot);const issues=dossierIssues();
-    if(issues.length){dossierModal('Chưa phát hành được v'+(i+1),'<ul class="ws-release-checks">'+dossierIssueRows(issues)+'</ul>','');return}
+    if(issues.length){dossierModal('Chưa xuất bản được v'+(i+1),'<ul class="ws-release-checks">'+dossierIssueRows(issues)+'</ul>','');return}
     vs[i].draft=false;FL.info.liveVer=i;FL.info.stage='live';FL.info.pilot='';FL.saved=flSnapShot();
     const sv=state.services.find(x=>x.name===FL.svc);if(sv){sv.status='active';sv.version='v'+(i+1)}
-    flRunClose();flLog('Phát hành v'+(i+1));dossierPersist();dossierClose();renderApp();showToast('Đã phát hành v'+(i+1)+'.')};
+    flRunClose();flLog('Xuất bản v'+(i+1));dossierPersist();dossierClose();renderApp();showToast('Đã xuất bản v'+(i+1)+'.')};
 }
 function dossierDraft(){
   if(ROLE!=='admin'||!['live','pilot','off'].includes(dossierStage()))return;
@@ -4633,8 +4638,8 @@ function dossierDraft(){
 function dossierRetire(){
   if(ROLE!=='admin'||dossierStage()!=='live')return;
   if(!(FL.info.perms||WS_PERMS).includes('Xuất bản')){showToast('Chỉ người có quyền Xuất bản mới tắt được.');return}
-  dossierModal('Tắt Mẫu này?','<p>Mẫu <b>'+flE(currentTitle())+'</b> sẽ không còn hiện trong thư viện tạo Phiếu. Các Phiếu đang xử lý vẫn chạy tiếp đến khi kết thúc.</p>','<button class="btn btn-primary" id="release_stop">Ngừng phát hành</button>');
-  document.getElementById('release_stop').onclick=()=>{FL.info.stage='off';const sv=state.services.find(x=>x.name===FL.svc);if(sv)sv.status='inactive';flLog('Ngừng phát hành Mẫu','Phát hành','Ngừng phát hành');dossierPersist();dossierClose();renderApp()};
+  dossierModal('Tắt Mẫu này?','<p>Mẫu <b>'+flE(currentTitle())+'</b> sẽ không còn hiện trong thư viện tạo Phiếu. Các Phiếu đang xử lý vẫn chạy tiếp đến khi kết thúc.</p>','<button class="btn btn-primary" id="release_stop">Ngừng xuất bản</button>');
+  document.getElementById('release_stop').onclick=()=>{FL.info.stage='off';const sv=state.services.find(x=>x.name===FL.svc);if(sv)sv.status='inactive';flLog('Ngừng xuất bản Mẫu','Xuất bản','Ngừng xuất bản');dossierPersist();dossierClose();renderApp()};
 }
 function dossierVersionHistory(btn){
   const list=FL.info.versions||[];
@@ -4676,7 +4681,7 @@ function dossierToolbar(){
   const info=ROLE==='admin'?btn('wsOpenInfo','Thông tin')+btn('wsOpenData','Danh sách dữ liệu'):'';
   const menu=info+pages+(state==='draft'?'<button class="btn btn-secondary btn-sm" id="fl_cancel" onclick="flDiscard()" disabled title="Bỏ các thay đổi chưa lưu">Bỏ thay đổi</button>':'')+(state==='draft'?wsDraftActions():state==='live'?btn('dossierRetire','Tắt Mẫu này')+wsDraftActions():'');
   return (state==='draft'||state==='pilot'?'<button class="btn btn-secondary btn-sm ws-ibtn ws-check" id="ws_check" onclick="dossierChecklist(this)" aria-label="Thông báo lỗi" title="Thông báo lỗi"><span class="ws-lbl">Thông báo lỗi</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg><b>0</b></button>':'')+''+'<details class="ws-more"><summary class="btn btn-secondary btn-sm" aria-label="Thao tác Mẫu">⋯</summary><div>'+menu+'</div></details>'
-    +(state==='draft'?btn('dossierRelease','Lưu','blue'):state==='pilot'?btn('dossierDraft','Về bản nháp')+btn('dossierRelease','Lưu','blue'):state==='live'||state==='off'?btn('dossierDraft','Soạn bản mới','blue'):'');
+    +(state==='draft'?btn('dossierRelease','Xuất bản','blue'):state==='pilot'?btn('dossierDraft','Về bản nháp')+btn('dossierRelease','Xuất bản','blue'):state==='live'||state==='off'?btn('dossierDraft','Soạn bản mới','blue'):'');
 }
 function dossierRules(){
   if(!dossierCanEdit())return;
@@ -5073,7 +5078,7 @@ function flStudioBody(){
     +'</div><div class="ws-canvas-group">'
     +'</div></div>';
   return '<div class="ws-studio">'+wsStepPanel()+'<div class="ws-stage">'+tools
-    +'<div id="canvas-work-area" class="canvas-work-area tool-'+mode+'" tabindex="0" aria-label="Canvas lưu đồ. Dùng phím mũi tên để di chuyển, Home để xem toàn bộ." onclick="handleCanvasBgClick(event)"><div id="ws-autosave" aria-live="polite">'+wsAutosaveText()+'</div>'+(window.WSCanvas?'<div id="rf-root"></div>':'<div id="canvas-transform-layer" class="fl-layer">'+flHtml()+'</div>')+'</div>'
+    +'<div id="canvas-work-area" class="canvas-work-area tool-'+mode+'" tabindex="0" aria-label="Canvas lưu đồ. Dùng phím mũi tên để di chuyển, Home để xem toàn bộ." onclick="handleCanvasBgClick(event)"><div id="ws-autosave" aria-live="polite">'+wsAutosaveText()+'</div>'+(dossierCanEdit()&&!Object.keys(FL.B).length?'<div id="ws-empty-hint"><b>Mẫu này chưa có Bước nào</b><span>Bấm dấu + dưới sơ đồ để thêm Bước đầu tiên, rồi kéo dây từ Bắt đầu sang Bước đó.</span></div>':'')+(window.WSCanvas?'<div id="rf-root"></div>':'<div id="canvas-transform-layer" class="fl-layer">'+flHtml()+'</div>')+'</div>'
     +'<div class="fl-mini" id="fl-mini" '+(FL.mini?'':'hidden')+' aria-label="Bản đồ thu nhỏ"><svg width="200" height="150"></svg></div><div class="fl-bn" id="fl-bn"></div>'
     +'<aside id="node-config-drawer" class="hidden"></aside><aside id="fl-run" class="hidden" aria-label="Chạy thử"></aside></div><div style="display:flex;align-items:center;gap:10px">'+(dossierLocked()?'':'<button type="button" class="ws-plus" aria-label="Thêm Bước" title="Thêm Bước: chọn loại rồi kéo thả vào sơ đồ" onclick="flAddFree()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>')+'<div class="ws-legend" id="ws-legend">'+wsLegend()+'</div></div></div>';
 }
@@ -5556,7 +5561,7 @@ function flDrawer(b, isNew, t) {
   const hasPerson=SPEC.basic.includes(perf), first=wsFirst(b), basic=SPEC.basic.join('').replace(perf,'');
   const body = (errs.length ? `<div class="fl-errbox"><b>Cần hoàn thiện trước khi bắt đầu dùng</b><ul>${errs.map(x => `<li>${flE(x)}</li>`).join('')}</ul></div>` : '') + (warns.length ? `<div class="fl-errbox w"><b>Lưu ý</b><ul>${warns.map(x => `<li>${flE(x)}</li>`).join('')}</ul></div>` : '') + `<div class="fl-intro t-${t.t}"><span class="wf-node-icon fl-ic">${t.i}</span><div><span>${t.d || ''}</span>${outs ? `<span class="fl-io">Kết quả: ${flE(outs)}</span>` : ''}</div></div>`
     + sec(b.type==='form'?'Thông tin chung':'Thông tin Bước', 'Đặt tên để mọi người nhận biết công việc trong lưu đồ.', fld('Tên Bước', inp('title', 'Ví dụ: Trưởng phòng duyệt', b.title && b.title !== FT[b.type]?.l ? b.title : '').replace('data-f="title"', 'id="fl_t" maxlength="100" data-f="title"'), 1)+(b.type==='form'?fld('Mô tả cho người thực hiện','<textarea class="fl-in" data-f="desc" rows="5" maxlength="500" style="min-height:120px;resize:vertical" placeholder="Hiện ở đầu Bước khi người thực hiện điền (không bắt buộc)">'+flE(b.desc||'')+'</textarea>'):b.type==='switch'?fld('Mô tả','<textarea class="fl-in" data-f="desc" rows="3" maxlength="500" style="resize:vertical" placeholder="Chỉ hiện cho Admin trong trình thiết kế (không bắt buộc)">'+flE(b.desc||'')+'</textarea>'):''))
-    + (hasPerson ? (first?'':b.type==='form'?sec('Người thực hiện','',perf)+sec('SLA','',SPEC.sla||''):sec('Người xử lý và thời hạn', '', perf+(SPEC.sla||''))) + '<section class="fl-sec"><div class="ws-fields-heading"><h4>'+(b.type==='form'?'Trường dữ liệu':'Quyền trên trường')+'</h4>'+(dossierLocked()?'':'<button type="button" class="ws-plus" id="step-add" aria-haspopup="listbox"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" aria-hidden=\"true\"><path d=\"M12 5v14M5 12h14\"/></svg><span>'+(b.type==='form'?'Thêm trường dữ liệu':'Chọn danh sách')+'</span></button>')+'</div>'+''+'<div class="fl-sg" id="step-fields"></div>'+(b.type==='form'?'<div class="ws-step-acts"><button type="button" class="btn btn-ghost btn-sm" id="step-preview">Xem trước</button></div>':'')+'</section>' : '')
+    + (hasPerson ? (first?'':b.type==='form'?sec('Người thực hiện','',perf)+sec('SLA','',SPEC.sla||''):sec('Người xử lý và thời hạn', '', perf+(SPEC.sla||''))) + '<section class="fl-sec"><div class="ws-fields-heading"><h4>'+(b.type==='form'?'Trường dữ liệu':'Quyền trên trường')+'</h4>'+(dossierLocked()?'':'<button type="button" class="ws-plus" id="step-add" aria-haspopup="listbox"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" aria-hidden=\"true\"><path d=\"M12 5v14M5 12h14\"/></svg><span>'+'Thêm trường dữ liệu'+'</span></button>')+'</div>'+''+'<div class="fl-sg" id="step-fields"></div>'+(b.type==='form'?'<div class="ws-step-acts"><button type="button" class="btn btn-ghost btn-sm" id="step-preview">Xem trước</button></div>':'')+'</section>' : '')
         + (false ? sec('Điều kiện điền thêm', '', '<div id="runif-box"><input type="hidden" data-f="runIfs" value="'+flE(JSON.stringify(wsRunIfRows(b)))+'"><div class="fl-f" id="runif-mode"><label>Bước này chỉ chạy khi</label>'+sel('runIfMode',[['all','Tất cả điều kiện sau đều đúng'],['any','Một trong các điều kiện sau đúng']],'all')+'</div><div id="runif-list"></div></div>') : '')
     + (basic ? sec(({task:'Kết quả thực hiện',feedback:'Cách nhận góp ý',switch:'Danh sách nhánh',wait:'Điều kiện chờ',webhook_out:'Kết nối hệ thống ngoài',auto:'Hành động tự động',end:'Kết quả cuối cùng'})[b.type]||'Cấu hình Bước', '', basic) : '')
     + (SPEC.sla&&!hasPerson&&!first ? `<details class="fl-sec fl-secd" ${!b.sla ? 'open' : ''}><summary><b>Thời hạn xử lý *</b><span class="fl-sum">${b.sla && +b.sla ? flE(b.sla) + ' giờ' : 'Chưa đặt'}</span></summary><div class="fl-sg">${SPEC.sla}</div></details>` : '')
@@ -5668,7 +5673,7 @@ function openCreateServiceModal(){
   if(!DOSSIER_CATEGORIES.length){showToast('Tạo Nhóm Mẫu trước khi tạo Mẫu.');location.hash='#/categories';return}
   const visibleCategories=DOSSIER_CATEGORIES.filter(c=>wsCategoryMeta()[c]?.visible!==false).sort((a,b)=>a.localeCompare(b,'vi'));if(!visibleCategories.length){showToast('Cần có ít nhất một Nhóm Mẫu đang dùng.');return}
   const fields=dossierInput('cs_name','Tên Mẫu *').replace('id="cs_name"','id="cs_name" maxlength="200"')+dossierSelect('cs_grp','Nhóm Mẫu *',visibleCategories,visibleCategories.includes(wsList.category)?wsList.category:visibleCategories[0])
-    +'<div class="fl-f"><label for="cs_desc">Mô tả</label><textarea id="cs_desc" class="fl-in" rows="3" maxlength="1000" style="height:auto"></textarea></div>'
+    +'<div class="fl-f"><label for="cs_desc">Mô tả *</label><textarea id="cs_desc" class="fl-in" rows="3" maxlength="1000" placeholder="Mẫu này dùng khi nào?" style="height:auto"></textarea></div>'
     +'<div class="fl-f"><label for="cs_expected">Thời gian xử lý dự kiến (giờ)</label><div class="ws-dur"><input class="fl-in" id="cs_expected" type="number" min="0" autocomplete="off"></div></div>'
     +'<div class="fl-f"><label>Sử dụng cho</label>'+flChips('cs_dept',[],'Chọn phòng ban (để trống: toàn công ty)')+'</div>'
     +'<div class="fl-f"><label>Người theo dõi</label>'+flChips('cs_fol',[],'Chọn người hoặc phòng ban')+'</div>'
@@ -5678,14 +5683,14 @@ function openCreateServiceModal(){
 }
 function submitCreateService(){
   const title=dossierGet('cs_name'),group=dossierGet('cs_grp'),desc=dossierGet('cs_desc'),expected=Number(dossierGet('cs_expected')),depts=flChipList('cs_dept'),followers=flChipList('cs_fol'),hours=dossierGet('cs_expected')===''?'':expected;
-  const error=!title?'Nhập tên Mẫu.':dossierGet('cs_expected')!==''&&expected<=0?'Thời gian xử lý dự kiến phải lớn hơn 0.':'';
-  if(error){const target=document.getElementById('cs_error');target.className='fl-errbox';target.textContent=error;return}
+  const error=!title?'Nhập tên Mẫu.':!desc.trim()?'Nhập mô tả: Mẫu này dùng khi nào.':dossierGet('cs_expected')!==''&&expected<=0?'Thời gian xử lý dự kiến phải lớn hơn 0.':'';
+  if(error){const target=document.getElementById('cs_error');target.className='fl-errbox';target.textContent=error;const bad=document.getElementById(!title?'cs_name':!desc.trim()?'cs_desc':'cs_expected');['cs_name','cs_desc','cs_expected'].forEach(i=>document.getElementById(i)?.removeAttribute('aria-invalid'));bad?.setAttribute('aria-invalid','true');bad?.focus();return}
   const id='svc-'+Date.now()+'-'+Math.random().toString(36).slice(2,7),name=id;
   const now=new Date(),owner=ROLE_NAME[ROLE];
   const service={id,name,title,subtext:desc,type:group,badgeClass:'pill-blue',version:'-',status:'draft',assignee:owner,creator:owner,date:now.toLocaleDateString('vi-VN'),updated:now.getTime()};
   state.services.unshift(service);
-  FLS[name]={start:{kind:'form',title:'Bắt đầu',next:null},B:{},n:10,fields:[],info:{perms:[...WS_PERMS],group,desc,expected:hours,unit:'giờ',stage:'draft',managers:[owner],viewers:[],followers,depts,by:owner,at:now.toLocaleString('vi-VN')},log:[]};
-  dossierClose();openStudio(name);flLog('Tạo Mẫu nháp');dossierPersist();showToast('Đã tạo Mẫu nháp.');
+  FLS[name]={start:{kind:'form',title:'Bắt đầu',next:null},B:{},n:10,fields:[],info:{perms:[...WS_PERMS],group,desc,expected:hours,unit:'giờ',stage:'draft',managers:[owner],viewers:[],followers,depts,by:owner,at:now.toLocaleString('vi-VN')},log:[{at:now.getTime(),by:owner,text:'Tạo Mẫu nháp',obj:title,device:'Trình duyệt web'}]};
+  dossierClose();openStudio(name);dossierPersist();showToast('Đã tạo Mẫu nháp.');
 }
 document.querySelectorAll('.picker-item,.picker-quick-card').forEach(el => el.setAttribute('draggable', 'true'));
 /* Kéo loại Bước từ khung chọn ra sơ đồ bằng chuột (không dùng kéo thả của trình duyệt vì hay bị chặn): kéo >6px thì hiện bản đang kéo, thả trên sơ đồ thì tạo Bước ngay chỗ thả */
@@ -6101,7 +6106,7 @@ function flTicketFields(F){
 const FSET=[['#/studio','Quy trình'],['#/info','Thông tin chung'],['#/data','Danh sách dữ liệu'],['#/log','Lịch sử']],FTABS=FSET;
 function flShell(tab, body) {
   const set = FSET.some(x => x[0] === tab);
-  return `<div id="canvas-studio-view"><h1 class="sr-only">${flE(currentTitle())}${(FTABS.find(x => x[0] === tab) || [0, tab === '#/kanban' ? 'Kanban' : ''])[1] ? ' – ' + (FTABS.find(x => x[0] === tab) || [0, 'Kanban'])[1] : ''}</h1><div class="canvas-top-bar ws-studio-top"><div class="canvas-top-left">${set ? `<nav class="ws-bc" aria-label="Đường dẫn"><button type="button" class="ws-back" onclick="backToSettingsList()">Mẫu</button><span aria-hidden="true">›</span><h2 class="ws-studio-title" aria-current="page">${flE(currentTitle())}</h2></nav><span class="ws-status ${dossierStage()==='pilot'?'draft':dossierStage()}">${dossierStages[dossierStage()]==='Thử nghiệm'?'Nháp':dossierStages[dossierStage()]}</span>` : `<div class="canvas-service-title"><select class="fl-svsel" onchange="flSwitchSvc(this.value)" aria-label="Chọn Mẫu">${state.services.map(x => `<option value="${flE(x.name)}" ${x.name === FL.svc ? 'selected' : ''}>${flE(dossierTitle(x))}</option>`).join('')}</select><span class="canvas-status-pill">● Đang hoạt động</span></div>`}</div>
+  return `<div id="canvas-studio-view"><h1 class="sr-only">${flE(currentTitle())}${(FTABS.find(x => x[0] === tab) || [0, tab === '#/kanban' ? 'Kanban' : ''])[1] ? ' – ' + (FTABS.find(x => x[0] === tab) || [0, 'Kanban'])[1] : ''}</h1><div class="canvas-top-bar ws-studio-top"><div class="canvas-top-left">${set ? `<nav class="ws-bc" aria-label="Đường dẫn"><button type="button" class="ws-bc-back" onclick="backToSettingsList()" aria-label="Quay lại danh sách Mẫu" title="Quay lại danh sách Mẫu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><button type="button" class="ws-back" onclick="backToSettingsList()">Mẫu</button><span aria-hidden="true">›</span><h2 class="ws-studio-title" aria-current="page">${flE(currentTitle())}</h2></nav><span class="ws-status ${dossierStage()==='pilot'?'draft':dossierStage()}">${dossierStages[dossierStage()]==='Thử nghiệm'?'Nháp':dossierStages[dossierStage()]}</span>` : `<div class="canvas-service-title"><select class="fl-svsel" onchange="flSwitchSvc(this.value)" aria-label="Chọn Mẫu">${state.services.map(x => `<option value="${flE(x.name)}" ${x.name === FL.svc ? 'selected' : ''}>${flE(dossierTitle(x))}</option>`).join('')}</select><span class="canvas-status-pill">● Đang hoạt động</span></div>`}</div>
     <div class="canvas-top-right">${tab === '#/studio' ? `<button class="btn btn-secondary btn-sm" id="fl_run" onclick="flRunOpen()" title="Chạy thử lưu đồ với dữ liệu mẫu">▶ Chạy thử</button><button class="btn btn-secondary btn-sm" id="fl_save" onclick="flCommit()" title="Lưu thành phiên bản nháp mới">Lưu nháp</button>${dossierToolbar()}` : ''}</div></div>
     ${!set ? '' : `<nav class="fl-tabs${tab==='#/studio'?' ws-hide':''}" aria-label="Thiết lập dịch vụ">${FSET.filter(([h]) => ROLE === 'admin' || !ADMIN_ONLY.includes(h)).map(([h, l]) => `<a href="${h==='#/studio'?flE(wsCurrentStudioRoute()):h}" class="${h === tab ? 'on' : ''}"${h === tab ? ' aria-current="page"' : ''}>${l}</a>`).join('')}</nav>`}${body}</div>`;
 }
@@ -6766,10 +6771,10 @@ function wsRefreshTemplateFields(){
 function flInfoPage() {
   const i = FL.info, G = DOSSIER_CATEGORIES.filter(c=>!wsGroupOff(c)||c===FL.info.group).sort((a,b)=>a.localeCompare(b,'vi')), adminOnly = false;
   return flShell('#/info', `<div class="fl-page ws-info1"><section class="fl-card ws-info-main"><h3>Thông tin Mẫu</h3>
-    <div class="fl-f"><label>Tên Mẫu <em>(Bắt buộc)</em></label><input class="fl-in" id="inf_n" maxlength="200" value="${flE(currentTitle())}" autocomplete="off"></div>
+    <div class="fl-f"><label>Tên Mẫu *</label><input class="fl-in" id="inf_n" maxlength="200" value="${flE(currentTitle())}" autocomplete="off"></div>
     <div class="fl-2"><div class="fl-f"><label>Nhóm Mẫu</label><select class="fl-in" id="inf_g">${G.map(g => `<option ${i.group === g ? 'selected' : ''}>${g}</option>`).join('')}</select></div>
     <div class="fl-f"><label for="inf_expected">Thời gian xử lý dự kiến (giờ)</label><div class="ws-dur"><input class="fl-in" id="inf_expected" type="number" min="0" value="${flE(i.expected===''||i.expected==null?'':i.expected)}"></div></div></div>
-    <div class="fl-f"><label>Mô tả</label><textarea class="fl-in" id="inf_d" maxlength="1000" style="height:80px;padding:8px 10px" placeholder="Mô tả ngắn về Mẫu">${flE(i.desc)}</textarea></div>
+    <div class="fl-f"><label>Mô tả *</label><textarea class="fl-in" id="inf_d" maxlength="1000" style="height:80px;padding:8px 10px" placeholder="Mẫu này dùng khi nào?">${flE(i.desc)}</textarea></div>
     <h4 class="ws-info-h">Phạm vi và theo dõi</h4>
     <div class="fl-f"><label>Sử dụng cho</label>${flChips('inf_dept', i.depts||[], 'Chọn phòng ban (để trống: toàn công ty)')}<small class="fl-mu">Chọn phòng ban thì gồm cả phòng ban con. Để trống là áp dụng cho toàn công ty.</small></div>
     <div class="fl-f"><label>Người theo dõi</label>${flChips('inf_f', i.followers, 'Gõ @ để chọn người')}</div>
@@ -6827,7 +6832,7 @@ function flDirtyUI() {
   const d = flSnapShot() !== FL.saved; ['fl_cancel'].forEach(i => { const b = document.getElementById(i); if (b) b.disabled = !d; }); if (d && dossierCanEdit()) { clearTimeout(flDirtyUI.t); flDirtyUI.t = setTimeout(() => { if (!dossierCanEdit() || flSnapShot() === FL.saved) return; FL.saved = flSnapShot(); FL.savedAt = new Date(); dossierPersist(); flDirtyUI(); }, 1200); }
   const t = document.getElementById('ws-autosave'); if (t) t.textContent = wsAutosaveText();
 }
-/* Dòng trạng thái kiểu Dify: tự lưu bản nháp + trạng thái phát hành */
+/* Dòng trạng thái kiểu Dify: tự lưu bản nháp + trạng thái xuất bản */
 function wsAutosaveText() { const st = dossierStage(), tag = st === 'draft' ? 'Chưa dùng' : st === 'pilot' ? 'Đang thử nghiệm' : 'Đang hoạt động'; return (dossierCanEdit() ? 'Đã tự lưu ' + (FL.savedAt || (FL.savedAt = new Date())).toLocaleTimeString('vi-VN', { hour12: false }) + ' · ' : '') + tag; }
 function flCommit() { if(!dossierCanEdit())return;FL.saved=flSnapShot();const vs=FL.info.versions||(FL.info.versions=[]),last=vs[vs.length-1];
   /* mỗi lần Lưu nháp là một phiên bản mới (bỏ qua nếu không đổi gì so với phiên bản trước) */
