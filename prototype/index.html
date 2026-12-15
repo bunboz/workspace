@@ -5279,6 +5279,11 @@ function wsFlatDrawer(d){
     sm.insertAdjacentHTML('afterbegin','<i class="fl-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+WS_IC[k]+'"/></svg></i>')});
 }
 /* Chọn danh sách dữ liệu kiểu Dify: ô tìm + nhóm "Danh sách của Mẫu" / "Danh sách chung" + kiểu dữ liệu bên phải. Giữ <select> ẩn để phần lưu cũ vẫn đọc data-f. */
+/* Chọn trường dữ liệu cho Bước: mở popup giữa màn hình thay vì khung nhỏ dưới nút */
+function wsMountFieldModal(pop){
+  dossierModal('Chọn trường dữ liệu','<div id="ws-fp-host"></div>','<button class="btn btn-secondary" onclick="dossierClose()">Đóng</button>');
+  pop.id='ws-fp-pop';pop.style.cssText='position:static;width:100%;max-height:60vh;overflow:auto;box-shadow:none;border:0;padding:0';pop.close=()=>dossierClose();
+  document.getElementById('ws-fp-host').append(pop);setTimeout(()=>pop.querySelector('input')?.focus(),50)}
 function wsCloseFieldPicker(){
   const pop=document.getElementById('ws-fp-pop');
   if(!pop)return false;
@@ -5407,7 +5412,7 @@ function wsPermUI(draft,listId,addId){
         const draw=()=>{const q=flFold(box.value.trim()),ok=f=>flFold(f.label).includes(q),lib=wsSharedLists().filter(f=>!FL.fields.some(x=>x.sharedId===f.id)&&ok(f)),libg=lib.map(f=>'<button type="button" data-sid="'+flE(f.id)+'"><i class="ws-x sh">{x}</i><span>'+flE(f.label)+'</span><small>'+flE(wsKind(f))+'</small></button>').join(''),g=(t,a,c)=>a.length?(t?'<h5>'+t+'</h5>':'')+a.map(f=>'<button type="button" data-id="'+flE(f.id)+'"><i class="ws-x'+c+'">{x}</i><span>'+flE(f.label)+'</span><small>'+flE(wsKind(f))+'</small>'+(f.cond?'<small title="Có điều kiện hiển thị">⑂</small>':'')+(on(f)?'<em class="ws-ck" title="Đã thêm vào Bước">✓</em>':'')+'</button>').join(''):'';pl.innerHTML=g('Trường riêng của Mẫu',FL.fields.filter(f=>!f.sharedId&&ok(f)),'')+(()=>{const own=g('',FL.fields.filter(f=>f.sharedId&&ok(f)),' sh')+libg;return own?'<h5>Trường dùng chung</h5>'+own:''})()||'<p>Không có danh sách phù hợp</p>'};
         draw();box.oninput=draw;pl.onclick=ev=>{const sb=ev.target.closest('[data-sid]');if(sb){const lf=wsSharedFields().find(x=>x.id===sb.dataset.sid);if(!lf)return;if(FL.fields.some(x=>flFold(x.label)===flFold(lf.label))){showToast('Mẫu đã có danh sách cùng tên.');return}flSnap();const nid='f'+Date.now();FL.fields.push({id:nid,sharedId:lf.id,scope:'svc',label:lf.label,type:lf.type,catalogId:lf.catalogId||'',values:wsSharedValues(lf),req:false,desc:''});pop.close(true);(draft.perm||(draft.perm={}))[nid]={v:true,e:(FL.draft?.type||FL.B[FL.draft?.id]?.type)==='form'};flDirty=true;refresh();wsOpenField(nid,draft,listId,addId,()=>wsPickColumn(nid,lf));return}const b=ev.target.closest('[data-id]');if(!b)return;const f=FL.fields.find(x=>x.id===b.dataset.id);pop.close(true);if(!on(f))(draft.perm||(draft.perm={}))[b.dataset.id]={v:true,e:(FL.draft?.type||FL.B[FL.draft?.id]?.type)==='form'};flDirty=true;refresh();wsOpenField(b.dataset.id,draft,listId,addId)};
         pop.querySelector('.ws-plus').onclick=()=>{pop.close(true);if((FL.draft?.type||FL.B[FL.draft?.id]?.type)==='form')wsStepNewField(draft,listId,addId);else wsSharedEdit(null,'mau')};
-        wsMountFieldPicker(pop,add,300,true)}}
+        wsMountFieldModal(pop)}}
 /* Bước Điền thông tin: chia khung thành các thẻ, mỗi thẻ một việc, thay vì một biểu mẫu dài */
 const WS_INV={'Bằng':'Khác','Khác':'Bằng','Lớn hơn':'Nhỏ hơn hoặc bằng','Nhỏ hơn':'Lớn hơn hoặc bằng','Chứa':'Không chứa'};
 function wsRunIfRows(b){return (b.runIfs&&b.runIfs.length?b.runIfs:(b.runIfF?[{f:b.runIfF,op:b.runIfOp,v:b.runIfV,then:b.runIfThen}]:[])).map(c=>c.then==='skip'?{f:c.f,op:WS_INV[c.op||'Bằng']||c.op,v:c.v}:{f:c.f,op:c.op||'Bằng',v:c.v})}
