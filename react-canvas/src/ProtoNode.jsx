@@ -45,6 +45,15 @@ function ProtoNode({ id, data: d, selected }) {
     return (
       <div className={cls + ' rf-dia'} style={{ '--c': d.color }} title={d.bad || (d.orphan ? 'Chưa có dây nối vào Bước này' : undefined)}>
         {sides()}
+        {ports.some((p) => !used(p.k)) && (
+          <div className="rf-pend nodrag nopan">
+            {ports.filter((p) => !used(p.k)).map((p) => (
+              <button key={p.k} className="rf-pchip" title={'Kết quả này chưa nối. Bấm để thêm Bước, hoặc kéo dây từ điểm nối rồi chọn.'} disabled={readOnly} onClick={(e) => { e.stopPropagation(); host.onPlus(id, p.k, 'r') }}>
+                <span className="rf-dot" style={{ background: DOT[p.c] || DOT.neu }} />{p.l}<b>+</b>
+              </button>
+            ))}
+          </div>
+        )}
         {!readOnly && <div className="rf-tb nodrag nopan"><button aria-label="Thao tác trên Bước" title="Thao tác" onClick={(e) => { e.stopPropagation(); host.onMenu?.(id, e.clientX, e.clientY) }}>⋯</button></div>}
         <div className="rf-dm"><svg viewBox="0 0 160 160"><polygon points="80,3 157,80 80,157 3,80" /></svg><span className="rf-dt" title={d.title}><span>{d.title}{d.bad && <i className="rf-bd rf-dbd">!</i>}</span></span></div>
       </div>
