@@ -5267,7 +5267,7 @@ function flOpenDrawer(id, type) {
   FL.draft = id ? { id, perm: JSON.parse(JSON.stringify(FL.B[id].perm || {})), fol: JSON.parse(JSON.stringify(FL.B[id].fol || { fixed: [], cond: [], mode: 0 })) } : { type, perm: Object.fromEntries((FL.fields||[]).map(f=>[f.id,{v:false,e:false}])), fol: { fixed: [], cond: [], mode: 0 } }; FL.sel = id; closeActionPicker(); flRender();
   const b = id ? FL.B[id] : { type, title: '', sla: 0 }, t = FT[b.type], d = document.getElementById('node-config-drawer');
   d.classList.toggle('ws-popup',!!id);if(id){d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-label','Sửa Bước '+b.title)}else{d.removeAttribute('role');d.removeAttribute('aria-modal');d.removeAttribute('aria-label')}
-  d.innerHTML = flDrawer(b, !id, t); d.classList.remove('hidden');wsTidyDrawer(d);d.style.setProperty('--ws-c',({form:'#07554b',approval:'#7a5af8',switch:'#2e90fa'})[t]||'#07554b');window.wsStepRefresh=()=>wsPermUI(FL.draft,'step-fields','step-add');wsStepRefresh();wsMigExtra(FL);FL.draft.extra=null;wsExtraUI();if(dossierLocked())d.querySelectorAll('.fl-db input,.fl-db select,.fl-db textarea,.fl-db button,.fl-df .btn-primary').forEach(el=>el.disabled=true);
+  d.innerHTML = flDrawer(b, !id, t); d.classList.remove('hidden');wsTidyDrawer(d);if(id&&WSRF.api){const c=document.querySelector('.react-flow')?.getBoundingClientRect(),dr=d.getBoundingClientRect();WSRF.api.update({focus:{id,key:Date.now(),pad:c?Math.max(0,c.right-dr.left):0}})}d.style.setProperty('--ws-c',({form:'#07554b',approval:'#7a5af8',switch:'#2e90fa'})[t]||'#07554b');window.wsStepRefresh=()=>wsPermUI(FL.draft,'step-fields','step-add');wsStepRefresh();wsMigExtra(FL);FL.draft.extra=null;wsExtraUI();if(dossierLocked())d.querySelectorAll('.fl-db input,.fl-db select,.fl-db textarea,.fl-db button,.fl-df .btn-primary').forEach(el=>el.disabled=true);
 }
 /* Kiểu Dify: chọn loại Bước là Bước xuất hiện ngay trên lưu đồ (tên mặc định = tên loại), rồi mới mở panel để chỉnh. Không còn form "Thêm Bước mới". */
 (function(){const open=flOpenDrawer;flOpenDrawer=function(id,type){
@@ -7286,7 +7286,7 @@ document.addEventListener('mouseover', e => { if (FL.tool !== 'cut') return; con
 document.addEventListener('keydown', e => { if (e.ctrlKey || e.metaKey || e.altKey || !document.getElementById('canvas-work-area')) return; const t = e.target; if (t && (/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName) || t.isContentEditable)) return; if (e.key === 'Delete' || e.key === 'Backspace') { if (FL.selEdge) { const [o, k] = FL.selEdge.split(':'); FL.selEdge = null; e.preventDefault(); flCut({ stopPropagation() {} }, o, k); } else if (FL.sel && FL.B[FL.sel]) { e.preventDefault(); flDel(FL.sel); } return; }
   const k = e.key.toLowerCase(); if (k === 'v') flTool('select'); else if (k === 'h') flTool('hand'); else if (k === 'x') flTool('cut'); });
 </script>
-<script src="ws-canvas.js?v=49"></script>
+<script src="ws-canvas.js?v=50"></script>
 <script>
 /* ===== Canvas React Flow nhúng: đọc FL, vẽ bằng WSCanvas (ws-canvas.js), gọi lại các hàm có sẵn của prototype ===== */
 /* Dữ liệu ví dụ: mỗi Nhóm Mẫu có sẵn 20 Mẫu để xem danh sách, Xem thêm và phân trang */

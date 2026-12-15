@@ -9,7 +9,7 @@ import { Embed } from './embedContext.js'
 const nodeTypes = { proto: ProtoNode, note: NoteNode }
 const edgeTypes = { proto: ProtoEdge }
 
-function Inner({ graph, host, run, readOnly, selected, fitKey }) {
+function Inner({ graph, host, run, readOnly, selected, fitKey, focus }) {
   const [nodes, setNodes, onNodesChange] = useNodesState([])
   const [edges, setEdges, onEdgesChange] = useEdgesState([])
   const rf = useReactFlow()
@@ -25,6 +25,17 @@ function Inner({ graph, host, run, readOnly, selected, fitKey }) {
   useEffect(() => {
     if (ready && pendingFit.current) { pendingFit.current = false; rf.fitView({ padding: 0.12, maxZoom: 1 }) }
   }, [ready, nodes]) // eslint-disable-line
+  // Mở panel sửa Bước: đưa Bước đó vào giữa phần sơ đồ còn nhìn thấy (panel che bên phải)
+  useEffect(() => {
+    if (!focus?.key) return
+    const t = setTimeout(() => {
+      const n = rf.getNode(focus.id), el = document.querySelector('.react-flow'); if (!n || !el) return
+      const W = el.clientWidth, H = el.clientHeight, w = n.measured?.width || 210, h = n.measured?.height || 60
+      const z = Math.min(1, Math.max(0.7, rf.getZoom()))
+      rf.setViewport({ x: (W - (focus.pad || 0)) / 2 - (n.position.x + w / 2) * z, y: H / 2 - (n.position.y + h / 2) * z, zoom: z }, { duration: 250 })
+    }, 90)
+    return () => clearTimeout(t)
+  }, [focus?.key]) // eslint-disable-line
   // Dây tự chọn cặp cạnh ngắn nhất theo vị trí hiện tại của hai Bước (kéo Bước đi đâu dây tự đổi cạnh theo)
   const shown = useMemo(() => {
     const box = (id) => { const n = nodes.find((x) => x.id === id); const w = n?.measured?.width, h = n?.measured?.height; return n && w ? { x: n.position.x, y: n.position.y, w, h } : null }
