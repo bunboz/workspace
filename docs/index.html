@@ -5505,7 +5505,7 @@ function flDrawer(b, isNew, t) {
   const sec = (title, hint, inner) => `<section class="fl-sec"><h4>${title}</h4><div class="fl-sg">${inner}</div></section>`;
   const mu = x => '';
   const portL = p => (flPorts(b)||[]).length>1 ? 'Nếu '+p.l : 'Bước tiếp theo';
-  const legacyPerf = fld('Giao cho',b.type==='form'?sel('assignee',WS_FORM_WHO.concat(!b.assignee||WS_FORM_WHO.some(x=>x[0]===b.assignee)?[]:[[b.assignee,b.assignee]]),'Người đã xử lý Bước N'):sel('assignee',DOSSIER_ASSIGNEES),1)
+  const legacyPerf = fld('Giao cho',b.type==='form'?sel('assignee',[['','Chọn người giao việc']].concat(WS_FORM_WHO,!b.assignee||WS_FORM_WHO.some(x=>x[0]===b.assignee)?[]:[[b.assignee,b.assignee]]),''):sel('assignee',DOSSIER_ASSIGNEES,''),1)
     + fld('Người xử lý cụ thể',inp('assigneeRef','Ví dụ: Nhóm mua sắm'))
 
     + (b.type==='form'?'<div class="fl-f"><label>Dự phòng</label><small class="fl-mu">Không xác định được người thực hiện thì chuyển lên cấp trên kế tiếp, rồi đến nhóm Admin. Không tắt được.</small></div>':'');
@@ -5515,7 +5515,7 @@ function flDrawer(b, isNew, t) {
     + mu('Ví dụ: 8 giờ là một ngày làm việc. Hệ thống tự nhắc khi gần đến hạn.')
     + mu('Hệ thống nhắc khi đã dùng 50% và 80% thời gian; quá hạn báo người xử lý và quản lý trực tiếp.');
   /* US_12 AC12: kỳ vọng số + giờ/ngày, hai mốc nhắc, người nhận khi quá hạn */
-  const slaForm = () => fld('Thời hạn (giờ)',inp('slaN','Số giờ, ví dụ: 24',b.sla>0?b.sla:24,'number'),1)
+  const slaForm = () => fld('Thời hạn (giờ)',inp('slaN','Số giờ, ví dụ: 24',b.sla>0?b.sla:'','number'),1)
     + fld('Nhắc lần 1 (% thời gian đã dùng)',inp('warnFirst','50',50,'number'))
     + fld('Nhắc lần 2 (%, không bắt buộc)',inp('warnSecond','80',80,'number'))
     + fld('Người nhận khi quá hạn',sel('overdueTo',['Người thực hiện và quản lý trực tiếp','Người thực hiện, quản lý trực tiếp và thêm nhóm'],'Người thực hiện và quản lý trực tiếp')+'<div class="fl-f" id="overdue-grp" '+(String(b.overdueTo||'').includes('thêm nhóm')?'':'hidden')+'><label>Nhóm nhận thêm</label>'+sel('overdueGroup',[['','Chọn nhóm'],...['Nhóm mua sắm','Nhóm IT','Nhóm nhân sự','Nhóm quản lý'].map(x=>[x,x])],'')+'</div>');
