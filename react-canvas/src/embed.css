@@ -158,3 +158,9 @@
 .rf-rect.sel .rf-dm rect { stroke-width: 3 }
 .rf-rect .rf-dm .rf-dt { left: 20px; width: 160px }
 .rf-rect .rf-tb { left: 150px; top: -34px }
+
+.rf-dia.rf-nd, .rf-dia.rf-nd.bad, .rf-dia.rf-nd.orphan { border: 0 }
+.rf-dia.bad .rf-dm :is(rect, polygon) { stroke: #f04438; stroke-width: 3 }
+.rf-dia.orphan .rf-dm :is(rect, polygon) { stroke: #f79009; stroke-dasharray: 6 4 }
+.rf-rect .rf-dm .rf-ni { position: absolute; left: 16px; top: 50%; transform: translateY(-50%) }
+.rf-rect .rf-dm .rf-dt { left: 56px; width: 128px }
