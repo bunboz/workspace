@@ -5680,7 +5680,7 @@ function openCreateServiceModal(){
   const visibleCategories=DOSSIER_CATEGORIES.filter(c=>wsCategoryMeta()[c]?.visible!==false).sort((a,b)=>a.localeCompare(b,'vi'));if(!visibleCategories.length){showToast('Cần có ít nhất một Nhóm Mẫu đang dùng.');return}
   const fields=dossierInput('cs_name','Tên Mẫu *').replace('id="cs_name"','id="cs_name" maxlength="200"')+dossierSelect('cs_grp','Nhóm Mẫu *',visibleCategories,visibleCategories.includes(wsList.category)?wsList.category:visibleCategories[0])
         +'<div class="fl-f"><label for="cs_desc">Mô tả</label><textarea id="cs_desc" class="fl-in" rows="3" maxlength="1000" style="height:auto"></textarea></div>'
-    +'<div class="fl-f"><label for="cs_expected">Thời gian xử lý dự kiến (giờ)</label><div class="ws-dur"><input class="fl-in" id="cs_expected" type="number" min="0" autocomplete="off"></div></div>'
+    +'<div class="fl-f"><label for="cs_expected">Thời gian xử lý dự kiến (giờ)</label><div class="ws-dur" style="grid-template-columns:1fr"><input class="fl-in" id="cs_expected" type="number" min="0" autocomplete="off"></div></div>'
     +'<div class="fl-f"><label>Sử dụng cho</label>'+flChips('cs_dept',[],'Chọn phòng ban hoặc người (để trống: toàn công ty)')+'</div>'
     +'<div class="fl-f"><label>Người theo dõi</label>'+flChips('cs_fol',[],'Chọn người hoặc phòng ban')+'</div>'
     +'<div id="cs_error" role="alert"></div>';
