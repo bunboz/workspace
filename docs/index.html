@@ -7291,7 +7291,7 @@ function wsRfGraph(){
     data:empty?{empty:true}:{label:'Bắt đầu',icon:'▶',svg:'<path d="M8 5v14l11-7z"/>',color:WSRF_COL.form,title:FL.start.title||currentTitle(),ports:[{k:'next',l:'',c:'neu'}],bad:(V.N.start||[]).join(' · ')}});
   Object.values(FL.B).forEach(b=>{
     const t=FT[b.type],bad=(V.N[b.id]||[]).join(' · '),sub=wsFirst(b)?'':[b.assignee,b.sla?'Hạn '+b.sla+' giờ':''].filter(Boolean).join(' · ');
-    nodes.push({id:b.id,type:'proto',position:wsRfPos(b),data:{label:t.l,untitled:!b.title,icon:(t.l[0]||'?').toUpperCase(),svg:WS_ST[b.type]?.[1],diamond:['switch','approval'].includes(b.type),hasIn:true,
+    nodes.push({id:b.id,type:'proto',position:wsRfPos(b),data:{label:t.l,untitled:!b.title,icon:(t.l[0]||'?').toUpperCase(),svg:WS_ST[b.type]?.[1],diamond:b.type==='switch',hasIn:true,
       color:b.type==='end'&&b.endResult&&b.endResult!=='Hoàn tất'?'#f04438':WSRF_COL[b.type]||'#667085',
       title:b.title||t.l,sub,ports:b.type==='end'?[]:(flPorts(b)||[{k:'next',l:'',c:'neu'}]),bad,orphan:!RC.has(b.id)}});
   });
