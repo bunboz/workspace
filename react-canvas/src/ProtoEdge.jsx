@@ -20,10 +20,10 @@ export default function ProtoEdge(p) {
       )}
       {!readOnly && (
         <EdgeLabelRenderer>
-          <div className={'rf-eplus nodrag nopan' + (p.data?.label ? ' rf-haslab' : '')} style={{ transform: `translate(-50%,-50%) translate(${x}px,${y}px)` }}>
+          <div className={'rf-eplus nodrag nopan' + (p.selected ? ' rf-esel' : '') + (p.data?.label ? ' rf-haslab' : '')} style={{ transform: `translate(-50%,-50%) translate(${x}px,${y}px)` }}>
             <i className="rf-edot" />
             <span className="rf-ebtns">
-              <button className="rf-pb rf-cut" title="Xóa dây nối" aria-label="Xóa dây nối" onClick={() => host.onCut(p.source, p.sourceHandle)}>×</button>
+              <button className="rf-pb rf-cut" title="Xóa dây nối" aria-label="Xóa dây nối" onClick={() => host.onCut(p.source, p.id.slice(p.source.length + 1))}>×</button>
             </span>
           </div>
         </EdgeLabelRenderer>

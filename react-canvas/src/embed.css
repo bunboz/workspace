@@ -186,3 +186,6 @@
 /* Bước nhiều nhánh (Duyệt): chấm chỉ để hiển thị dây, không tương tác; nối bằng các ô kết quả bên phải */
 .rf-nd .react-flow__handle.rf-multi { pointer-events: none }
 #rf-root:has(.react-flow__connection) .rf-nd .react-flow__handle.rf-multi { pointer-events: auto }
+/* dây đang chọn: nút xóa luôn hiện (cũng xóa được bằng phím Delete) */
+.rf-eplus.rf-esel .rf-pb { display: flex }
+.rf-eplus.rf-esel .rf-edot { display: none }
