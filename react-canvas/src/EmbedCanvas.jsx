@@ -25,11 +25,23 @@ function Inner({ graph, host, run, readOnly, selected, fitKey }) {
   useEffect(() => {
     if (ready && pendingFit.current) { pendingFit.current = false; rf.fitView({ padding: 0.12, maxZoom: 1 }) }
   }, [ready, nodes]) // eslint-disable-line
-  const ctx = useMemo(() => ({ host, nodes, edges, run, readOnly }), [host, nodes, edges, run, readOnly])
+  // Dây tự chọn cặp cạnh ngắn nhất theo vị trí hiện tại của hai Bước (kéo Bước đi đâu dây tự đổi cạnh theo)
+  const shown = useMemo(() => {
+    const box = (id) => { const n = nodes.find((x) => x.id === id); const w = n?.measured?.width, h = n?.measured?.height; return n && w ? { x: n.position.x, y: n.position.y, w, h } : null }
+    return edges.map((e) => {
+      const a = box(e.source), b = box(e.target); if (!a || !b) return e
+      const gx = Math.max(b.x - (a.x + a.w), a.x - (b.x + b.w)), gy = Math.max(b.y - (a.y + a.h), a.y - (b.y + b.h))
+      const dx = b.x + b.w / 2 - (a.x + a.w / 2), dy = b.y + b.h / 2 - (a.y + a.h / 2)
+      const horiz = gx > 0 || gy > 0 ? gx >= gy : Math.abs(dx) >= Math.abs(dy)
+      const [s, t] = horiz ? (dx >= 0 ? ['r', 'l'] : ['l', 'r']) : (dy >= 0 ? ['b', 't'] : ['t', 'b'])
+      return { ...e, sourceHandle: 's-' + s, targetHandle: 's-' + t }
+    })
+  }, [nodes, edges])
+  const ctx = useMemo(() => ({ host, nodes, edges: shown, run, readOnly }), [host, nodes, shown, run, readOnly])
   return (
     <Embed.Provider value={ctx}>
       <ReactFlow
-        nodes={nodes} edges={edges} onNodesChange={onNodesChange} onEdgesChange={onEdgesChange}
+        nodes={nodes} edges={shown} onNodesChange={onNodesChange} onEdgesChange={onEdgesChange}
         nodeTypes={nodeTypes} edgeTypes={edgeTypes} minZoom={0.2} maxZoom={1.5}
         nodesDraggable={!readOnly && mode === 'select'} panOnDrag={mode === 'hand' ? true : [1, 2]} selectionOnDrag={mode === 'select'} nodesConnectable={!readOnly} deleteKeyCode={null}
         isValidConnection={(c) => c.source !== c.target}
