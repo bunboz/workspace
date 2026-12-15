@@ -7260,7 +7260,7 @@ document.addEventListener('mouseover', e => { if (FL.tool !== 'cut') return; con
 document.addEventListener('keydown', e => { if (e.ctrlKey || e.metaKey || e.altKey || !document.getElementById('canvas-work-area')) return; const t = e.target; if (t && (/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName) || t.isContentEditable)) return; if (e.key === 'Delete' || e.key === 'Backspace') { if (FL.selEdge) { const [o, k] = FL.selEdge.split(':'); FL.selEdge = null; e.preventDefault(); flCut({ stopPropagation() {} }, o, k); } else if (FL.sel && FL.B[FL.sel]) { e.preventDefault(); flDel(FL.sel); } return; }
   const k = e.key.toLowerCase(); if (k === 'v') flTool('select'); else if (k === 'h') flTool('hand'); else if (k === 'x') flTool('cut'); });
 </script>
-<script src="ws-canvas.js?v=44"></script>
+<script src="ws-canvas.js?v=45"></script>
 <script>
 /* ===== Canvas React Flow nhúng: đọc FL, vẽ bằng WSCanvas (ws-canvas.js), gọi lại các hàm có sẵn của prototype ===== */
 /* Dữ liệu ví dụ: mỗi Nhóm Mẫu có sẵn 20 Mẫu để xem danh sách, Xem thêm và phân trang */
@@ -7297,7 +7297,7 @@ function wsRfGraph(){
     if(b.type==='end'||(id==='start'&&empty))return;
     (id==='start'?[{k:'next'}]:flPorts(b)||[{k:'next'}]).forEach(p=>{
       const to=flGet(id,p.k),e=id+':'+p.k;
-      if(to&&FL.B[to]){const sd=b.sides?.[p.k]||['r','l'];edges.push({id:e,source:id,sourceHandle:'s-'+sd[0],targetHandle:'s-'+sd[1],target:to,type:'proto',selected:FL.selEdge===e,markerEnd:{type:'arrowclosed',color:'#98a2b3',width:14,height:14},data:{bad:V.W[e],back:id!=='start'&&flBack(b,p.k),label:id!=='start'&&(flPorts(b)||[]).length>1?p.l:''}})}
+      if(to&&FL.B[to]){const sd=b.sides?.[p.k]||['r','l'];edges.push({id:e,source:id,sourceHandle:'s-'+sd[0],targetHandle:'s-'+sd[1],target:to,type:'proto',selected:FL.selEdge===e,markerEnd:{type:'arrowclosed',color:'#98a2b3',width:14,height:14},data:{fixed:!!sd[2],bad:V.W[e],back:id!=='start'&&flBack(b,p.k),label:id!=='start'&&(flPorts(b)||[]).length>1?p.l:''}})}
     });
   });
   (FL.notes||[]).forEach(n=>nodes.push({id:n.id,type:'note',position:{x:n.x,y:n.y},data:{text:n.text},zIndex:1000}));
@@ -7327,7 +7327,7 @@ const WSRF_HOST={
     const k=(ps.find(p=>!flGet(o,p.k))||{}).k;
     if(!k){showToast('Mọi kết quả của Bước này đã có dây nối. Hãy xóa một dây trước.');return}
     const r=flConnCheck(o,k,to);if(!r.ok){showToast(r.msg||'Không nối được hai Bước này.');return}flCnApply(o,k,r.plan);
-    const td=String(th||'').startsWith('s-')?th.slice(2):'l';src.sides=src.sides||{};src.sides[k]=[sd,td];
+    const td=String(th||'').startsWith('s-')?th.slice(2):'l';src.sides=src.sides||{};src.sides[k]=[sd,td,1];
     if(ps.length>1)showToast('Đã nối kết quả “'+(ps.find(p=>p.k===k).l||k)+'”.')},
   onDropNew(o,h,pos){if(!dossierCanEdit())return;const b=o==='start'?FL.start:FL.B[o];if(!b||b.type==='end')return;
     const ps=o==='start'?[{k:'next'}]:flPorts(b)||[{k:'next'}],sd=String(h).startsWith('s-')?h.slice(2):'r',k=(ps.find(p=>!flGet(o,p.k))||{}).k;

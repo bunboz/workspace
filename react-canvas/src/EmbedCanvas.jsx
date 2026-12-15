@@ -30,7 +30,7 @@ function Inner({ graph, host, run, readOnly, selected, fitKey }) {
     const box = (id) => { const n = nodes.find((x) => x.id === id); const w = n?.measured?.width, h = n?.measured?.height; return n && w ? { x: n.position.x, y: n.position.y, w, h } : null }
     const pt = (r, k) => (k === 't' ? [r.x + r.w / 2, r.y] : k === 'r' ? [r.x + r.w, r.y + r.h / 2] : k === 'b' ? [r.x + r.w / 2, r.y + r.h] : [r.x, r.y + r.h / 2])
     const first = edges.map((e) => {
-      const a = box(e.source), b = box(e.target); if (!a || !b) return { ...e, _ok: false }
+      const a = box(e.source), b = box(e.target); if (!a || !b || e.data?.fixed) return { ...e, _ok: false } // dây người dùng tự chọn cổng thì giữ nguyên
       const gx = Math.max(b.x - (a.x + a.w), a.x - (b.x + b.w)), gy = Math.max(b.y - (a.y + a.h), a.y - (b.y + b.h))
       const dx = b.x + b.w / 2 - (a.x + a.w / 2), dy = b.y + b.h / 2 - (a.y + a.h / 2)
       const horiz = gx > 0 || gy > 0 ? gx >= gy : Math.abs(dx) >= Math.abs(dy)
