@@ -172,3 +172,7 @@
 .rf-rect.orphan .rf-dm rect { stroke: #f79009; stroke-width: 1.5; stroke-dasharray: 5 3 }
 .rf-rect .rf-dm .rf-dt { justify-content: flex-start; text-align: left; left: 52px; width: 134px }
 .rf-rect .rf-dm .rf-dt > span { text-align: left }
+
+/* Bước đã nối đủ kết quả (vd Duyệt: Đồng ý, Từ chối, Trả lại): cổng chỉ nhận dây vào, không có dấu + */
+.rf-nd .react-flow__handle.rf-full:hover { width: 12px; height: 12px; background: #fff; border-color: var(--line); cursor: default }
+.rf-nd .react-flow__handle.rf-full:hover::after { content: none }

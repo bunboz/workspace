@@ -20,7 +20,7 @@ function ProtoNode({ id, data: d, selected }) {
   }
   const ports = d.ports || [], multi = ports.length > 1, base = HEAD + (d.sub ? SUB : 0)
   const hon = new Set(edges.flatMap((e) => [e.source === id && e.sourceHandle, e.target === id && e.targetHandle]).filter(Boolean)) // cổng đã có dây thì luôn hiện
-  const hc = (h) => (hon.has(h) ? 'rf-hon' : undefined)
+  const hc = (h) => [hon.has(h) && 'rf-hon', !(d.ports || []).some((p) => !edges.some((e) => e.id === id + ':' + p.k)) && 'rf-full'].filter(Boolean).join(' ') || undefined // rf-full: mọi kết quả đã có dây, chỉ còn nhận dây vào
   const used = (k) => edges.some((e) => e.id === id + ':' + k)
   // kiểu draw.io: rê vào Bước hiện 4 mũi tên ở 4 cạnh; bấm thì thêm Bước mới phía đó và nối luôn
   const free = (d.ports || []).find((p) => !used(p.k))
@@ -36,7 +36,7 @@ function ProtoNode({ id, data: d, selected }) {
   ))
   const cls = ['rf-nd', selected && 'sel', d.orphan && 'orphan', d.bad && 'bad',
     run?.cur === id ? 'rcur' : run?.trail.includes(id) && 'rdone'].filter(Boolean).join(' ')
-  const hid = (pos, sid) => <Handle key={sid} id={sid} className={hc(sid)} type="source" position={pos} isConnectable={!readOnly} onClick={() => clickAdd(sid.slice(2))} />
+  const hid = (pos, sid) => <Handle key={sid} id={sid} className={hc(sid)} type="source" position={pos} isConnectable={!readOnly} isConnectableStart={!readOnly && !(hc(sid) || '').includes('rf-full')} onClick={() => clickAdd(sid.slice(2))} />
   // 4 cổng ở bốn cạnh (connectionMode loose): kéo từ cổng bất kỳ, thả vào cổng bất kỳ của Bước đích
   // mỗi Bước chỉ có đúng 4 điểm nối ở giữa 4 cạnh (trên, phải, dưới, trái)
   const sides = () => [['t', Position.Top], ['r', Position.Right], ['b', Position.Bottom], ['l', Position.Left]].map(([k, pos]) => hid(pos, 's-' + k))
