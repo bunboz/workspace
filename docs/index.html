@@ -7260,7 +7260,7 @@ document.addEventListener('mouseover', e => { if (FL.tool !== 'cut') return; con
 document.addEventListener('keydown', e => { if (e.ctrlKey || e.metaKey || e.altKey || !document.getElementById('canvas-work-area')) return; const t = e.target; if (t && (/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName) || t.isContentEditable)) return; if (e.key === 'Delete' || e.key === 'Backspace') { if (FL.selEdge) { const [o, k] = FL.selEdge.split(':'); FL.selEdge = null; e.preventDefault(); flCut({ stopPropagation() {} }, o, k); } else if (FL.sel && FL.B[FL.sel]) { e.preventDefault(); flDel(FL.sel); } return; }
   const k = e.key.toLowerCase(); if (k === 'v') flTool('select'); else if (k === 'h') flTool('hand'); else if (k === 'x') flTool('cut'); });
 </script>
-<script src="ws-canvas.js?v=45"></script>
+<script src="ws-canvas.js?v=47"></script>
 <script>
 /* ===== Canvas React Flow nhúng: đọc FL, vẽ bằng WSCanvas (ws-canvas.js), gọi lại các hàm có sẵn của prototype ===== */
 /* Dữ liệu ví dụ: mỗi Nhóm Mẫu có sẵn 20 Mẫu để xem danh sách, Xem thêm và phân trang */
@@ -7339,6 +7339,9 @@ const WSRF_HOST={
       const q=sd==='r'?{x:p.x+w+110,y:p.y}:sd==='l'?{x:p.x-w-110,y:p.y}:sd==='b'?{x:p.x,y:p.y+h+70}:{x:p.x,y:p.y-h-70};
       FL.pend.at={x:q.y/WSRF.ay,y:q.x/WSRF.ax};b.sides=b.sides||{};b.sides[k]=[sd,opp]}
     handleMenuAddBlock()},
+  onReconnect(eid,c){if(!dossierCanEdit())return;const[o,k]=eid.split(':'),s=o==='start'?FL.start:FL.B[o];if(!s)return;
+    if(c.source===o){if(c.target===flGet(o,k)&&!c.targetHandle)return;const r=flConnCheck(o,k,c.target);if(!r.ok){showToast(r.msg||'Không nối được hai Bước này.');return}flCnApply(o,k,r.plan);s.sides=s.sides||{};s.sides[k]=[String(c.sourceHandle).slice(2),String(c.targetHandle).slice(2),1];flRender();return}
+    const to=flGet(o,k);this.onCut(o,k);this.onConnect(c.source,c.sourceHandle,to,c.targetHandle)},
   onCut(o,k){const s=o==='start'?FL.start:FL.B[o];if(s?.sides)delete s.sides[k];flCut({stopPropagation(){}},o,k)},
   /* Menu "⋯" và chuột phải trên Bước: dùng lại đúng mục của flKebab */
   onMenu(id,x,y){const ev={stopPropagation(){},currentTarget:{getBoundingClientRect:()=>({left:x,right:x+250,bottom:y})}};flMenu(ev,[['Sửa',()=>flOpenDrawer(id)],['Đổi tên',()=>flRename({stopPropagation(){}},id)],['Nhân đôi',()=>flDup(id)],['Xóa',()=>flDel(id),'del']],x,y+4)},

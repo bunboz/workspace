@@ -39,7 +39,7 @@ function Inner({ graph, host, run, readOnly, selected, fitKey }) {
     })
     // một cổng không vừa là điểm ra vừa là điểm vào: dây quay ngược chuyển sang cổng khác của Bước
     const out = new Set(first.filter((e) => e._ok).map((e) => e.source + e.sourceHandle)), inn = new Set(first.filter((e) => e._ok).map((e) => e.target + e.targetHandle))
-    return first.map(({ _ok, _a, _b, ...e }) => {
+    const rows = first.map(({ _ok, _a, _b, ...e }) => {
       if (!_ok) return e
       const clash = (src, tgt) => (inn.has(e.source + 's-' + src) ? 1 : 0) + (out.has(e.target + 's-' + tgt) ? 1 : 0)
       const cur = clash(e.sourceHandle.slice(2), e.targetHandle.slice(2)); if (!cur) return e
@@ -50,6 +50,19 @@ function Inner({ graph, host, run, readOnly, selected, fitKey }) {
       }
       return { ...e, sourceHandle: 's-' + best.sk, targetHandle: 's-' + best.tk }
     })
+    // nhiều dây đi ra cùng một cổng (vd Duyệt: Đồng ý, Từ chối, Trả lại): dây trên cùng ra cổng trên, dưới cùng ra cổng dưới, ở giữa giữ cổng cũ → không chồng lên nhau
+    const grp = {}
+    first.forEach((f, i) => { if (f._ok) (grp[f.source + f.sourceHandle] ||= []).push(i) })
+    Object.values(grp).forEach((ix) => {
+      if (ix.length < 3) return
+      const h = first[ix[0]].sourceHandle.slice(2), horiz = h === 'r' || h === 'l'
+      const key = (i) => { const b = first[i]._b; return horiz ? b.y + b.h / 2 : b.x + b.w / 2 }
+      const o2 = [...ix].sort((x, y) => key(x) - key(y))
+      rows[o2[0]] = { ...rows[o2[0]], sourceHandle: 's-' + (horiz ? 't' : 'l') }
+      rows[o2[o2.length - 1]] = { ...rows[o2[o2.length - 1]], sourceHandle: 's-' + (horiz ? 'b' : 'r') }
+    })
+    return rows
+
   }, [nodes, edges])
   const ctx = useMemo(() => ({ host, nodes, edges: shown, run, readOnly }), [host, nodes, shown, run, readOnly])
   return (
@@ -67,7 +80,7 @@ function Inner({ graph, host, run, readOnly, selected, fitKey }) {
         onMove={(_, vp) => host.onView?.(vp)}
         onNodeContextMenu={(e, n) => { e.preventDefault(); n.type === 'proto' && host.onMenu?.(n.id, e.clientX, e.clientY) }}
         onPaneContextMenu={(e) => { e.preventDefault(); host.onPaneMenu?.(e.clientX, e.clientY) }}
-        connectionMode="loose" connectOnClick={false}
+        connectionMode="loose" connectOnClick={false} edgesReconnectable={!readOnly} reconnectRadius={16} onReconnect={(old, c) => host.onReconnect?.(old.id, c)}
         // kéo dây ra chỗ trống rồi thả (kiểu Lucidchart): host mở bảng chọn loại Bước, tạo Bước tại chỗ thả và nối dây
         onConnectEnd={(e, st) => {
           if (readOnly || st.isValid || !st.fromHandle || !st.fromNode) return
