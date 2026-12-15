@@ -97,8 +97,10 @@
 .rf-dm .rf-dt { position: absolute; left: 36px; top: 50%; width: 88px; transform: translateY(-50%); text-align: center; font-size: 13px; font-weight: 600; line-height: 1.25; color: #101828; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; word-break: break-word }
 .rf-dbd { position: absolute; right: 30px; top: 22px }
 .rf-dia .rf-tb { left: 56px; top: -30px }
-.rf-elab { position: absolute; pointer-events: none; background: #f8f9fa; padding: 1px 6px; font-size: 12px; font-weight: 600; color: #344054; white-space: nowrap; margin-left: 40px }
+.rf-elab { position: absolute; pointer-events: none; background: #f8f9fa; padding: 1px 6px; font-size: 12px; font-weight: 600; color: #344054; white-space: nowrap }
 
 /* Cổng nối chỉ hiện khi rê vào Bước, khi Bước đang chọn, khi cổng đã có dây, hoặc lúc đang kéo dây */
 .rf-nd .react-flow__handle { opacity: 0; transition: opacity .12s }
 .rf-nd:hover .react-flow__handle, .rf-nd.sel .react-flow__handle, .rf-nd .react-flow__handle.rf-hon, #rf-root:has(.react-flow__connection) .rf-nd .react-flow__handle { opacity: 1 }
+
+.rf-haslab .rf-edot { display: none }

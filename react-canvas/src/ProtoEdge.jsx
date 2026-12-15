@@ -15,12 +15,12 @@ export default function ProtoEdge(p) {
       <title>{bad || ''}</title>
       {p.data?.label && (
         <EdgeLabelRenderer>
-          <div className="rf-elab nodrag nopan" style={{ transform: `translate(-50%,-50%) translate(${p.sourcePosition === 'bottom' ? p.sourceX : p.sourceX + 6}px,${p.sourcePosition === 'bottom' ? p.sourceY + 30 : p.sourceY}px)`, marginLeft: p.sourcePosition === 'bottom' ? 0 : undefined }}>{p.data.label}</div>
+          <div className="rf-elab nodrag nopan" style={{ transform: `translate(-50%,-50%) translate(${x}px,${y}px)` }}>{p.data.label}</div>
         </EdgeLabelRenderer>
       )}
       {!readOnly && (
         <EdgeLabelRenderer>
-          <div className="rf-eplus nodrag nopan" style={{ transform: `translate(-50%,-50%) translate(${x}px,${y}px)` }}>
+          <div className={'rf-eplus nodrag nopan' + (p.data?.label ? ' rf-haslab' : '')} style={{ transform: `translate(-50%,-50%) translate(${x}px,${y}px)` }}>
             <i className="rf-edot" />
             <span className="rf-ebtns">
               <button className="rf-pb" title="Chèn Bước vào giữa" aria-label="Chèn Bước vào giữa" onClick={() => host.onPlus(p.source, p.sourceHandle)}>+</button>
