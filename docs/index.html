@@ -4773,7 +4773,7 @@ function flCfg(b, labels) {
   return m;
 }
 function flValidate() {
-  const B = FL.B, N = {}, W = {}, WARN = {}, add = (o, id, m) => { (o[id] = o[id] || []).push(m); }, nm = id => (id === 'start' ? 'Bắt đầu' : B[id].title), labels = new Set(FL.fields.map(f => f.label)), BACK = ['more', 'rej', 'fail'];
+  const B = FL.B, N = {}, W = {}, WARN = {}, add = (o, id, m) => { (o[id] = o[id] || []).push(m); }, nm = id => (id === 'start' ? 'Bắt đầu' : B[id].title || FT[B[id].type].l), labels = new Set(FL.fields.map(f => f.label)), BACK = ['more', 'rej', 'fail'];
   Object.values(B).forEach(b => flCfg(b, labels).forEach(x => add(N, b.id, x)));
   const edges = [], adj = {}; [['start', FL.start], ...Object.entries(B)].forEach(([id, b]) => {
     if (b.type === 'end') return; (id === 'start' ? [{ k: 'next', l: 'Bắt đầu' }] : flPorts(b) || [{ k: 'next' }]).forEach(p => { const t = flGet(id, p.k); if (t && B[t]) { edges.push([id, p.k, t]); (adj[id] = adj[id] || []).push([p.k, t]); } else if (id !== 'start' && b.type !== 'parallel' && !BACK.includes(p.k) && !/^lane/.test(p.k)) add(WARN, id, p.l ? `Đầu ra “${p.l}” chưa nối dây, phiếu sẽ kết thúc ở đây.` : 'Chưa nối tiếp tới Bước nào, phiếu sẽ kết thúc ở đây.'); });
@@ -5039,7 +5039,7 @@ function wsStepsMarkup(){
   const count=Object.keys(info.N).length,all=[{id:'start',title:FL.start.title||currentTitle(),label:DOSSIER_START[FL.start.kind||'form']},...blocks.map(b=>({id:b.id,title:b.title,label:FT[b.type]?.l||b.type}))];
   const rows=all.filter(b=>(!wsStudio.onlyErrors||info.N[b.id])&&flFold(b.title+' '+b.label).includes(lookup)).map(b=>{
     const problem=info.N[b.id]?.[0];
-    return '<button class="ws-step-item" data-id="'+flE(b.id)+'" onclick="wsOpenStep(this.dataset.id)" '+(FL.sel===b.id?'aria-current="step"':'')+'><strong>'+flE(b.title)+'</strong><small>'+flE(b.label)+'</small>'+(problem?'<small class="ws-issue">'+flE(problem)+'</small>':'')+'</button>';
+    return '<button class="ws-step-item" data-id="'+flE(b.id)+'" onclick="wsOpenStep(this.dataset.id)" '+(FL.sel===b.id?'aria-current="step"':'')+'><strong>'+flE(b.title||FT[b.type].l)+'</strong><small>'+flE(b.label)+'</small>'+(problem?'<small class="ws-issue">'+flE(problem)+'</small>':'')+'</button>';
   }).join('');
   return '<div class="ws-check '+(count?'has-errors':'')+'"><span>'+(count?count+' Bước cần chỉnh':locked?'Đang xem phiên bản':'Quy trình hợp lệ')+'</span>'+(count?'<button class="btn btn-secondary btn-sm" aria-pressed="'+String(wsStudio.onlyErrors)+'" onclick="wsStudio.onlyErrors=!wsStudio.onlyErrors;wsPaintSteps()">'+(wsStudio.onlyErrors?'Hiện tất cả':'Xem lỗi')+'</button>':'')+'</div>'+(rows||'<p class="fl-mu">Không có Bước phù hợp.</p>');
 }
@@ -5262,7 +5262,7 @@ function flOpenDrawer(id, type) {
 /* Kiểu Dify: chọn loại Bước là Bước xuất hiện ngay trên lưu đồ (tên mặc định = tên loại), rồi mới mở panel để chỉnh. Không còn form "Thêm Bước mới". */
 (function(){const open=flOpenDrawer;flOpenDrawer=function(id,type){
   if(id||!type||!FL.pend||!FT[type]||!dossierCanEdit()||['parallel','join'].includes(type))return open(id,type);
-  flSnap();const fr=FL.pend.free,{o,k}=FL.pend,old=fr?null:flGet(o,k),nid=flId(),names=new Set(Object.values(FL.B).map(x=>flFold(x.title)));let tt=FT[type].l,n=1;while(names.has(flFold(tt)))tt=FT[type].l+' '+(++n);const b={id:nid,type,next:null,title:tt,sla:0};FL.B[nid]=b;
+  flSnap();const fr=FL.pend.free,{o,k}=FL.pend,old=fr?null:flGet(o,k),nid=flId(),names=new Set(Object.values(FL.B).map(x=>flFold(x.title)));let tt=FT[type].l,n=1;while(names.has(flFold(tt)))tt=FT[type].l+' '+(++n);const b={id:nid,type,next:null,title:['end','parallel','join'].includes(type)?tt:'',sla:0};FL.B[nid]=b;
   if(type==='end'){/* khối cuối: bỏ phần phía sau */}else if(flOuts(b))flSet(nid,flOuts(b)[0].k,old);else b.next=old;
   if(!fr)flSet(o,k,nid);flPlaceNew(b,o,k,old);if(fr&&WSRF.vp&&window.WSCanvas){const r=document.getElementById('rf-root').getBoundingClientRect(),v=WSRF.vp;b.rx=(r.width/2-v.x)/v.zoom-110;b.ry=(r.height/2-v.y)/v.zoom-30}FL.fresh=nid;flLog('Thêm Bước “'+b.title+'”');FL.pend=null;closeActionPicker();
   return open(nid);
@@ -7255,9 +7255,9 @@ function wsRfGraph(){
     data:empty?{empty:true}:{label:'Bắt đầu',icon:'▶',svg:'<path d="M8 5v14l11-7z"/>',color:WSRF_COL.form,title:FL.start.title||currentTitle(),ports:[{k:'next',l:'',c:'neu'}],bad:(V.N.start||[]).join(' · ')}});
   Object.values(FL.B).forEach(b=>{
     const t=FT[b.type],bad=(V.N[b.id]||[]).join(' · '),sub=wsFirst(b)?'':[b.assignee,b.sla?'Hạn '+b.sla+' giờ':''].filter(Boolean).join(' · ');
-    nodes.push({id:b.id,type:'proto',position:wsRfPos(b),data:{label:t.l,icon:(t.l[0]||'?').toUpperCase(),svg:WS_ST[b.type]?.[1],diamond:b.type==='switch',hasIn:true,
+    nodes.push({id:b.id,type:'proto',position:wsRfPos(b),data:{label:t.l,untitled:!b.title,icon:(t.l[0]||'?').toUpperCase(),svg:WS_ST[b.type]?.[1],diamond:b.type==='switch',hasIn:true,
       color:b.type==='end'&&b.endResult&&b.endResult!=='Hoàn tất'?'#f04438':WSRF_COL[b.type]||'#667085',
-      title:b.title,sub,ports:b.type==='end'?[]:(flPorts(b)||[{k:'next',l:'',c:'neu'}]),bad,orphan:!RC.has(b.id)}});
+      title:b.title||t.l,sub,ports:b.type==='end'?[]:(flPorts(b)||[{k:'next',l:'',c:'neu'}]),bad,orphan:!RC.has(b.id)}});
   });
   [['start',FL.start],...Object.entries(FL.B)].forEach(([id,b])=>{
     if(b.type==='end'||(id==='start'&&empty))return;
