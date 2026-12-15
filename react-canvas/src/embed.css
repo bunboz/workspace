@@ -190,3 +190,6 @@
 /* dây đang chọn: nút xóa luôn hiện (cũng xóa được bằng phím Delete) */
 .rf-eplus.rf-esel .rf-pb { display: flex }
 .rf-eplus.rf-esel .rf-edot { display: none }
+/* ô kết quả chưa nối chỉ hiện khi rê vào hoặc chọn Bước, không nằm lơ lửng trên sơ đồ */
+.rf-pend { opacity: 0; pointer-events: none; transition: opacity .12s .35s }
+.rf-nd:hover .rf-pend, .rf-nd.sel .rf-pend, .rf-pend:hover { opacity: 1; pointer-events: auto; transition-delay: 0s }
