@@ -136,3 +136,5 @@
 .rf-nd .react-flow__handle:not(.rf-hon):hover { width: 22px; height: 22px; border-color: var(--primary); background: #fff; color: var(--primary); display: flex; align-items: center; justify-content: center; cursor: pointer }
 .rf-nd .react-flow__handle:not(.rf-hon):hover::after { content: '+'; font-size: 17px; line-height: 1; font-weight: 600; pointer-events: none }
 .rf-nd .react-flow__handle:not(.rf-hon):hover { background: var(--primary); color: #fff }
+/* vùng rê chuột của chấm nối rộng hơn hình chấm (vô hình) */
+.rf-nd .react-flow__handle::before { content: ''; position: absolute; inset: -14px; border-radius: 50% }
