@@ -5609,7 +5609,6 @@ function flSave() { if(!dossierCanEdit())return;
   if(vals.runIfs){vals.runIfs=vals.runIfs.filter(c=>c.f||String(c.v||'').trim());vals.runIfOn=vals.runIfs.length>0}
   if(vals.runIfOn){const bi=(vals.runIfs||[]).findIndex(c=>!c.f||!String(c.v||'').trim());if(!(vals.runIfs||[]).length||bi>=0){showToast('Điều kiện điền thêm'+(bi>=0&&vals.runIfs.length>1?' '+(bi+1):'')+': chọn ô và nhập giá trị.','error');return}}
   if(document.getElementById('step-extra')){const bad=(FL.draft.extra||[]).findIndex(c=>!wsExtraOk(c)||!c.ids.length);if(bad>=0){showToast('Điều kiện '+(bad+1)+': chọn trường, nhập giá trị và chọn ít nhất một trường điền thêm.','error');return}}
-  if(document.getElementById('step-fields')&&(FL.draft.type||FL.B[FL.draft.id]?.type)==='form'&&!Object.values(perm).some(p=>p.v&&p.e)){showToast('Bước chưa có trường nào ở mức Được sửa. Đặt Được sửa cho ít nhất một trường.','error');return}
   /* US_12 AC2: cho phép trùng tên Bước khác trong cùng Mẫu */
   if ((FL.draft.type || FL.B[FL.draft.id]?.type) === 'approval') {
     const issue = wsReviewIssue(vals);
