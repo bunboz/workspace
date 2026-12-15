@@ -60,7 +60,6 @@ function ProtoNode({ id, data: d, selected }) {
   return (
     <div className={cls} style={{ '--c': d.color }} title={d.bad || (d.orphan ? 'Chưa có dây nối vào Bước này' : undefined)}>
       {d.hasIn && sides(260)}
-      {d.hasIn && <Handle id="s-r" className={hc('s-r')} type="target" position={Position.Right} style={{ top: HEAD / 2 + 16 }} isConnectable={!readOnly} />}
       {!d.hasIn && ports.length === 1 && sides(260).filter((h) => h.key !== 's-l')}
       {!readOnly && (
         <div className="rf-tb nodrag nopan">
