@@ -183,3 +183,6 @@
 /* Bước đã có dây ra: rê vào chỉ hiện chấm đang có dây, bỏ các chấm trống (kết quả còn thiếu nối bằng ô nét đứt bên phải) */
 .rf-nd:hover .react-flow__handle.rf-out:not(.rf-hon) { opacity: 0; pointer-events: none }
 #rf-root:has(.react-flow__connection) .rf-nd .react-flow__handle.rf-out:not(.rf-hon) { opacity: 1; pointer-events: auto }
+/* Bước nhiều nhánh (Duyệt): chấm chỉ để hiển thị dây, không tương tác; nối bằng các ô kết quả bên phải */
+.rf-nd .react-flow__handle.rf-multi { pointer-events: none }
+#rf-root:has(.react-flow__connection) .rf-nd .react-flow__handle.rf-multi { pointer-events: auto }
