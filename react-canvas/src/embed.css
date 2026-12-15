@@ -164,3 +164,11 @@
 .rf-dia.orphan .rf-dm :is(rect, polygon) { stroke: #f79009; stroke-dasharray: 6 4 }
 .rf-rect .rf-dm .rf-ni { position: absolute; left: 16px; top: 50%; transform: translateY(-50%) }
 .rf-rect .rf-dm .rf-dt { left: 56px; width: 128px }
+/* Duyệt: cùng kiểu thẻ với các Bước khác (nền trắng, viền mảnh, đổ bóng nhẹ) */
+.rf-rect .rf-dm svg { filter: drop-shadow(0 1px 3px #10182826) }
+.rf-rect .rf-dm rect { fill: #fff; stroke: #e4e7ec; stroke-width: 1.5 }
+.rf-rect.sel .rf-dm rect { stroke: var(--c); stroke-width: 2 }
+.rf-rect.bad .rf-dm rect { stroke: #f04438; stroke-width: 1.5 }
+.rf-rect.orphan .rf-dm rect { stroke: #f79009; stroke-width: 1.5; stroke-dasharray: 5 3 }
+.rf-rect .rf-dm .rf-dt { justify-content: flex-start; text-align: left; left: 52px; width: 134px }
+.rf-rect .rf-dm .rf-dt > span { text-align: left }
