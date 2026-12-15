@@ -5262,9 +5262,10 @@ function flOpenDrawer(id, type) {
 /* Kiểu Dify: chọn loại Bước là Bước xuất hiện ngay trên lưu đồ (tên mặc định = tên loại), rồi mới mở panel để chỉnh. Không còn form "Thêm Bước mới". */
 (function(){const open=flOpenDrawer;flOpenDrawer=function(id,type){
   if(id||!type||!FL.pend||!FT[type]||!dossierCanEdit()||['parallel','join'].includes(type))return open(id,type);
-  flSnap();const fr=FL.pend.free,{o,k}=FL.pend,old=fr?null:flGet(o,k),nid=flId(),names=new Set(Object.values(FL.B).map(x=>flFold(x.title)));let tt=FT[type].l,n=1;while(names.has(flFold(tt)))tt=FT[type].l+' '+(++n);const b={id:nid,type,next:null,title:['end','parallel','join'].includes(type)?tt:'',sla:0,perm:Object.fromEntries((FL.fields||[]).map(f=>[f.id,{v:false,e:false}]))};FL.B[nid]=b;
+  flSnap();const fr=FL.pend.free,quiet=FL.pend.quiet,{o,k}=FL.pend,old=fr?null:flGet(o,k),nid=flId(),names=new Set(Object.values(FL.B).map(x=>flFold(x.title)));let tt=FT[type].l,n=1;while(names.has(flFold(tt)))tt=FT[type].l+' '+(++n);const b={id:nid,type,next:null,title:['end','parallel','join'].includes(type)?tt:'',sla:0,perm:Object.fromEntries((FL.fields||[]).map(f=>[f.id,{v:false,e:false}]))};FL.B[nid]=b;
   if(type==='end'){/* khối cuối: bỏ phần phía sau */}else if(flOuts(b))flSet(nid,flOuts(b)[0].k,old);else b.next=old;
   if(!fr)flSet(o,k,nid);flPlaceNew(b,o,k,old);if(fr&&WSRF.vp&&window.WSCanvas){const r=document.getElementById('rf-root').getBoundingClientRect(),v=WSRF.vp;const cl=FL.pend.cl;b.rx=((cl?cl.x-r.left:r.width/2)-v.x)/v.zoom-110;b.ry=((cl?cl.y-r.top:r.height/2)-v.y)/v.zoom-30}FL.fresh=nid;flLog('Thêm Bước “'+b.title+'”');FL.pend=null;closeActionPicker();
+  if(quiet){FL.sel=null;flRender();return}
   return open(nid);
 }})();
 /* Panel Bước: chỉ hiện ô cần thiết. Tham số gán người chỉ khi cách gán cần; ngưỡng chỉ khi chọn "Tỷ lệ hoặc số lượng". */
@@ -5687,6 +5688,21 @@ function submitCreateService(){
   dossierClose();openStudio(name);flLog('Tạo Mẫu nháp');dossierPersist();showToast('Đã tạo Mẫu nháp.');
 }
 document.querySelectorAll('.picker-item,.picker-quick-card').forEach(el => el.setAttribute('draggable', 'true'));
+/* Kéo loại Bước từ khung chọn ra sơ đồ bằng chuột (không dùng kéo thả của trình duyệt vì hay bị chặn): kéo >6px thì hiện bản đang kéo, thả trên sơ đồ thì tạo Bước ngay chỗ thả */
+document.addEventListener('dragstart', e => { if (e.target.closest && e.target.closest('#action-picker-drawer .picker-item,#action-picker-drawer .picker-quick-card')) { e.preventDefault(); e.stopPropagation(); } }, true);
+(function () {
+  let st = null; const PK = '#action-picker-drawer .picker-item,#action-picker-drawer .picker-quick-card', dr = () => document.getElementById('action-picker-drawer');
+  const end = () => { st?.g?.remove(); const bd = document.getElementById('ws-picker-backdrop'); if (bd) bd.style.pointerEvents = ''; dr()?.classList.remove('ws-dragaway'); document.body.classList.remove('fl-dragging'); st = null; };
+  document.addEventListener('pointerdown', e => { const it = e.button === 0 && e.target.closest && e.target.closest(PK); if (!it) return; const m = /addBlockFromPicker\('([a-z_]+)'/.exec(it.getAttribute('onclick') || ''); if (m) st = { type: m[1], x: e.clientX, y: e.clientY, it, g: null }; });
+  document.addEventListener('pointermove', e => { if (!st) return; if (!st.g) { if (Math.hypot(e.clientX - st.x, e.clientY - st.y) < 6) return; const g = st.it.cloneNode(true); g.removeAttribute('onclick'); g.style.cssText = 'position:fixed;z-index:9999;pointer-events:none;width:260px;background:#fff;border:1px solid #d0d5dd;border-radius:10px;box-shadow:0 8px 24px #10182833;opacity:.95'; document.body.append(g); st.g = g; dr()?.classList.add('ws-dragaway'); const bd = document.getElementById('ws-picker-backdrop'); if (bd) bd.style.pointerEvents = 'none'; document.body.classList.add('fl-dragging'); } st.g.style.left = e.clientX + 10 + 'px'; st.g.style.top = e.clientY + 10 + 'px'; });
+  document.addEventListener('pointerup', e => {
+    if (!st) return; const moved = !!st.g, type = st.type; if (!moved) { st = null; return; }
+    const ca = document.elementFromPoint(e.clientX, e.clientY)?.closest?.('#canvas-work-area'); end();
+    if (!ca || !dossierCanEdit()) return; if (FL.start.kind === '') { showToast('Hãy thêm Bước khởi đầu trước.'); return; }
+    closeActionPicker(); FL.pend = { free: true, quiet: true, cl: { x: e.clientX, y: e.clientY }, at: { x: 0, y: 0 } }; flOpenDrawer(null, type);
+  });
+  document.addEventListener('pointercancel', end);
+})();
 document.addEventListener('dragstart', e => {
   const it = e.target.closest && e.target.closest('.picker-item,.picker-quick-card'); if (!it) return;
   const m = /addBlockFromPicker\('([a-z_]+)'/.exec(it.getAttribute('onclick') || ''); if (!m) return;
