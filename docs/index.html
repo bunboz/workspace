@@ -2492,6 +2492,8 @@ body:not(.app-inside) #sevago-sidebar .sbn-setup .sbn-child{padding-left:40px}
 #node-config-drawer .fl-f:has(textarea){align-items:start}#node-config-drawer .fl-sec .fl-f:has(textarea),#node-config-drawer .fl-acc .fl-f:has(textarea){align-items:start}#node-config-drawer .fl-sec .fl-f:has(textarea)>label,#node-config-drawer .fl-acc .fl-f:has(textarea)>label{padding-top:8px}
 #node-config-drawer .fl-f[hidden]{display:none!important}
 #node-config-drawer .fl-f>small,#node-config-drawer .fl-f>.ws-inline-error{grid-column:2}
+#modal-field #mf_source_wrap,#modal-field #mf_col_wrap{margin-top:20px}#modal-field #mf_source_hint{margin:8px 0 0!important}#modal-field #mf_source_wrap>label,#modal-field #mf_col_wrap>label{display:block;margin-bottom:8px}
+.fl-hint{display:block;color:#d92d20;font-size:12px;line-height:1.4;margin:4px 0 0}#node-config-drawer [aria-invalid=true]{border-color:#d92d20!important}
 
 /* ===== Seva DS: nút và tag dùng chung (Figma: Button, Badges, Tag). Đặt cuối để thắng các quy tắc cũ cùng độ ưu tiên ===== */
 .btn{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:var(--r-xs);height:var(--ctl-md);padding:6px 10px;border:1px solid transparent;border-radius:var(--r-xs);font-size:14px;line-height:16.8px;letter-spacing:.1px;font-weight:400;box-shadow:none}
@@ -5557,7 +5559,7 @@ function flDrawer(b, isNew, t) {
   const o = flOuts({ type: b.type, defOuts: b.defOuts == null ? true : b.defOuts, outDone: b.outDone, outFail: b.outFail }), outs = o ? o.map(x => x.l).join(', ') : '';
   const errs = (FL._val && b.id && FL._val.N[b.id]) || [], warns = (FL._val && b.id && FL._val.WARN[b.id]) || [];
   const hasPerson=SPEC.basic.includes(perf), first=wsFirst(b), basic=SPEC.basic.join('').replace(perf,'');
-  const body = (errs.length ? `<div class="fl-errbox"><b>Cần hoàn thiện trước khi bắt đầu dùng</b><ul>${errs.map(x => `<li>${flE(x)}</li>`).join('')}</ul></div>` : '') + (warns.length ? `<div class="fl-errbox w"><b>Lưu ý</b><ul>${warns.map(x => `<li>${flE(x)}</li>`).join('')}</ul></div>` : '') + `<div class="fl-intro t-${t.t}"><span class="wf-node-icon fl-ic">${t.i}</span><div><span>${t.d || ''}</span>${outs ? `<span class="fl-io">Kết quả: ${flE(outs)}</span>` : ''}</div></div>`
+  const body = ''+ `<div class="fl-intro t-${t.t}"><span class="wf-node-icon fl-ic">${t.i}</span><div><span>${t.d || ''}</span>${outs ? `<span class="fl-io">Kết quả: ${flE(outs)}</span>` : ''}</div></div>`
     + sec(b.type==='form'?'Thông tin chung':'Thông tin Bước', 'Đặt tên để mọi người nhận biết công việc trong lưu đồ.', fld('Tên Bước', inp('title', 'Ví dụ: Trưởng phòng duyệt', b.title && b.title !== FT[b.type]?.l ? b.title : '').replace('data-f="title"', 'id="fl_t" maxlength="100" data-f="title"'), 1)+(b.type==='form'?fld('Mô tả cho người thực hiện','<textarea class="fl-in" data-f="desc" rows="5" maxlength="500" style="min-height:120px;resize:vertical" placeholder="Hiện ở đầu Bước khi người thực hiện điền (không bắt buộc)">'+flE(b.desc||'')+'</textarea>'):b.type==='switch'?fld('Mô tả','<textarea class="fl-in" data-f="desc" rows="3" maxlength="500" style="resize:vertical" placeholder="Chỉ hiện cho Admin trong trình thiết kế (không bắt buộc)">'+flE(b.desc||'')+'</textarea>'):''))
     + (hasPerson ? (first?'':b.type==='form'?sec('Người thực hiện','',perf)+sec('SLA','',SPEC.sla||''):sec('Người xử lý và thời hạn', '', perf+(SPEC.sla||''))) + '<section class="fl-sec"><div class="ws-fields-heading"><h4>'+(b.type==='form'?'Trường dữ liệu':'Quyền trên trường')+'</h4>'+(dossierLocked()?'':'<button type="button" class="ws-plus" id="step-add" aria-haspopup="listbox"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" aria-hidden=\"true\"><path d=\"M12 5v14M5 12h14\"/></svg><span>'+'Thêm trường dữ liệu'+'</span></button>')+'</div>'+''+'<div class="fl-sg" id="step-fields"></div>'+(b.type==='form'?'<div class="ws-step-acts"><button type="button" class="btn btn-ghost btn-sm" id="step-preview">Xem trước</button></div>':'')+'</section>' : '')
         + (false ? sec('Điều kiện điền thêm', '', '<div id="runif-box"><input type="hidden" data-f="runIfs" value="'+flE(JSON.stringify(wsRunIfRows(b)))+'"><div class="fl-f" id="runif-mode"><label>Bước này chỉ chạy khi</label>'+sel('runIfMode',[['all','Tất cả điều kiện sau đều đúng'],['any','Một trong các điều kiện sau đúng']],'all')+'</div><div id="runif-list"></div></div>') : '')
@@ -5595,10 +5597,7 @@ function wsLiveErrs(){const d=document.getElementById('node-config-drawer');if(!
   const id=FL.draft.id,base=id?FL.B[id]:{type:FL.draft.type};if(!base)return;
   const tmp={...base,...vals,id:id||'_new',type:base.type,perm:FL.draft.perm||base.perm};
   let errs=[];try{const lb=new Set(FL.fields.map(f=>f.label)),old=id?flCfg(base,lb):[];errs=flCfg(tmp,lb).concat(((FL._val&&id&&FL._val.N[id])||[]).filter(x=>!old.includes(x)))}catch(_){return}
-  const box=d.querySelector('.fl-errbox:not(.w)');
-  if(!errs.length){if(box)box.remove();return}
-  const html='<b>Cần hoàn thiện trước khi bắt đầu dùng</b><ul>'+errs.map(x=>'<li>'+flE(x)+'</li>').join('')+'</ul>';
-  if(box)box.innerHTML=html;else{const b=document.createElement('div');b.className='fl-errbox';b.innerHTML=html;const body=d.querySelector('.fl-dbody,.fl-db')||d.firstElementChild;const h=d.querySelector('.fl-dh');h?h.after(b):d.prepend(b)}}
+  d.querySelectorAll('.fl-hint').forEach(e=>e.remove());d.querySelectorAll('[aria-invalid=true]').forEach(e=>e.removeAttribute('aria-invalid'))}
 document.addEventListener('input',e=>{if(e.target.closest&&e.target.closest('#node-config-drawer'))setTimeout(wsLiveErrs,0)});
 document.addEventListener('change',e=>{if(e.target.closest&&e.target.closest('#node-config-drawer'))setTimeout(wsLiveErrs,0)});
 function flSave() { if(!dossierCanEdit())return;
@@ -5612,6 +5611,12 @@ function flSave() { if(!dossierCanEdit())return;
   if(vals.runIfs){vals.runIfs=vals.runIfs.filter(c=>c.f||String(c.v||'').trim());vals.runIfOn=vals.runIfs.length>0}
   if(vals.runIfOn){const bi=(vals.runIfs||[]).findIndex(c=>!c.f||!String(c.v||'').trim());if(!(vals.runIfs||[]).length||bi>=0){showToast('Điều kiện điền thêm'+(bi>=0&&vals.runIfs.length>1?' '+(bi+1):'')+': chọn ô và nhập giá trị.','error');return}}
   if(document.getElementById('step-extra')){const bad=(FL.draft.extra||[]).findIndex(c=>!wsExtraOk(c)||!c.ids.length);if(bad>=0){showToast('Điều kiện '+(bad+1)+': chọn trường, nhập giá trị và chọn ít nhất một trường điền thêm.','error');return}}
+  {const id0=FL.draft.id,base0=id0?FL.B[id0]:{type:FL.draft.type};if(base0){const tmp={...base0,...vals,id:id0||'_new',type:base0.type,perm:FL.draft.perm||base0.perm};let errs=[];try{errs=flCfg(tmp,new Set(FL.fields.map(f=>f.label)))}catch(_){}
+    d.querySelectorAll('.fl-hint').forEach(e=>e.remove());
+    if(errs.length){const K=[[/thời hạn xử lý/,['slaN','sla']],[/xử lý|Số cấp/,['assignee','assigneeRef']],[/Mốc nhắc/,['warnFirst']],[/tỷ lệ/,['assignTarget']],[/công thức/,['formula']],[/danh sách/,['target','cField']]];let first=null;
+      errs.forEach(m=>{const k=(K.find(([r])=>r.test(m))||[null,[]])[1],el=k.map(x=>d.querySelector('[data-f="'+x+'"]')).find(Boolean),h=document.createElement('small');h.className='fl-hint';h.dataset.m=m;h.setAttribute('role','alert');h.textContent=m;
+        if(el){const host=el.closest('.fl-f')||el.parentElement;host.append(h);el.setAttribute('aria-invalid','true');first=first||el}else{const f=d.querySelector('.fl-df');f?.before(h);first=first||h}});
+      first?.scrollIntoView({block:'center'});first?.focus?.();return}}}
   /* US_12 AC2: cho phép trùng tên Bước khác trong cùng Mẫu */
   if ((FL.draft.type || FL.B[FL.draft.id]?.type) === 'approval') {
     const issue = wsReviewIssue(vals);
