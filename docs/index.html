@@ -7240,7 +7240,7 @@ document.addEventListener('mouseover', e => { if (FL.tool !== 'cut') return; con
 document.addEventListener('keydown', e => { if (e.ctrlKey || e.metaKey || e.altKey || !document.getElementById('canvas-work-area')) return; const t = e.target; if (t && (/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName) || t.isContentEditable)) return; if (e.key === 'Delete' || e.key === 'Backspace') { if (FL.selEdge) { const [o, k] = FL.selEdge.split(':'); FL.selEdge = null; e.preventDefault(); flCut({ stopPropagation() {} }, o, k); } else if (FL.sel && FL.B[FL.sel]) { e.preventDefault(); flDel(FL.sel); } return; }
   const k = e.key.toLowerCase(); if (k === 'v') flTool('select'); else if (k === 'h') flTool('hand'); else if (k === 'x') flTool('cut'); });
 </script>
-<script src="ws-canvas.js?v=26"></script>
+<script src="ws-canvas.js?v=27"></script>
 <script>
 /* ===== Canvas React Flow nhúng: đọc FL, vẽ bằng WSCanvas (ws-canvas.js), gọi lại các hàm có sẵn của prototype ===== */
 const WSRF={api:null,el:null,key:0,ax:2.4,ay:0.8};
@@ -7291,6 +7291,13 @@ const WSRF_HOST={
     if(String(k).startsWith('s-')){if(ps.length!==1){showToast('Bước này có nhiều kết quả: kéo từ chấm của từng kết quả để nối.');return}sd=k.slice(2);k=ps[0].k}
     const r=flConnCheck(o,k,to);if(!r.ok){showToast(r.msg||'Không nối được hai Bước này.');return}flCnApply(o,k,r.plan);
     const td=String(th||'').startsWith('s-')?th.slice(2):'l',cur=o==='start'?FL.start:FL.B[o];if(cur){cur.sides=cur.sides||{};if(sd==='r'&&td==='l')delete cur.sides[k];else cur.sides[k]=[sd,td]}},
+  onDropNew(o,h,pos){if(!dossierCanEdit())return;const b=o==='start'?FL.start:FL.B[o];if(!b||b.type==='end')return;
+    const ps=o==='start'?[{k:'next'}]:flPorts(b)||[{k:'next'}];let k=h,sd='r';
+    if(String(h).startsWith('s-')){if(ps.length!==1){showToast('Bước này có nhiều kết quả: kéo từ chấm của từng kết quả.');return}k=ps[0].k;sd=h.slice(2)}
+    if(flGet(o,k)){showToast('Kết quả này đã có dây nối. Bấm chấm giữa dây để chèn Bước.');return}
+    FL.pend={o,k,at:{x:(pos.y-30)/WSRF.ay,y:(pos.x-20)/WSRF.ax}};b.sides=b.sides||{};
+    const mine=sd==='r'?'r':ps.length===1?sd:'r';b.sides[k]=[mine,{r:'l',l:'r',t:'b',b:'t'}[mine]];
+    handleMenuAddBlock()},
   onPlus(o,k,sd){if(!dossierCanEdit())return;FL.pend={o,k};
     if(sd){const b=o==='start'?FL.start:FL.B[o],n=document.querySelector(`.react-flow__node[data-id="${o}"]`),w=n?n.offsetWidth/(WSRF.vp?.zoom||1):260,h=n?n.offsetHeight/(WSRF.vp?.zoom||1):90,p=wsRfPos(b),opp={r:'l',l:'r',t:'b',b:'t'}[sd],ps=o==='start'?[{k:'next'}]:flPorts(b)||[{k:'next'}];
       const q=sd==='r'?{x:p.x+w+110,y:p.y}:sd==='l'?{x:p.x-w-110,y:p.y}:sd==='b'?{x:p.x,y:p.y+h+70}:{x:p.x,y:p.y-h-70};
