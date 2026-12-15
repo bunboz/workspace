@@ -40,7 +40,7 @@
 .rf-tx { overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
 .rf-pb { position: absolute; width: 24px; height: 24px; border-radius: 50%; border: 1.5px solid #a6c7bf; background: #fff; color: #07554b; font-size: 16px; line-height: 1; cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0; z-index: 5 }
 .rf-pb:hover { background: #07554b; color: #fff }
-.rf-nd.bad { border-color: #f04438 }
+.rf-nd.bad { border: 1.5px dashed #f04438 }
 .rf-nd.rcur { border-color: #07554b }
 .rf-bd { background: #f04438; color: #fff; width: 16px; height: 16px; border-radius: 50%; font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex: none }
 .rf-empty { border: 1.5px dashed #a6c7bf; background: #fff; padding: 18px 16px; display: flex; flex-direction: column; gap: 4px; cursor: pointer; color: #07554b }
@@ -161,7 +161,7 @@
 .rf-rect .rf-tb { left: 150px; top: -34px }
 
 .rf-dia.rf-nd, .rf-dia.rf-nd.bad, .rf-dia.rf-nd.orphan { border: 0 }
-.rf-dia.bad .rf-dm :is(rect, polygon) { stroke: #f04438; stroke-width: 3 }
+.rf-dia.bad .rf-dm :is(rect, polygon) { stroke: #f04438; stroke-width: 2; stroke-dasharray: 6 4 }
 .rf-dia.orphan .rf-dm :is(rect, polygon) { stroke: #f79009; stroke-dasharray: 6 4 }
 .rf-rect .rf-dm .rf-ni { position: absolute; left: 16px; top: 50%; transform: translateY(-50%) }
 .rf-rect .rf-dm .rf-dt { left: 56px; width: 128px }
@@ -169,7 +169,7 @@
 .rf-rect .rf-dm svg { filter: drop-shadow(0 1px 3px #10182826) }
 .rf-rect .rf-dm rect { fill: #fff; stroke: #e4e7ec; stroke-width: 1.5 }
 .rf-rect.sel .rf-dm rect { stroke: var(--c); stroke-width: 2 }
-.rf-rect.bad .rf-dm rect { stroke: #f04438; stroke-width: 1.5 }
+.rf-rect.bad .rf-dm rect { stroke: #f04438; stroke-width: 1.5; stroke-dasharray: 5 3 }
 .rf-rect.orphan .rf-dm rect { stroke: #f79009; stroke-width: 1.5; stroke-dasharray: 5 3 }
 .rf-rect .rf-dm .rf-dt { justify-content: flex-start; text-align: left; left: 52px; width: 134px }
 .rf-rect .rf-dm .rf-dt > span { text-align: left }
