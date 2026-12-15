@@ -49,6 +49,7 @@ function Inner({ graph, host, run, readOnly, selected, fitKey }) {
         onNodeDragStop={(_, n) => host.onMove?.(n.id, n.position.x, n.position.y)}
         onNodeClick={(_, n) => n.type === 'proto' && host.onSelect?.(n.id)}
         onPaneClick={() => host.onPane?.()}
+        onEdgeClick={(_, e) => host.onEdgeSelect?.(e.id)}
         onMove={(_, vp) => host.onView?.(vp)}
         onNodeContextMenu={(e, n) => { e.preventDefault(); n.type === 'proto' && host.onMenu?.(n.id, e.clientX, e.clientY) }}
         onPaneContextMenu={(e) => { e.preventDefault(); host.onPaneMenu?.(e.clientX, e.clientY) }}

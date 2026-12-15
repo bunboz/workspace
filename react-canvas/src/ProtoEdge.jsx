@@ -8,10 +8,10 @@ export default function ProtoEdge(p) {
   const { host, nodes, edges, run, readOnly } = useContext(Embed)
   const on = run?.edges.includes(p.id), bad = p.data?.bad
   const [path, x, y] = route(p, nodes, edges)
-  const stroke = bad ? '#f04438' : on ? '#07554b' : '#98a2b3'
+  const stroke = bad ? '#f04438' : p.selected ? '#2e6bd9' : on ? '#07554b' : '#98a2b3'
   return (
     <>
-      <BaseEdge id={p.id} path={path} markerEnd={p.markerEnd} style={{ stroke, strokeWidth: on ? 3 : 1.6 }} />
+      <BaseEdge id={p.id} path={path} markerEnd={p.markerEnd} style={{ stroke, strokeWidth: on || p.selected ? 3 : 1.6 }} />
       <title>{bad || ''}</title>
       {p.data?.label && (
         <EdgeLabelRenderer>
