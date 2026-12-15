@@ -37,32 +37,43 @@ function Inner({ graph, host, run, readOnly, selected, fitKey }) {
       const [s, t] = horiz ? (dx >= 0 ? ['r', 'l'] : ['l', 'r']) : (dy >= 0 ? ['b', 't'] : ['t', 'b'])
       return { ...e, sourceHandle: 's-' + s, targetHandle: 's-' + t, _ok: true, _a: a, _b: b }
     })
-    // một cổng không vừa là điểm ra vừa là điểm vào: dây quay ngược chuyển sang cổng khác của Bước
-    const out = new Set(first.filter((e) => e._ok).map((e) => e.source + e.sourceHandle)), inn = new Set(first.filter((e) => e._ok).map((e) => e.target + e.targetHandle))
-    const rows = first.map(({ _ok, _a, _b, ...e }) => {
-      if (!_ok) return e
-      const clash = (src, tgt) => (inn.has(e.source + 's-' + src) ? 1 : 0) + (out.has(e.target + 's-' + tgt) ? 1 : 0)
-      const cur = clash(e.sourceHandle.slice(2), e.targetHandle.slice(2)); if (!cur) return e
-      let best = null
-      for (const sk of ['t', 'r', 'b', 'l']) for (const tk of ['t', 'r', 'b', 'l']) {
-        const [x1, y1] = pt(_a, sk), [x2, y2] = pt(_b, tk), c = Math.hypot(x2 - x1, y2 - y1) + 600 * clash(sk, tk)
-        if (!best || c < best.c) best = { c, sk, tk }
-      }
-      return { ...e, sourceHandle: 's-' + best.sk, targetHandle: 's-' + best.tk }
-    })
-    // nhiều dây đi ra cùng một cổng (vd Duyệt: Đồng ý, Từ chối, Trả lại): dây trên cùng ra cổng trên, dưới cùng ra cổng dưới, ở giữa giữ cổng cũ → không chồng lên nhau
+    // nhiều dây đi ra cùng một cổng thì tách cổng ra cho khỏi chồng lên nhau
+    const sh = (i, k) => { first[i].sourceHandle = 's-' + k }
     const grp = {}
     first.forEach((f, i) => { if (f._ok) (grp[f.source + f.sourceHandle] ||= []).push(i) })
     Object.values(grp).forEach((ix) => {
-      if (ix.length < 3) return
+      if (ix.length < 2) return
       const h = first[ix[0]].sourceHandle.slice(2), horiz = h === 'r' || h === 'l'
-      const key = (i) => { const b = first[i]._b; return horiz ? b.y + b.h / 2 : b.x + b.w / 2 }
-      const o2 = [...ix].sort((x, y) => key(x) - key(y))
-      rows[o2[0]] = { ...rows[o2[0]], sourceHandle: 's-' + (horiz ? 't' : 'l') }
-      rows[o2[o2.length - 1]] = { ...rows[o2[o2.length - 1]], sourceHandle: 's-' + (horiz ? 'b' : 'r') }
+      const a = first[ix[0]]._a, cy = (b) => b.y + b.h / 2, cx = (b) => b.x + b.w / 2
+      if (ix.length >= 3) { // trên cùng ra cổng trên, dưới cùng ra cổng dưới, ở giữa giữ cổng cũ
+        const o2 = [...ix].sort((x, y) => (horiz ? cy(first[x]._b) - cy(first[y]._b) : cx(first[x]._b) - cx(first[y]._b)))
+        sh(o2[0], horiz ? 't' : 'l'); sh(o2[o2.length - 1], horiz ? 'b' : 'r')
+      } else if (!horiz) { // hai dây cùng ra cổng trên/dưới: dây có đích gần theo chiều dọc hơn ra cổng bên
+        const near = [...ix].sort((x, y) => Math.abs(cy(first[x]._b) - cy(a)) - Math.abs(cy(first[y]._b) - cy(a)))[0]
+        sh(near, cx(first[near]._b) >= cx(a) ? 'r' : 'l')
+      }
     })
-    return rows
-
+    // một cổng không vừa là điểm ra vừa là điểm vào: dây quay ngược chuyển sang cổng khác của Bước
+    const out = new Set(first.filter((e) => e._ok).map((e) => e.source + e.sourceHandle)), inn = new Set(first.filter((e) => e._ok).map((e) => e.target + e.targetHandle))
+    // ưu tiên dời đầu VÀO của dây quay ngược (giữ nguyên cổng đi ra của Bước đích), chỉ khi vẫn trùng mới dời đầu ra
+    first.forEach((e) => {
+      if (!e._ok || !out.has(e.target + e.targetHandle)) return
+      let best = null
+      for (const tk of ['t', 'r', 'b', 'l']) {
+        const h = e.target + 's-' + tk, [x1, y1] = pt(e._a, e.sourceHandle.slice(2)), [x2, y2] = pt(e._b, tk), c = Math.hypot(x2 - x1, y2 - y1) + 600 * (out.has(h) ? 1 : 0)
+        if (!best || c < best.c) best = { c, tk }
+      }
+      inn.delete(e.target + e.targetHandle); e.targetHandle = 's-' + best.tk; inn.add(e.target + e.targetHandle)
+    })
+    return first.map(({ _ok, _a, _b, ...e }) => {
+      if (!_ok || !inn.has(e.source + e.sourceHandle)) return e
+      let best = null
+      for (const sk of ['t', 'r', 'b', 'l']) {
+        const [x1, y1] = pt(_a, sk), [x2, y2] = pt(_b, e.targetHandle.slice(2)), c = Math.hypot(x2 - x1, y2 - y1) + 600 * (inn.has(e.source + 's-' + sk) ? 1 : 0)
+        if (!best || c < best.c) best = { c, sk }
+      }
+      return { ...e, sourceHandle: 's-' + best.sk }
+    })
   }, [nodes, edges])
   const ctx = useMemo(() => ({ host, nodes, edges: shown, run, readOnly }), [host, nodes, shown, run, readOnly])
   return (
