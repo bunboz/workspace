@@ -6003,7 +6003,7 @@ function wsGrpUI(box,root,getFields,onChange,lead,steps){
     if(!steps&&!getFields().length)return '<p class="fl-mu" style="margin:0">Chưa có trường nào đứng trước để làm điều kiện. Thêm trường trước rồi quay lại.</p>';
     const sg=g.items.length>1?'<span class="cg-sent"><select class="cg-sel" data-a="mode" aria-label="Cách nối điều kiện chính"><option value="AND"'+(g.mode==='OR'?'':' selected')+'>tất cả</option><option value="OR"'+(g.mode==='OR'?' selected':'')+'>một trong các</option></select> điều kiện chính đúng</span>':'';
     return '<div class="cg" data-p="">'+'<div class="cg-h"><span class="cg-sent"><b>'+(lead||'Hiện trường này khi')+'</b></span>'+sg+'</div>'
-      +g.items.map((x,i)=>{const P=String(i);return x.items?row(x.items[0],P+'.0')+x.items.slice(1).map((k,j)=>'<div class="cg-kid"><span>và</span>'+row(k,P+'.'+(j+1))+'</div>').join('')+kb(P+'.0',x.items.length):row(x,P)+kb(P,1)}).join('')
+      +g.items.map((x,i)=>{const P=String(i);return x.items?row(x.items[0],P+'.0')+x.items.slice(1).map((k,j)=>'<div class="cg-kid" data-p="'+P+'">'+(j?'<span>'+(x.mode==='OR'?'hoặc':'và')+'</span>':'<select class="cg-and" data-a="mode" aria-label="Nối điều kiện kèm theo với điều kiện chính"><option value="AND"'+(x.mode==='OR'?'':' selected')+'>và</option><option value="OR"'+(x.mode==='OR'?' selected':'')+'>hoặc</option></select>')+row(k,P+'.'+(j+1))+'</div>').join('')+kb(P+'.0',x.items.length):row(x,P)+kb(P,1)}).join('')
       +'<div class="cg-f"><button type="button" class="cg-add cg-main" data-act="addc">+ Thêm điều kiện</button></div><p class="cg-sum" hidden></p></div>'};
   const sumT=g=>{const P=g.items.map(x=>x.items?(()=>{const t=sumT(x);return t&&(x.items.filter(i=>i.f||i.items).length>1?'('+t+')':t)})():(x.f?x.f+' '+String(x.op||'Bằng').toLowerCase()+(['Rỗng','Không rỗng'].includes(x.op)||!String(x.v??'')?'':' '+x.v):'')).filter(Boolean);return P.join(g.mode==='OR'?' hoặc ':' và ')};
   const upSum=()=>{const e=box.querySelector('.cg-sum'),t=sumT(root);if(e){e.textContent=t?(lead==='Nếu'?'Rẽ nhánh này khi: ':'Trường này hiện khi: ')+t+'.':'';e.hidden=!t}};
@@ -6013,7 +6013,7 @@ function wsGrpUI(box,root,getFields,onChange,lead,steps){
       if(a==='mode')n.mode=el.value;else if(a==='s'){n.s=el.value;n.f='';n.v='';n.op='Bằng'}else if(a==='f'){n.f=el.value;n.v='';const o=wsOpsOf((steps?steps.fields(n.s):getFields()).find(x=>x.label===n.f));if(!o.includes(n.op))n.op=o[0]}
       else if(a==='op'){n.op=el.value;if(['Rỗng','Không rỗng'].includes(n.op))n.v=''}
       else n.v=el.multiple?[...el.selectedOptions].map(o=>o.value).join(', '):el.value;
-      if(a!=='mode'&&a!=='v')draw();else upSum();onChange&&onChange()});
+      if(a!=='v'&&(a!=='mode'||p!==''))draw();else upSum();onChange&&onChange()});
     box.addEventListener('input',e=>{const el=e.target.closest('input[data-a=v]');if(el){node(el.closest('[data-p]').dataset.p).v=el.value;upSum();onChange&&onChange()}});
     box.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b||b.disabled)return;e.preventDefault();const g=b.closest('[data-p]'),p=g.dataset.p,act=b.dataset.act,blank=()=>({s:'',f:'',op:'Bằng',v:''}),par=()=>node(p.split('.').slice(0,-1).join('.')),ix=+p.split('.').pop();
       if(act==='add'){open=p}
