@@ -24,7 +24,8 @@ function ProtoNode({ id, data: d, selected }) {
   const used = (k) => edges.some((e) => e.source === id && (e.sourceHandle === k || (ports.length === 1 && String(e.sourceHandle).startsWith('s-'))))
   // kiểu draw.io: rê vào Bước hiện 4 mũi tên ở 4 cạnh; bấm thì thêm Bước mới phía đó và nối luôn
   const free = (d.ports || []).find((p) => !used(p.k))
-  const arrows = false && !readOnly && free && // đã tắt: thêm Bước bằng cách kéo chấm nối ra chỗ trống (kiểu Lucidchart) ['t', 'r', 'b', 'l'].map((sd) => (
+  // đã tắt: thêm Bước bằng cách kéo chấm nối ra chỗ trống (kiểu Lucidchart)
+  const arrows = false && !readOnly && free && ['t', 'r', 'b', 'l'].map((sd) => (
     <div key={sd} className={'rf-aw rf-aw-' + sd + ' nodrag nopan'}>
       <button className="rf-ar" aria-label="Thêm Bước phía này" title="Bấm để thêm Bước, hoặc kéo từ chấm tròn để nối" onClick={(e) => { e.stopPropagation(); host.onPlus(id, free.k, sd) }}>
         <svg viewBox="0 0 12 12" width="12" height="12"><path d="M2 1l9 5-9 5z" fill="currentColor" /></svg>
