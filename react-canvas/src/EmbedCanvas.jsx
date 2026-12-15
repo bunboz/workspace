@@ -28,13 +28,27 @@ function Inner({ graph, host, run, readOnly, selected, fitKey }) {
   // Dây tự chọn cặp cạnh ngắn nhất theo vị trí hiện tại của hai Bước (kéo Bước đi đâu dây tự đổi cạnh theo)
   const shown = useMemo(() => {
     const box = (id) => { const n = nodes.find((x) => x.id === id); const w = n?.measured?.width, h = n?.measured?.height; return n && w ? { x: n.position.x, y: n.position.y, w, h } : null }
-    return edges.map((e) => {
-      const a = box(e.source), b = box(e.target); if (!a || !b) return e
+    const pt = (r, k) => (k === 't' ? [r.x + r.w / 2, r.y] : k === 'r' ? [r.x + r.w, r.y + r.h / 2] : k === 'b' ? [r.x + r.w / 2, r.y + r.h] : [r.x, r.y + r.h / 2])
+    const first = edges.map((e) => {
+      const a = box(e.source), b = box(e.target); if (!a || !b) return { ...e, _ok: false }
       const gx = Math.max(b.x - (a.x + a.w), a.x - (b.x + b.w)), gy = Math.max(b.y - (a.y + a.h), a.y - (b.y + b.h))
       const dx = b.x + b.w / 2 - (a.x + a.w / 2), dy = b.y + b.h / 2 - (a.y + a.h / 2)
       const horiz = gx > 0 || gy > 0 ? gx >= gy : Math.abs(dx) >= Math.abs(dy)
       const [s, t] = horiz ? (dx >= 0 ? ['r', 'l'] : ['l', 'r']) : (dy >= 0 ? ['b', 't'] : ['t', 'b'])
-      return { ...e, sourceHandle: 's-' + s, targetHandle: 's-' + t }
+      return { ...e, sourceHandle: 's-' + s, targetHandle: 's-' + t, _ok: true, _a: a, _b: b }
+    })
+    // một cổng không vừa là điểm ra vừa là điểm vào: dây quay ngược chuyển sang cổng khác của Bước
+    const out = new Set(first.filter((e) => e._ok).map((e) => e.source + e.sourceHandle)), inn = new Set(first.filter((e) => e._ok).map((e) => e.target + e.targetHandle))
+    return first.map(({ _ok, _a, _b, ...e }) => {
+      if (!_ok) return e
+      const clash = (src, tgt) => (inn.has(e.source + 's-' + src) ? 1 : 0) + (out.has(e.target + 's-' + tgt) ? 1 : 0)
+      const cur = clash(e.sourceHandle.slice(2), e.targetHandle.slice(2)); if (!cur) return e
+      let best = null
+      for (const sk of ['t', 'r', 'b', 'l']) for (const tk of ['t', 'r', 'b', 'l']) {
+        const [x1, y1] = pt(_a, sk), [x2, y2] = pt(_b, tk), c = Math.hypot(x2 - x1, y2 - y1) + 600 * clash(sk, tk)
+        if (!best || c < best.c) best = { c, sk, tk }
+      }
+      return { ...e, sourceHandle: 's-' + best.sk, targetHandle: 's-' + best.tk }
     })
   }, [nodes, edges])
   const ctx = useMemo(() => ({ host, nodes, edges: shown, run, readOnly }), [host, nodes, shown, run, readOnly])
