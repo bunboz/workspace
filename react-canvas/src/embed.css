@@ -98,3 +98,7 @@
 .rf-dbd { position: absolute; right: 30px; top: 22px }
 .rf-dia .rf-tb { left: 56px; top: -30px }
 .rf-elab { position: absolute; pointer-events: none; background: #f8f9fa; padding: 1px 6px; font-size: 12px; font-weight: 600; color: #344054; white-space: nowrap; margin-left: 40px }
+
+/* Cổng nối chỉ hiện khi rê vào Bước, khi Bước đang chọn, khi cổng đã có dây, hoặc lúc đang kéo dây */
+.rf-nd .react-flow__handle { opacity: 0; transition: opacity .12s }
+.rf-nd:hover .react-flow__handle, .rf-nd.sel .react-flow__handle, .rf-nd .react-flow__handle.rf-hon, #rf-root:has(.react-flow__connection) .rf-nd .react-flow__handle { opacity: 1 }

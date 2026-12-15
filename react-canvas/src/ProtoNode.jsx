@@ -19,18 +19,20 @@ function ProtoNode({ id, data: d, selected }) {
     )
   }
   const ports = d.ports || [], multi = ports.length > 1, base = HEAD + (d.sub ? SUB : 0)
+  const hon = new Set(edges.flatMap((e) => [e.source === id && e.sourceHandle, e.target === id && e.targetHandle]).filter(Boolean)) // cổng đã có dây thì luôn hiện
+  const hc = (h) => (hon.has(h) ? 'rf-hon' : undefined)
   const used = (k) => edges.some((e) => e.source === id && (e.sourceHandle === k || (ports.length === 1 && String(e.sourceHandle).startsWith('s-'))))
   const cls = ['rf-nd', selected && 'sel', d.orphan && 'orphan', d.bad && 'bad',
     run?.cur === id ? 'rcur' : run?.trail.includes(id) && 'rdone'].filter(Boolean).join(' ')
   const out = (k, top) => (
     <span key={k}>
-      <Handle id={k} type="source" position={Position.Right} style={{ top }} isConnectable={!readOnly} />
+      <Handle id={k} className={hc(k)} type="source" position={Position.Right} style={{ top }} isConnectable={!readOnly} />
       {!used(k) && !readOnly && (
         <button className="rf-pb nodrag nopan" style={{ right: -36, top: top - 12 }} aria-label="Thêm Bước" title="Thêm Bước" onClick={(e) => { e.stopPropagation(); host.onPlus(id, k) }}>+</button>
       )}
     </span>
   )
-  const hid = (pos, sid, st, type = 'source') => <Handle key={sid} id={sid} type={type} position={pos} style={st} isConnectable={!readOnly} />
+  const hid = (pos, sid, st, type = 'source') => <Handle key={sid} id={sid} className={hc(sid)} type={type} position={pos} style={st} isConnectable={!readOnly} />
   // 4 cổng ở bốn cạnh (connectionMode loose): kéo từ cổng bất kỳ, thả vào cổng bất kỳ của Bước đích
   const sides = (w, h) => [
     hid(Position.Top, 's-t', { left: w / 2 }),
@@ -49,7 +51,7 @@ function ProtoNode({ id, data: d, selected }) {
         <div className="rf-dm"><svg viewBox="0 0 160 160"><polygon points="80,3 157,80 80,157 3,80" /></svg><span className="rf-dt" title={d.title}>{d.title}</span>{d.bad && <span className="rf-bd rf-dbd">!</span>}</div>
         {ports.map((p, i) => { const sl = slot(i); return (
           <span key={p.k}>
-            <Handle id={p.k} type="source" position={sl.pos} style={sl.style} isConnectable={!readOnly} />
+            <Handle id={p.k} className={hc(p.k)} type="source" position={sl.pos} style={sl.style} isConnectable={!readOnly} />
             {!used(p.k) && !readOnly && <button className="rf-pb nodrag nopan" style={sl.btn} aria-label={'Thêm Bước cho ' + p.l} title={'Thêm Bước cho ' + p.l} onClick={(e) => { e.stopPropagation(); host.onPlus(id, p.k) }}>+</button>}
           </span>) })}
       </div>
@@ -58,7 +60,7 @@ function ProtoNode({ id, data: d, selected }) {
   return (
     <div className={cls} style={{ '--c': d.color }} title={d.bad || (d.orphan ? 'Chưa có dây nối vào Bước này' : undefined)}>
       {d.hasIn && sides(260)}
-      {d.hasIn && <Handle id="s-r" type="target" position={Position.Right} style={{ top: HEAD / 2 + 16 }} isConnectable={!readOnly} />}
+      {d.hasIn && <Handle id="s-r" className={hc('s-r')} type="target" position={Position.Right} style={{ top: HEAD / 2 + 16 }} isConnectable={!readOnly} />}
       {!d.hasIn && ports.length === 1 && sides(260).filter((h) => h.key !== 's-l')}
       {!readOnly && (
         <div className="rf-tb nodrag nopan">
