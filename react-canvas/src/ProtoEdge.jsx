@@ -3,29 +3,19 @@ import { BaseEdge, EdgeLabelRenderer } from '@xyflow/react'
 import { Embed } from './embedContext.js'
 import { route } from './PlusEdge.jsx'
 
-/** Dây của prototype: vuông góc, nút ＋ chèn Bước và nút × xóa dây khi rê chuột vào giữa dây. */
+/** Dây của prototype: vuông góc, gọn như bản dev — chỉ đường dây + mũi tên + tên nhánh. Chọn dây rồi Delete để xóa. */
 export default function ProtoEdge(p) {
-  const { host, nodes, edges, run, readOnly } = useContext(Embed)
+  const { nodes, edges, run } = useContext(Embed)
   const on = run?.edges.includes(p.id), bad = p.data?.bad
   const [path, x, y] = route(p, nodes, edges)
-  const stroke = bad ? '#f04438' : p.selected ? '#2e6bd9' : on ? '#07554b' : '#98a2b3'
+  const stroke = bad ? '#f04438' : p.selected ? '#2e6bd9' : on ? '#07554b' : '#b0b8c3'
   return (
     <>
-      <BaseEdge id={p.id} path={path} markerEnd={p.markerEnd} style={{ stroke, strokeWidth: on || p.selected ? 3 : 1.6 }} />
+      <BaseEdge id={p.id} path={path} markerEnd={p.markerEnd} style={{ stroke, strokeWidth: on || p.selected ? 2.2 : 1.5 }} />
       <title>{bad || ''}</title>
       {p.data?.label && (
         <EdgeLabelRenderer>
           <div className="rf-elab nodrag nopan" style={{ transform: `translate(-50%,-50%) translate(${x}px,${y}px)` }}>{p.data.label}</div>
-        </EdgeLabelRenderer>
-      )}
-      {!readOnly && (
-        <EdgeLabelRenderer>
-          <div className={'rf-eplus nodrag nopan' + (p.selected ? ' rf-esel' : '') + (p.data?.label ? ' rf-haslab' : '')} style={{ transform: `translate(-50%,-50%) translate(${x}px,${y}px)` }}>
-            <i className="rf-edot" />
-            <span className="rf-ebtns">
-              <button className="rf-pb rf-cut" title="Xóa dây nối" aria-label="Xóa dây nối" onClick={() => host.onCut(p.source, p.id.slice(p.source.length + 1))}>×</button>
-            </span>
-          </div>
         </EdgeLabelRenderer>
       )}
     </>

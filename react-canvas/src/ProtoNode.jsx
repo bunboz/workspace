@@ -56,7 +56,7 @@ function ProtoNode({ id, data: d, selected }) {
         {sides()}
         {pend}
         {!readOnly && <div className="rf-tb nodrag nopan"><button aria-label="Thao tác trên Bước" title="Thao tác" onClick={(e) => { e.stopPropagation(); host.onMenu?.(id, e.clientX, e.clientY) }}>⋯</button></div>}
-        <div className="rf-dm">{d.rect ? <svg viewBox="0 0 200 100"><rect x="2" y="2" width="196" height="96" rx="14" /></svg> : <svg viewBox="0 0 160 160"><polygon points="80,3 157,80 80,157 3,80" /></svg>}{d.rect && <span className="rf-ni"><Ic d={d} /></span>}<span className="rf-dt" title={d.title}><span>{d.title}{d.bad && <i className="rf-bd rf-dbd">!</i>}</span></span></div>
+        <div className="rf-dm">{d.rect ? <svg viewBox="0 0 200 100"><rect x="2" y="2" width="196" height="96" rx="14" /></svg> : <svg viewBox="0 0 160 160"><polygon points="80,3 157,80 80,157 3,80" /></svg>}{d.rect && <span className="rf-ni"><Ic d={d} /></span>}<span className="rf-dt" title={d.title}><span>{d.title}</span></span></div>
       </div>
     )
   }
@@ -71,7 +71,6 @@ function ProtoNode({ id, data: d, selected }) {
       <div className="rf-nh">
         <span className="rf-ni"><Ic d={d} /></span>
         <span className="rf-nt">{d.title}</span>
-        {d.bad && <span className="rf-bd">!</span>}
         <span className="rf-nk">{d.label}</span>
       </div>
       {d.sub && <div className="rf-ns">{d.sub}</div>}

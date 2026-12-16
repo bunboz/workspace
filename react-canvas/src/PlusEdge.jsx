@@ -29,7 +29,11 @@ export function route(p, nodes, edges) {
   const bx = tx - sx < 44 ? (sx + tx) / 2 : Math.max(sx + 18, Math.min(tx - 18, sx + 22 + k * 14))
   if (Math.abs(ty - sy) < 1) return [`M${sx} ${sy} L${tx} ${ty}`, (sx + tx) / 2, sy]
   const d = ty > sy ? 1 : -1, rr = Math.min(r, Math.abs(ty - sy) / 2, bx - sx, tx - bx)
-  return [`M${sx} ${sy} H${bx - rr} Q${bx} ${sy} ${bx} ${sy + d * rr} V${ty - d * rr} Q${bx} ${ty} ${bx + rr} ${ty} H${tx}`, (bx + tx) / 2, ty]
+  // Nhãn nhánh nằm giữa dây (giữa đoạn dọc nếu có, giống bản dev)
+  const h1 = Math.abs(bx - sx), v = Math.abs(ty - sy), h2 = Math.abs(tx - bx), half = (h1 + v + h2) / 2
+  const lx = half <= h1 ? sx + Math.sign(bx - sx) * half : half <= h1 + v ? bx : bx + Math.sign(tx - bx) * (half - h1 - v)
+  const ly = half <= h1 ? sy : half <= h1 + v ? sy + Math.sign(ty - sy) * (half - h1) : ty
+  return [`M${sx} ${sy} H${bx - rr} Q${bx} ${sy} ${bx} ${sy + d * rr} V${ty - d * rr} Q${bx} ${ty} ${bx + rr} ${ty} H${tx}`, lx, ly]
 }
 
 export default function PlusEdge(p) {
