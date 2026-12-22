@@ -6,6 +6,11 @@ import AddMenu from './AddMenu.jsx'
 /** Dây vuông góc. Dây đi xuôi rẽ sát nút nguồn; dây quay ngược xếp thành từng làn dưới luồng để không chồng. */
 export function route(p, nodes, edges) {
   const { sourceX: sx, sourceY: sy, targetX: tx, targetY: ty } = p
+  // Cuối nhánh gom về mép dưới khung: đi thẳng xuống, rẽ ngang ngay trên mép khung rồi hợp ở giữa.
+  if (p.data?.fixed && nodes.find((n) => n.id === p.target)?.type === 'frame' && Math.abs(tx - sx) > 2 && ty - sy > 14) {
+    const rr = Math.min(12, Math.abs(tx - sx) / 2, ty - sy), dir = tx > sx ? 1 : -1
+    return [`M${sx} ${sy} V${ty - rr} Q${sx} ${ty} ${sx + dir * rr} ${ty} H${tx}`, (sx + tx) / 2, ty]
+  }
   // Dây trong khung Làm cùng lúc (dưới → trên): rẽ ngang ở một đường chung, không băng qua Bước nào.
   if (p.data?.fixed && p.sourcePosition === 'bottom' && p.targetPosition === 'top' && Math.abs(tx - sx) > 2) {
     const toJoin = nodes.find((n) => n.id === p.target)?.className?.includes('ws-t-join')
