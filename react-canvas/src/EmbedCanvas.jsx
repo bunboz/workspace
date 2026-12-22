@@ -5,7 +5,7 @@ import ProtoNode from './ProtoNode.jsx'
 import ProtoEdge from './ProtoEdge.jsx'
 import { Embed } from './embedContext.js'
 
-const nodeTypes = { proto: ProtoNode }
+const nodeTypes = { proto: ProtoNode, slot: ProtoNode, frame: ProtoNode }
 const edgeTypes = { proto: ProtoEdge }
 
 function Inner({ graph, host, run, readOnly, selected, fitKey, focus }) {
@@ -91,6 +91,7 @@ function Inner({ graph, host, run, readOnly, selected, fitKey, focus }) {
       <ReactFlow
         nodes={nodes} edges={shown} onNodesChange={onNodesChange} onEdgesChange={onEdgesChange}
         nodeTypes={nodeTypes} edgeTypes={edgeTypes} minZoom={0.2} maxZoom={1.5}
+        proOptions={{ hideAttribution: true }}
         nodesDraggable={!readOnly && mode === 'select'} panOnDrag={mode === 'hand' ? true : [1, 2]} selectionOnDrag={mode === 'select'} nodesConnectable={!readOnly} deleteKeyCode={null}
         isValidConnection={(c) => c.source !== c.target}
         onNodeDragStart={() => host.onMoveStart?.()}

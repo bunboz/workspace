@@ -18,6 +18,15 @@ function ProtoNode({ id, data: d, selected }) {
       </div>
     )
   }
+  if (d.slot) return (
+    <div className="rf-slot nodrag" role="button" tabIndex={0} onClick={() => !readOnly && host.onPlus(d.parent, d.k, 'b')}>
+      <Handle id="s-t" type="source" position={Position.Top} isConnectable={false} /><Handle id="s-b" type="source" position={Position.Bottom} isConnectable={false} />
+      ＋ Thêm Bước
+    </div>
+  )
+  if (d.frame) return (
+    <div className="rf-frame" style={{ width: d.w, height: d.h }} />
+  )
   const ports = d.ports || [], multi = ports.length > 1, base = HEAD + (d.sub ? SUB : 0)
   const hon = new Set(edges.flatMap((e) => [e.source === id && e.sourceHandle, e.target === id && e.targetHandle]).filter(Boolean)) // cổng đã có dây thì luôn hiện
   const hc = (h) => [hon.has(h) && 'rf-hon', !(d.ports || []).some((p) => !edges.some((e) => e.id === id + ':' + p.k)) && 'rf-full', (multi || edges.some((e) => e.source === id)) && 'rf-out', multi && 'rf-multi'].filter(Boolean).join(' ') || undefined // rf-full: mọi kết quả đã có dây, chỉ còn nhận dây vào
@@ -44,7 +53,7 @@ function ProtoNode({ id, data: d, selected }) {
       <div className="rf-pend nodrag nopan">
         {ports.filter((p) => !used(p.k)).map((p) => (
           <button key={p.k} className="rf-pchip" title={'Kết quả này chưa nối. Bấm để thêm Bước, hoặc kéo dây từ điểm nối rồi chọn.'} disabled={readOnly} onClick={(e) => { e.stopPropagation(); host.onPlus(id, p.k, 'r') }}>
-            <span className="rf-dot" style={{ background: DOT[p.c] || DOT.neu }} />{p.l}<b>+</b>
+            <span className="rf-dot" style={{ background: DOT[p.c] || DOT.neu }} />{String(p.l).replace(/^Nhánh (\d+)$/, 'Điều kiện $1')}<b>+</b><Handle id={'p-' + p.k} className="rf-ph nodrag nopan" type="source" position={Position.Right} isConnectable={!readOnly} />
           </button>
         ))}
       </div>
