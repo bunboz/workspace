@@ -8422,16 +8422,16 @@ function wsRfAutoLayout(nodes,edges){
       const id=t.id;S.add(id);let bot;
       if(isP(id)){const P=FL.B[id],pn=nd(id),W=parW(id);
         if(id!==top){pn.position={x:cx-NW/2,y};pn.draggable=false}
-        const y0=pn.position.y+150,left=cx-W/2;let acc=0,lb=y0+56,bx0=left,bx1=left+W,by0=y0;const mem=[];
+        const y0=pn.position.y+180,left=cx-W/2;let acc=0,lb=y0+56,bx0=left,bx1=left+W,by0=y0;const mem=[];
         P.lanes.forEach((_,i)=>{const lw=laneW(P,i),lcx=left+acc+lw/2,lt=lane(P,i).t;acc+=lw+GX;
-          if(!lt){const sid='slot:'+id+':'+i;nodes.push({id:sid,type:'slot',position:{x:lcx-NW/2,y:y0},draggable:id===top,selectable:false,data:{slot:true,parent:id,k:'lane'+i}});}
+          if(!lt){const sid='slot:'+id+':'+i;nodes.push({id:sid,type:'slot',position:{x:lcx-NW/2,y:y0},draggable:id===top,selectable:false,data:{slot:true,parent:id,k:'lane'+i}});edges.push({...mk('v:a'+sid,id,sid),source:'frame:'+id,sourceHandle:'i-t'},{...mk('v:b'+sid,sid,id),target:'frame:'+id,targetHandle:'i-b'})}
           else{const b4=new Set(S);lb=Math.max(lb,place(lt,lcx,y0,null,S,P.join));[...S].filter(x=>!b4.has(x)).forEach(x=>{mem.push(x);const m=nd(x),bb=FL.B[x];if(!m||!bb)return;const w=bb.type==='switch'?400:wd(x),h=hg(x);bx0=Math.min(bx0,m.position.x);bx1=Math.max(bx1,m.position.x+w);by0=Math.min(by0,m.position.y);lb=Math.max(lb,m.position.y+h)})}});
-        const fh=lb-by0+90,jn=nd(P.join),jy=lb+90;
-        nodes.unshift({id:'frame:'+id,type:'frame',className:'ws-frame',position:{x:bx0-PAD,y:by0-30},zIndex:-1,draggable:id===top,selectable:false,data:{frame:true,parent:id,w:bx1-bx0+2*PAD,h:fh}});
-        /* dây theo khung: 1 dây từ thẻ Làm cùng lúc xuống mép trên khung, 1 dây từ mép dưới khung xuống Hợp nhất; bỏ dây tỏa vào từng nhánh */
-        const inM=new Set(mem);for(let i=edges.length-1;i>=0;i--){const e=edges[i];if(e.source===id||(e.target===P.join&&inM.has(e.source)))edges.splice(i,1)}
+        const fh=lb-by0+122,jn=nd(P.join),jy=lb+90;
+        nodes.unshift({id:'frame:'+id,type:'frame',className:'ws-frame',position:{x:bx0-PAD,y:by0-62},zIndex:-1,draggable:id===top,selectable:false,data:{frame:true,parent:id,w:bx1-bx0+2*PAD,h:fh}});
+        /* dây theo khung: thẻ Làm cùng lúc → mép trên khung (1 dây); từ mép trên khung tỏa xuống từng nhánh; cuối nhánh gom về mép dưới khung; mép dưới khung → Hợp nhất (1 dây) */
+        const inM=new Set(mem);edges.forEach(e=>{if(e.source===id&&!String(e.id).startsWith('v:in')){e.source='frame:'+id;e.sourceHandle='i-t';e.data={...e.data,fixed:true}}else if(e.target===P.join&&inM.has(e.source)){e.target='frame:'+id;e.targetHandle='i-b';e.sourceHandle='s-b';e.data={...e.data,fixed:true}}});
         edges.push(mk('v:in'+id,id,'frame:'+id),mk('v:out'+id,'frame:'+id,P.join));
-        (FL._fw=FL._fw||{})[id]=bx1-bx0+2*PAD;(FL._fp=FL._fp||{})[id]=[bx0-PAD,by0-30,mem];
+        (FL._fw=FL._fw||{})[id]=bx1-bx0+2*PAD;(FL._fp=FL._fp||{})[id]=[bx0-PAD,by0-62,mem];
         S.add(P.join);if(jn){jn.position={x:cx-NW/2,y:jy};jn.draggable=id===top}
         bot=jy+56}
       else{const m=nd(id);if(m){const fb=FL.B[id];m.position=fb&&fb.fx!=null?{x:fb.fx,y:fb.fy}:{x:fb&&fb.type==='switch'?cx-200:cx-wd(id)/2,y};m.draggable=!(fb&&fb.type==='join');(FL._lay=FL._lay||new Set()).add(id)}bot=y+hg(id);/* Điều kiện: hình thoi sát trái, chừa chỗ bên phải cho các ô hướng */
