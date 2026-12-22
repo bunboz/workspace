@@ -183,7 +183,7 @@
 .rf-frame-add { position: absolute; top: -13px; right: 16px; pointer-events: auto; border: 1px solid #a6c7bf; background: #fff; color: #07554b; border-radius: 999px; font: 600 11px/1 inherit; padding: 5px 10px; cursor: pointer }
 .rf-slot { width: 260px; height: 56px; box-sizing: border-box; border: 1.5px dashed #9ccbc0; border-radius: 28px; background: #fff; color: #07554b; display: flex; align-items: center; justify-content: center; font: 500 12px/1 inherit; cursor: pointer; position: relative }
 .rf-slot:hover { background: #e6f1ee }
-.rf-slot .react-flow__handle { opacity: 0; pointer-events: none }
+.rf-slot .react-flow__handle, .rf-frame .react-flow__handle { opacity: 0; pointer-events: none }
 
 /* Điều kiện: mỗi hướng chưa nối là một ô nét đứt cam xếp dọc bên phải hình thoi (theo Figma) */
 .rf-dia .rf-pend { opacity: 1; pointer-events: auto; left: calc(100% + 76px); top: 50%; transform: translateY(-50%); padding: 0; gap: 16px }

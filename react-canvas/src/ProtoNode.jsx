@@ -25,7 +25,9 @@ function ProtoNode({ id, data: d, selected }) {
     </div>
   )
   if (d.frame) return (
-    <div className="rf-frame" style={{ width: d.w, height: d.h }} />
+    <div className="rf-frame" style={{ width: d.w, height: d.h }}>
+      <Handle id="s-t" type="source" position={Position.Top} isConnectable={false} /><Handle id="s-b" type="source" position={Position.Bottom} isConnectable={false} />
+    </div>
   )
   const ports = d.ports || [], multi = ports.length > 1, base = HEAD + (d.sub ? SUB : 0)
   const hon = new Set(edges.flatMap((e) => [e.source === id && e.sourceHandle, e.target === id && e.targetHandle]).filter(Boolean)) // cổng đã có dây thì luôn hiện
