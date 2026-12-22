@@ -2096,6 +2096,8 @@ body{font-size:14px}
 .ws-more>summary.has-err{position:relative}.ws-more>summary.has-err::after{content:'';position:absolute;top:-3px;right:-3px;width:9px;height:9px;border-radius:50%;background:#d92d20;border:2px solid #fff}
 #modal-field #mf_typebox:not(:has(.fl-f:not([hidden],[style*="none"]) .fl-in)){display:none}
 #modal-field .ws-fp-btn{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23667' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 10px center;padding-right:32px}
+#modal-field .ws-fp-btn.fl-in{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23667085' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center!important;padding-right:34px!important}
+#ws-fp-pop.ws-fp-type .ws-fp-list button{min-height:31px!important;padding:6px 14px!important;font-size:13px}
 #modal-field .ws-fp-btn:disabled{background-color:var(--n-200)}
 #modal-field .fl-db{flex:1;overflow:auto;padding:0 24px 16px;gap:16px}#modal-field .fl-dh{padding:16px 8px 16px 24px;border-bottom:0;font-size:18px}
 #modal-field .fl-df{padding:12px 24px;border-top:1px solid var(--n-300);justify-content:flex-end}
@@ -2906,6 +2908,7 @@ input.fl-in[aria-invalid="true"]{background:url("data:image/svg+xml,%3Csvg xmlns
 .btn-danger{background:#d92d20!important;color:#fff!important;border:0!important}
 .btn-danger-outline{background:#fff!important;color:#d92d20!important;border:1px solid #dbdcdc!important}
 .btn:disabled{opacity:.45;cursor:not-allowed}
+.fl-df .btn-primary:disabled{background:#e4e7ec!important;border-color:#e4e7ec!important;color:#98a2b3!important;opacity:1}.fl-df .btn-secondary:disabled{opacity:.5}
 /* Dropdown / menu / popover (MUI paper: nền #fafafa, bo 12, shadow mềm, item 37px) */
 .fl-at,.ws-fp-pop,.qb-menu,#ws-tile-menu,.fl-km,.ws-more>div{background:#fafafa!important;border:0!important;border-radius:12px!important;box-shadow:0 1px 0 rgba(17,17,26,.05),0 0 8px rgba(17,17,26,.1)!important;padding:8px!important}
 .fl-at{max-height:240px!important;overflow:auto!important}
@@ -2956,11 +2959,11 @@ select.fl-in,#node-config-drawer select.fl-in,.modal-dialog select{appearance:no
 #ws-ver .ws-ver-tag{flex:none;width:42px;height:42px;border-radius:10px;background:#f2f4f7;color:#344054;font-size:14px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums}
 #ws-ver .ws-ver-tag.live{background:#07554b;color:#fff}
 #ws-ver .ws-ver-main{flex:1;min-width:0}
-#ws-ver .ws-ver-t{display:flex;align-items:center;gap:6px}
-#ws-ver .ws-ver-pill{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:999px;background:#f2f4f7;color:#475467;font-size:12px;font-weight:600;line-height:1}
-#ws-ver .ws-ver-pill.live{background:#e3f5ef;color:#07554b}
-#ws-ver .ws-ver-pill.draft{background:#fff4e5;color:#b54708}
-#ws-ver .ws-ver-time{margin-top:4px;font-size:12px;color:#667085;font-variant-numeric:tabular-nums}
+#ws-ver .ws-ver-t{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 6px}#ws-ver .ws-ver-by{display:flex;align-items:center;gap:6px;margin-top:4px;font-size:12px;color:#667085}#ws-ver .ws-ver-by svg{width:14px;height:14px;color:#07554b}
+#ws-ver .ws-ver-pill{white-space:nowrap;flex:none;display:inline-flex;align-items:center;height:20px;padding:0 6px;border-radius:4px;border:1px solid #98a2b3;background:#fff;color:#667085;font-size:12px;font-weight:500;line-height:1}
+#ws-ver .ws-ver-pill.live{border-color:#12b76a;color:#079455}
+#ws-ver .ws-ver-pill.draft{border-color:#f79009;color:#b54708}
+#ws-ver .ws-ver-time{white-space:nowrap;font-size:12px;color:#667085;font-variant-numeric:tabular-nums}
 #ws-ver .ws-ver-note{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;background:#fff8eb;border:1px solid #f5d9a8;border-radius:10px;color:#7a4b08}
 #ws-ver .ws-ver-note>i{flex:none;width:8px;height:8px;border-radius:50%;background:#f79009;margin-top:5px}
 #ws-ver .ws-ver-note b{display:block;font-size:13px;font-weight:600;line-height:1.35}
@@ -2993,7 +2996,7 @@ select.fl-in,#node-config-drawer select.fl-in,.modal-dialog select{appearance:no
 /* Lịch sử hoạt động: danh sách nhóm theo ngày kiểu Scheduling */
 #ws-ver[data-t="Lịch sử hoạt động"]{background:#fff}
 #ws-ver[data-t="Lịch sử hoạt động"] header{padding:16px 16px 16px 20px;border-bottom:1px solid #e4e7ec}
-#ws-ver[data-t="Lịch sử hoạt động"] h3{color:#07554b;font-size:17px;font-weight:600}
+#ws-ver[data-t="Lịch sử hoạt động"] h3{color:#101828;font-size:17px;font-weight:600}
 #ws-ver[data-t="Lịch sử hoạt động"] .ws-ver-b{padding:0!important;background:#fff;display:block;overflow-y:auto}
 #ws-ver .ws-log-day{position:sticky;top:0;z-index:2;padding:10px 16px;background:#f9fafb;border-bottom:1px solid #e4e7ec;font-size:14px;font-weight:600;color:#0c0c0c;line-height:1.4}
 #ws-ver .ws-log-row{display:flex;align-items:flex-start;gap:12px;padding:12px 16px 14px;border-bottom:1px solid #eaecf0;background:#fff;transition:background .12s}
@@ -3071,7 +3074,7 @@ select.fl-in,#node-config-drawer select.fl-in,.modal-dialog select{appearance:no
 #mf_cb .cg-r .cg-ra{display:flex;align-items:center;justify-content:center;width:28px}
 #mf_cb .qb-plus{width:36px!important;height:36px!important;border:1px solid #dbdcdc!important;border-radius:8px!important;background:#fff!important;color:#344054!important}
 #mf_cb .qb-add,#node-config-drawer .ws-xg .qb-add{position:relative!important}
-#mf_cb .cg-r.qb-card.edit{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr) 28px!important}
+#mf_cb .cg-r.qb-card.edit{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,.8fr) minmax(0,1fr) 28px!important}
 #node-config-drawer .ws-branches-head .ws-plus{height:38px!important;min-height:38px!important;border:1px solid #d0d5dd!important;border-radius:8px!important;padding:0 14px!important;font-size:14px!important;font-weight:500!important;background:#fff!important;color:#101828!important}
 
 </style>
@@ -4701,7 +4704,7 @@ const FT = {
 const DOSSIER_START = {form:'Điền thông tin',task:'Ghi nhận',webhook_in:'Nhận từ hệ thống ngoài',schedule:'Lịch',event:'Sự kiện'};
 const DOSSIER_TYPES = ['form','switch','parallel','end'];
 const DOSSIER_HUMAN = ['form','task','approval','feedback'],WS_HUMAN=[...DOSSIER_HUMAN,'sign'];
-const DOSSIER_FIELDS=[['text','Văn bản'],['int','Số nguyên'],['number','Số thập phân'],['money','Tiền tệ'],['date','Ngày'],['datetime','Ngày giờ'],['range','Khoảng ngày'],['opt','Danh sách chọn một'],['optm','Danh sách chọn nhiều'],['single','Dữ liệu chung chọn một'],['multi','Dữ liệu chung chọn nhiều'],['checkbox','Có / Không'],['user','Người dùng'],['dept','Phòng ban'],['role','Chức danh'],['table','Bảng'],['file','Tập tin'],['formula','Công thức'],['readonly','Tự động (chỉ đọc)'],['title','Tiêu đề']];
+const DOSSIER_FIELDS=[['text','Văn bản'],['int','Số nguyên'],['number','Số thập phân'],['money','Tiền tệ'],['date','Ngày'],['datetime','Ngày giờ'],['range','Khoảng ngày'],['opt','Danh sách chọn một'],['optm','Danh sách chọn nhiều'],['single','Dữ liệu chung chọn một'],['multi','Dữ liệu chung chọn nhiều'],['file','Tập tin'],['table','Bảng'],['formula','Công thức'],['checkbox','Có / Không'],['user','Người dùng'],['dept','Phòng ban'],['role','Chức danh'],['readonly','Tự động (chỉ đọc)'],['title','Tiêu đề']];
 /* Phase 1 chỉ cho chọn các kiểu này; kiểu cũ đã lưu vẫn hiện để không mất dữ liệu. */
 const dossierTypes=cur=>DOSSIER_FIELDS;
 const DOSSIER_FIELD_HINT={text:'Người dùng tự gõ. Ví dụ: lý do nghỉ, ghi chú. Khó dùng để rẽ nhánh vì gõ sai là lệch.',int:'Số tròn. Ví dụ: số ngày nghỉ.',number:'Số có thể có phần lẻ. Ví dụ: số giờ làm thêm.',money:'Số tiền. Ví dụ: giá trị đề nghị. Dùng được để rẽ nhánh (lớn hơn, nhỏ hơn).',date:'Chọn ngày giờ trên lịch. Ví dụ: ngày bắt đầu nghỉ.',range:'Chọn từ ngày đến ngày. Ví dụ: thời gian nghỉ.',single:'Người dùng chọn đúng một mục từ danh mục dữ liệu. Ví dụ: Loại (dịch vụ, hàng hoá).',multi:'Người dùng chọn nhiều mục từ danh mục dữ liệu. Ví dụ: các kỹ năng.',checkbox:'Tích hoặc không tích. Ví dụ: Có xe đưa đón.',user:'Chọn một người trong công ty. Ví dụ: người thay thế.',dept:'Chọn một phòng ban trong công ty.',role:'Chọn một chức danh trong công ty.',table:'Nhiều dòng, mỗi dòng nhiều ô. Ví dụ: danh sách thiết bị cần mua.',file:'Đính kèm tệp. Ví dụ: báo giá, hợp đồng.',formula:'Tự tính từ các ô khác. Người dùng không nhập. Ví dụ: tổng tiền.',readonly:'Hệ thống tự điền, người dùng chỉ xem. Ví dụ: mã Phiếu.',catalog:'Chọn từ một danh mục dùng chung của công ty.'};
@@ -4836,6 +4839,8 @@ function dossierPop(btn,title,body){
   const off=e=>{if(!pop.contains(e.target)&&!btn.contains(e.target)){pop.remove();document.removeEventListener('pointerdown',off,true)}};
   document.addEventListener('pointerdown',off,true);pop.addEventListener('keydown',e=>{if(e.key==='Escape'){pop.remove();btn.focus()}});
 }
+/* trạng thái Đang lưu…: khóa cả hai nút chân trang một lúc rồi mới chạy lệnh lưu */
+function wsBusy(b,fn){const bs=[...b.closest('.fl-df').querySelectorAll('.btn-primary,.btn-secondary')],t=b.textContent;bs.forEach(x=>x.disabled=true);b.textContent='Đang lưu…';setTimeout(()=>{if(b.isConnected){bs.forEach(x=>x.disabled=false);b.textContent=t}fn()},450)}
 function dossierModal(title,body,footer){
   const previous=document.getElementById('dossier-dialog'),root=document.getElementById('app-root');
   if(!previous){dossierReturnFocus=document.activeElement;dossierWasInert=Boolean(root?.inert)}
@@ -5001,8 +5006,8 @@ function dossierVersionHistory(btn){
   const list=FL.info.versions||[],live=wsPublishedVer();
   const rows=[...list].map((v,idx)=>({v,idx})).reverse().map(({v,idx})=>{
     const isLive=idx===live&&dossierStage()==='live',d=new Date(v.at);
-    const pill=isLive?'<span class="ws-ver-pill live">Đang phát hành</span>':v.draft?'<span class="ws-ver-pill draft">Nháp</span>':'<span class="ws-ver-pill">Đã phát hành</span>';
-    return '<div class="ws-ver-row'+(isLive?' live':'')+'"><span class="ws-ver-tag'+(isLive?' live':'')+'">v'+(idx+1)+'</span><div class="ws-ver-main"><div class="ws-ver-t">'+pill+'</div><div class="ws-ver-time">'+flE(d.toLocaleTimeString('vi-VN',{hour12:false,hour:'2-digit',minute:'2-digit'}))+' · '+flE(d.toLocaleDateString('vi-VN'))+'</div></div>'+(isLive?'':'<button type="button" class="btn btn-secondary btn-sm" onclick="wsViewVer('+idx+')">Xem</button>')+'</div>';
+    const pill=isLive?'<span class="ws-ver-pill live">Đang áp dụng</span>':v.draft?'<span class="ws-ver-pill draft">Nháp</span>':'<span class="ws-ver-pill">Không áp dụng</span>';
+    return '<div class="ws-ver-row'+(isLive?' live':'')+'"><span class="ws-ver-tag'+(isLive?' live':'')+'">v'+(idx+1)+'</span><div class="ws-ver-main"><div class="ws-ver-t">'+pill+'<time class="ws-ver-time">'+flE(d.toLocaleDateString('vi-VN',{day:'2-digit',month:'2-digit',year:'numeric'})+' '+d.toLocaleTimeString('vi-VN',{hour12:false,hour:'2-digit',minute:'2-digit'}))+'</time></div><div class="ws-ver-by"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7z"/></svg>'+flE(v.by||'Quản lý')+'</div></div>'+(isLive?'':'<button type="button" class="btn btn-secondary btn-sm" onclick="wsViewVer('+idx+')">Xem</button>')+'</div>';
   }).join('');
   const picks=list.map((_,i)=>[String(i),'v'+(i+1)]),canCompare=list.length>1;
   const controls=canCompare?'<details class="ws-ver-cmp"><summary>So sánh phiên bản</summary><div class="ws-ver-cmp-b"><div class="ws-ver-cmp-g">'+dossierSelect('ver_base','Từ phiên bản',picks,String(list.length-2))+dossierSelect('ver_next','Đến phiên bản',picks,String(list.length-1))+'</div><button class="btn btn-secondary btn-sm" onclick="dossierVersionDiff()">So sánh</button><div id="ver_results"></div></div></details>':'';
@@ -5016,7 +5021,9 @@ function wsSidePanel(title,body,keep,sub){
   document.querySelector('.ws-more[open]')?.removeAttribute('open');
   const old=document.getElementById('ws-ver');if(old){old.remove();if(old.dataset.t===title&&!keep)return}
   const el=document.createElement('aside');el.id='ws-ver';el.dataset.t=title;el.setAttribute('aria-label',title);
-  el.innerHTML='<header><div class="ws-ver-hd"><h3>'+flE(title)+'</h3>'+(sub?'<p>'+flE(sub)+'</p>':'')+'</div><button type="button" class="ws-ver-x" aria-label="Đóng" onclick="this.closest(\'#ws-ver\').remove()">✕</button></header><div class="ws-ver-b">'+body+'</div>';
+  const lazy=['Phiên bản','Lịch sử hoạt động'].includes(title),st=(t,m)=>'<div class="ws-ver-e"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5M12 7v5l3 2"/></svg><p>'+t+'</p><small>'+m+'</small></div>';
+  el.innerHTML='<header><div class="ws-ver-hd"><h3>'+flE(title)+(sub?' · '+flE(sub):'')+'</h3></div><button type="button" class="ws-ver-x" aria-label="Đóng" onclick="this.closest(\'#ws-ver\').remove()">✕</button></header><div class="ws-ver-b">'+(lazy?(navigator.onLine?st('Đang tải...','Vui lòng đợi trong giây lát.'):st('Không tải được dữ liệu','Kiểm tra kết nối rồi mở lại panel.')):body)+'</div>';
+  if(lazy&&navigator.onLine)setTimeout(()=>{const b=el.querySelector('.ws-ver-b');if(el.isConnected&&b)b.innerHTML=body},350);
   document.body.append(el);el.querySelector('button').focus();
   el.addEventListener('keydown',e=>{if(e.key==='Escape')el.remove()});
 }
@@ -5038,7 +5045,7 @@ function wsOpenLog(){
   const empty='<div class="ws-ver-e"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><p>Chưa có hoạt động nào</p></div>';
   wsSidePanel('Lịch sử hoạt động',logs.length?body:empty,false,'');
 }
-function wsOpenInfo(){const d=new DOMParser().parseFromString(flInfoPage(),'text/html'),c=d.querySelector('.ws-info-main');c.querySelector('h3')?.remove();c.querySelector('[onclick="flInfoSave()"]')?.parentElement.remove();dossierModal('Thông tin chung','<div class="ws-flat">'+c.innerHTML+'</div>','<button class="btn btn-primary" onclick="flInfoSave()">Lưu thay đổi</button>')}
+function wsOpenInfo(){const d=new DOMParser().parseFromString(flInfoPage(),'text/html'),c=d.querySelector('.ws-info-main');c.querySelector('h3')?.remove();c.querySelector('[onclick="flInfoSave()"]')?.parentElement.remove();dossierModal('Thông tin chung','<div class="ws-flat">'+c.innerHTML+'</div>','<button class="btn btn-primary" onclick="wsBusy(this,flInfoSave)">Lưu thay đổi</button>')}
 function wsOpenData(){wsTemplatePaging.page=0;wsTemplatePaging.size=20;dossierModal('Danh sách dữ liệu','<p class="fl-mu">Các ô người dùng phải điền khi tạo Phiếu, ví dụ: ngày nghỉ, lý do, giá trị đề nghị.</p><section id="ws-template-fields">'+wsTemplateFields(true)+'</section>','');document.querySelector('#dossier-dialog .modal-dialog')?.style.setProperty('width','min(640px,94vw)','important');requestAnimationFrame(wsFilterTemplateFields)}
 function dossierVersionDiff(){
   const before=Number(dossierGet('ver_base')),after=Number(dossierGet('ver_next')),list=FL.info.versions;
@@ -6023,7 +6030,7 @@ function flDrawer(b, isNew, t) {
     + (SPEC.sla&&!hasPerson&&!first ? `<details class="fl-sec fl-secd" ${!b.sla ? 'open' : ''}><summary><b>Thời hạn xử lý *</b><span class="fl-sum">${b.sla && +b.sla ? flE(b.sla) + ' giờ' : 'Chưa đặt'}</span></summary><div class="fl-sg">${SPEC.sla}</div></details>` : '')
     + (b.type==='approval'||SPEC.adv?.length ? `<details class="fl-sec fl-secd"><summary><b>Tùy chọn khác</b></summary><div class="fl-adv">` + (b.type==='approval' ? acc('Số lần quay lại tối đa',(flPorts(b)||[{k:'next',l:'Đi tiếp'}]).map(o=>fld(portL(o),inp('loop_'+o.k,'Không giới hạn',b.loopLimits?.[o.k]||0,'number'))).join('')) : '') : '')
     + (b.type==='approval'||SPEC.adv?.length ? (SPEC.adv ? SPEC.adv.join('') : '') + '</div></details>' : '');
-  return `<div class="fl-dh"><div class="fl-dt"><b>Loại Bước: ${t.l}</b></div><button class="fl-x" onclick="flTryClose()" aria-label="Đóng">✕</button></div><div class="fl-db">${body}</div><div class="fl-df"><button class="btn btn-secondary" onclick="flTryClose()">Hủy</button><button class="btn btn-primary" onclick="flSave()">Lưu thay đổi</button></div>`;
+  return `<div class="fl-dh"><div class="fl-dt"><b>Loại Bước: ${t.l}</b></div><button class="fl-x" onclick="flTryClose()" aria-label="Đóng">✕</button></div><div class="fl-db">${body}</div><div class="fl-df"><button class="btn btn-secondary" onclick="flTryClose()">Hủy</button><button class="btn btn-primary" onclick="wsBusy(this,flSave)">Lưu thay đổi</button></div>`;
 }
 /* dòng chân thẻ: mỗi loại khối hiện thông tin riêng */
 function flFoot(b) {
@@ -6072,7 +6079,7 @@ function flSave() { if(!dossierCanEdit())return;
     if(errs.length){const K=[[/thời hạn xử lý/,['slaN','sla']],[/xử lý|Số cấp/,['assignee','assigneeRef']],[/Mốc nhắc/,['warnFirst']],[/tỷ lệ/,['assignTarget']],[/công thức/,['formula']],[/danh sách/,['target','cField']]];let first=null;
       errs.forEach(m=>{const k=(K.find(([r])=>r.test(m))||[null,[]])[1],el=k.map(x=>d.querySelector('[data-f="'+x+'"]')).find(Boolean),h=document.createElement('small');h.className='fl-hint';h.dataset.m=m;h.setAttribute('role','alert');h.textContent=m;
         const bm=/^Nhánh (\d+): /.exec(m),card=bm&&d.querySelector('.ws-sw[data-i="'+(bm[1]-1)+'"]');
-        if(card){h.style.cssText='display:block;font-style:normal;margin:6px 0 0';const nm=/Tên nhánh/.test(m);if(nm){const ni=card.querySelector('[data-nm]');ni.setAttribute('aria-invalid','true');card.querySelector('.ws-sw-h').after(h);first=first||ni}else{const g=card.querySelector('.ws-xg');g.querySelectorAll('select,input:not([type=checkbox])').forEach(x=>{if(!x.value.trim())x.setAttribute('aria-invalid','true')});g.append(h);first=first||g.querySelector('[aria-invalid]')||g}}
+        if(card){h.style.cssText='display:block;font-style:normal;margin:6px 0 0';const nm=/Tên nhánh/.test(m);if(nm){const ni=card.querySelector('[data-nm]');ni.setAttribute('aria-invalid','true');card.querySelector('.ws-sw-h').after(h);first=first||ni}else{const g=card.querySelector('.ws-xg');g.querySelectorAll('select:not(:disabled),input:not([type=checkbox])').forEach(x=>{if(!x.value.trim())x.setAttribute('aria-invalid','true')});g.append(h);first=first||g.querySelector('[aria-invalid]')||g}}
         else if(el){const host=el.closest('.fl-f')||el.parentElement;host.append(h);el.setAttribute('aria-invalid','true');first=first||el}else{const f=d.querySelector('.fl-df');f?.before(h);first=first||h}});
       first?.scrollIntoView({block:'center'});first?.focus?.();return}}}
   /* US_12 AC2: cho phép trùng tên Bước khác trong cùng Mẫu */
@@ -6343,15 +6350,15 @@ function flFieldModal(i, scope) { if(!dossierCanEdit())return;
    /* Danh sách chọn riêng, cùng kiểu với danh sách chọn trường */
    V.hidden=true;const w=document.createElement('div'),bt=document.createElement('button');w.className='ws-fp';bt.type='button';bt.className='fl-in ws-fp-btn';bt.disabled=V.disabled;w.append(bt);V.before(w);
    const paint=()=>{bt.innerHTML='<span>'+flE(V.options[V.selectedIndex]?.text||'')+'</span>'};paint();
-   bt.onclick=e=>{e.stopPropagation();if(wsCloseFieldPicker())return;const pop=document.createElement('div');pop.innerHTML='<input type="search" placeholder="Tìm loại dữ liệu" aria-label="Tìm loại dữ liệu"><div class="ws-fp-list"></div>';
-    const L=pop.querySelector('.ws-fp-list'),box=pop.querySelector('input'),draw=()=>{const q=flFold(box.value.trim());L.innerHTML=[...V.options].filter(o=>flFold(o.text).includes(q)).map(o=>'<button type="button" data-v="'+flE(o.value)+'"><span>'+flE(o.text)+'</span>'+(o.value===V.value?'<em class="ws-ck">✓</em>':'')+'</button>').join('')||'<p>Không có loại phù hợp</p>'};
+   bt.onclick=e=>{e.stopPropagation();if(wsCloseFieldPicker())return;const pop=document.createElement('div');pop.classList.add('ws-fp-type');pop.innerHTML='<input type="search" hidden aria-label="Tìm loại dữ liệu"><div class="ws-fp-list"></div>';
+    const L=pop.querySelector('.ws-fp-list'),box=pop.querySelector('input'),draw=()=>{L.innerHTML=[...V.options].map(o=>'<button type="button" data-v="'+flE(o.value)+'"'+(o.value===V.value?' aria-current="true"':'')+'><span>'+flE(o.text)+'</span></button>').join('')};
     draw();box.oninput=draw;L.onclick=ev=>{const b=ev.target.closest('button[data-v]');if(!b)return;V.value=b.dataset.v;V.onchange();paint();pop.close(true)};wsMountFieldPicker(pop,bt,bt.offsetWidth)}}
   document.getElementById('mf_n').focus();
   document.getElementById('mf_n').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();document.getElementById('mf_ok').click()}});
   const mfMore=k=>{const b=document.getElementById(k==='cond'?'mf_cb':'mf_rcb');return {more:[...b.querySelectorAll('.'+k+'_r')].map(d=>{const [a,c]=d.querySelectorAll('select');return {f:a.value,op:c.value,v:d.querySelector('input').value.trim()}}),mode:b.querySelector('.'+k+'_mode').value}};
   const mfBad=msg=>{const M=[[/^Chưa có tên|^Tên danh sách/,'mf_n'],[/^Chọn danh sách dữ liệu cho/,'mf_source'],[/^Chọn danh sách dữ liệu\./,'mf_catalog'],[/^Chưa đủ điều kiện bắt buộc/,'mf_rcb'],[/^Chưa (đủ|có giá trị cho|có trường nào để đặt) điều kiện/,'mf_cb'],[/^Điều kiện và lọc/,'mf_a'],[/^Trường đã xuất bản/,'mf_t'],[/^Tối thiểu/,'mf_max'],[/^Danh sách tùy chọn cần/,'mf_typeconfig'],[/^Giá trị mặc định/,'mf_default'],[/^Giải thích/,'mf_d'],[/^Cột có dòng tổng/,'mf_sum'],[/^Định dạng không/,'mf_pattern']],id=(M.find(x=>x[0].test(msg))||[0,'mf_n'])[1],t=document.getElementById(id)||document.getElementById('mf_n'),e=document.createElement('small');
     e.className='ws-inline-error mf-err';e.setAttribute('role','alert');e.textContent=msg;const d=t.closest('details');if(d)d.open=true;
-    (['mf_cb','mf_rcb'].includes(id)?t:(t.closest('.fl-f')||t.parentElement)).append(e);t.setAttribute('aria-invalid','true');if(['mf_cb','mf_rcb'].includes(id))t.querySelectorAll('select,input:not([type=checkbox])').forEach(x=>{if(!x.value.trim())x.setAttribute('aria-invalid','true')});t.scrollIntoView({block:'center'});t.focus?.()};
+    (['mf_cb','mf_rcb'].includes(id)?t:(t.closest('.fl-f')||t.parentElement)).append(e);t.setAttribute('aria-invalid','true');if(['mf_cb','mf_rcb'].includes(id))t.querySelectorAll('select:not(:disabled),input:not([type=checkbox])').forEach(x=>{if(!x.value.trim())x.setAttribute('aria-invalid','true')});t.scrollIntoView({block:'center'});t.focus?.()};
   document.getElementById('mf_ok').onclick = () => {
     m.querySelectorAll('.mf-err').forEach(e=>e.remove());m.querySelectorAll('[aria-invalid]').forEach(e=>e.removeAttribute('aria-invalid'));
     const n = document.getElementById('mf_n').value.trim(), c = document.getElementById('mf_c').checked;
@@ -6462,7 +6469,7 @@ function wsGrpUI(box,root,getFields,onChange,lead,steps){
   let menu=null;const E=flE,node=p=>p===''?root:p.split('.').reduce((n,i)=>n.items[+i],root),sub=(p,i)=>p===''?String(i):p+'.'+i;
   const edit=(r,p,ld)=>{const F=steps?steps.fields(r.s):getFields(),f=F.find(x=>x.label===r.f),ops=wsOpsOf(f),emp=['Rỗng','Không rỗng'].includes(r.op),vals=f&&['single','multi','opt','optm'].includes(f.type)?wsSharedValues(f):f?.type==='checkbox'?['Có','Không']:f?.type==='user'?FUSERS:f?.type==='dept'?FDEPTS:null,many=['Nằm trong','Không nằm trong'].includes(r.op),cur=String(r.v??'').split(/\s*,\s*/);
     const vc=emp?'':vals?(many?'<select class="fl-in" data-a="v" multiple size="3" aria-label="Giá trị">'+vals.map(x=>'<option'+(cur.includes(x)?' selected':'')+'>'+E(x)+'</option>').join('')+'</select>':'<select class="fl-in" data-a="v" aria-label="Giá trị"><option value="">Chọn giá trị</option>'+vals.map(x=>'<option'+(x===r.v?' selected':'')+'>'+E(x)+'</option>').join('')+'</select>'):'<input class="fl-in" data-a="v" aria-label="Giá trị" placeholder="Giá trị"'+(f?'':' disabled')+' autocomplete="off" type="'+(f?.type==='date'?'date':f?.type==='datetime'?'datetime-local':['int','number','money','formula'].includes(f?.type)?'number':'text')+'" value="'+E(r.v||'')+'">';
-    return '<div class="cg-r qb-card edit'+(steps?' has-s':'')+'" data-p="'+p+'">'+(steps?'<select class="fl-in" data-a="s" aria-label="Bước"><option value="">Chọn...</option>'+steps.list().map(([i,t])=>'<option value="'+E(i)+'"'+(i===r.s?' selected':'')+'>'+E(t)+'</option>').join('')+'</select>':'')+'<select class="fl-in" data-a="f" aria-label="Trường"><option value="">Chọn...</option>'+F.map(x=>'<option'+(x.label===r.f?' selected':'')+'>'+E(x.label)+'</option>').join('')+'</select><select class="fl-in" data-a="op" aria-label="Toán tử"><option value=""'+(!r.f?' selected':'')+'>Chọn...</option>'+ops.map(x=>'<option'+(r.f&&x===r.op?' selected':'')+'>'+x+'</option>').join('')+'</select>'+(vc||'<span></span>')+'<span class="cg-ra">'+'<button type="button" class="cg-ic" data-act="del" aria-label="Xóa dòng điều kiện" title="Xóa dòng">✕</button></span></div>'};
+    return '<div class="cg-r qb-card edit'+(steps?' has-s':'')+'" data-p="'+p+'">'+(steps?'<select class="fl-in" data-a="s" aria-label="Bước"><option value="">Chọn...</option>'+steps.list().map(([i,t])=>'<option value="'+E(i)+'"'+(i===r.s?' selected':'')+'>'+E(t)+'</option>').join('')+'</select>':'')+'<select class="fl-in" data-a="f" aria-label="Trường"><option value="">Chọn...</option>'+F.map(x=>'<option'+(x.label===r.f?' selected':'')+'>'+E(x.label)+'</option>').join('')+'</select><select class="fl-in" data-a="op" aria-label="Toán tử"><option value=""'+(!r.f?' selected':'')+'>Chọn...</option>'+ops.map(x=>'<option'+(r.f&&x===r.op?' selected':'')+'>'+x+'</option>').join('')+'</select>'+(steps?'':'<select class="fl-in" disabled aria-label="Bước"><option>Chọn...</option></select>')+(vc||'<span></span>')+'<span class="cg-ra">'+'<button type="button" class="cg-ic" data-act="del" aria-label="Xóa dòng điều kiện" title="Xóa dòng">✕</button></span></div>'};
   const emp=r=>['Rỗng','Không rỗng'].includes(r.op),done=r=>!!(r.f&&(emp(r)||String(r.v??'').trim())),stT=r=>{const t=steps&&r.s?(steps.list().find(([i])=>i===r.s)||[])[1]:'';return t?t+' › ':''};
   const txt=r=>stT(r)+r.f+' '+String(r.op||'Bằng').toLowerCase()+(emp(r)?'':' '+r.v);
   const ic={del:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg>'};
@@ -7807,9 +7814,9 @@ async function wsGridImport(input){
 }
 /* Popup chọn Dữ liệu dùng chung: có sẵn thì bấm chọn, chưa có thì Tạo mới; chọn xong tự điền vào ô */
 function wsPickShared(cur,cb){
-  const d=dossierModal('Chọn dữ liệu dùng chung','<input class="fl-in" id="ps_q" type="search" placeholder="Tìm danh sách…" aria-label="Tìm danh sách"><div id="ps_l" style="max-height:320px;overflow:auto;margin-top:10px;display:flex;flex-direction:column;gap:6px"></div>','<button type="button" class="btn btn-secondary" id="ps_new">+ Tạo mới</button>');
+  const d=dossierModal('Chọn dữ liệu dùng chung','<input class="fl-in" id="ps_q" type="search" placeholder="Tìm danh sách…" aria-label="Tìm danh sách"><div id="ps_l" style="max-height:320px;overflow:auto;margin-top:10px;display:flex;flex-direction:column;gap:6px"></div>','<button type="button" class="btn btn-primary" id="ps_new">Tạo mới</button>');
   const up=()=>{const z=document.getElementById('dossier-dialog');if(z)z.style.zIndex=600};up();
-  const draw=()=>{const q=flFold(d.querySelector('#ps_q').value.trim()),a=wsSharedLists().filter(x=>flFold(x.label).includes(q));d.querySelector('#ps_l').innerHTML=a.length?a.map(x=>'<button type="button" class="btn btn-secondary" data-id="'+flE(x.id)+'" style="justify-content:space-between;text-align:left'+(x.id===cur?';border-color:var(--primary-500,#07554b)':'')+'"><span>'+flE(x.label)+'</span><small>'+wsSharedValues(x).length+' giá trị</small></button>').join(''):'<p class="fl-mu">Chưa có danh sách phù hợp. Bấm “Tạo mới”.</p>'};
+  const draw=()=>{const q=flFold(d.querySelector('#ps_q').value.trim()),a=wsSharedLists().filter(x=>flFold(x.label).includes(q));d.querySelector('#ps_l').innerHTML=a.length?a.map(x=>'<button type="button" class="btn btn-secondary" data-id="'+flE(x.id)+'" style="justify-content:flex-start;text-align:left'+(x.id===cur?';background:#f2f4f7':'')+'"><span>'+flE(x.label)+'</span></button>').join(''):'<p class="fl-mu">Chưa có danh sách phù hợp. Bấm “Tạo mới”.</p>'};
   d.querySelector('#ps_q').oninput=draw;draw();
   d.querySelector('#ps_l').onclick=e=>{const b=e.target.closest('[data-id]');if(!b)return;dossierClose();cb(b.dataset.id)};
   d.querySelector('#ps_new').onclick=()=>{dossierClose();window.wsPickDone=nf=>{window.wsPickDone=null;cb(nf.id)};wsSharedEdit(null,'pick');const z=document.getElementById('dossier-dialog');if(z)z.style.zIndex=600};
