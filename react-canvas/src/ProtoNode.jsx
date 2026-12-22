@@ -27,7 +27,7 @@ function ProtoNode({ id, data: d, selected }) {
   if (d.frame) return (
     <div className="rf-frame" style={{ width: d.w, height: d.h }}>
       <Handle id="s-t" type="source" position={Position.Top} isConnectable={false} /><Handle id="s-b" type="source" position={Position.Bottom} isConnectable={false} />
-      <Handle id="i-t" type="source" position={Position.Bottom} style={{ top: 0, bottom: 'auto' }} isConnectable={false} /><Handle id="i-b" type="source" position={Position.Top} style={{ bottom: 0, top: 'auto' }} isConnectable={false} />
+      {(d.lx || []).map((x, i) => <Handle key={i} id={'i-t' + i} type="source" position={Position.Bottom} style={{ top: 0, bottom: 'auto', left: x - 1.5 }} isConnectable={false} />)}<Handle id="i-b" type="source" position={Position.Top} style={{ bottom: 0, top: 'auto' }} isConnectable={false} />
     </div>
   )
   const ports = d.ports || [], multi = ports.length > 1, base = HEAD + (d.sub ? SUB : 0)
