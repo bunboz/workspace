@@ -8441,7 +8441,14 @@ function wsRfAutoLayout(nodes,edges){
   roots.filter(P=>!inner.has(P.id)).forEach(P=>{const pn=nd(P.id),S=new Set(),t={id:P.id,k:[]};
     const jt=build(nx(FL.B[P.join].next),null);if(jt)t.k.push(jt);
     place(t,pn.position.x+NW/2,pn.position.y,P.id,S);
-    edges.forEach(e=>{if(S.has(e.source)&&S.has(e.target)&&!String(e.id).startsWith('v:')){const sb=FL.B[e.source];if(!(sb&&sb.type==='switch'))e.sourceHandle='s-b';e.targetHandle='s-t';e.data={...e.data,fixed:true}}})})
+    /* Song song chạy ngang: xếp dọc như cũ rồi xoay trục quanh thẻ Song song (độ sâu thành trục ngang, các nhánh xếp chồng theo trục dọc) */
+    const KX=2.4,KY=.5,T=new Set(S);nodes.forEach(n=>{if(n.data&&(n.data.slot||n.data.frame)&&S.has(n.data.parent))T.add(n.id)});
+    const rc=[pn.position.x+NW/2,pn.position.y+28],sz=n=>n.data.slot?[NW,56]:[wd(n.id),hg(n.id)];
+    nodes.forEach(n=>{if(!T.has(n.id)||n.data.frame)return;const[w,h]=sz(n),cx=n.position.x+w/2,cy=n.position.y+h/2;n.position={x:rc[0]+(cy-rc[1])*KX-w/2,y:rc[1]+(cx-rc[0])*KY-h/2}});
+    [...S].filter(isP).sort((a,b)=>FL._fp[a][2].length-FL._fp[b][2].length).forEach(g=>{const mem=new Set(FL._fp[g][2]);let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
+      nodes.forEach(n=>{const d=n.data,p=d.parent,ok=d.slot?(p===g||mem.has(p)):d.frame?(p!==g&&mem.has(p)):mem.has(n.id);if(!ok)return;const[w,h]=d.frame?[d.w,d.h]:sz(n);x0=Math.min(x0,n.position.x);y0=Math.min(y0,n.position.y);x1=Math.max(x1,n.position.x+w);y1=Math.max(y1,n.position.y+h)});
+      const f=nodes.find(n=>n.id==='frame:'+g);if(f&&x1>x0){f.position={x:x0-PAD,y:y0-PAD};f.data={...f.data,w:x1-x0+2*PAD,h:y1-y0+2*PAD};FL._fp[g]=[f.position.x,f.position.y,FL._fp[g][2]]}});
+    edges.forEach(e=>{if(T.has(e.source)&&T.has(e.target)){const sb=FL.B[e.source];if(!(sb&&sb.type==='switch'))e.sourceHandle='s-r';e.targetHandle='s-l';e.data={...e.data,fixed:true}}})})
 }
 function wsRfGraph(){flSyncJoins(FL);
   flNorm(FL);const V=FL._val=flValidate(),RC=new Set(['start']);
