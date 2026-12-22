@@ -19,7 +19,7 @@ function ProtoNode({ id, data: d, selected }) {
     )
   }
   if (d.slot) return (
-    <div className="rf-slot nodrag" role="button" tabIndex={0} onClick={() => !readOnly && host.onPlus(d.parent, d.k, 'b')}>
+    <div className="rf-slot" role="button" tabIndex={0} onClick={() => !readOnly && host.onPlus(d.parent, d.k, 'b')}>
       <Handle id="s-t" type="source" position={Position.Top} isConnectable={false} /><Handle id="s-b" type="source" position={Position.Bottom} isConnectable={false} />
       ＋ Thêm Bước
     </div>

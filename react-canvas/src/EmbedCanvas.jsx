@@ -89,6 +89,7 @@ function Inner({ graph, host, run, readOnly, selected, fitKey, focus }) {
   return (
     <Embed.Provider value={ctx}>
       <ReactFlow
+        nodeDragThreshold={5}
         nodes={nodes} edges={shown} onNodesChange={onNodesChange} onEdgesChange={onEdgesChange}
         nodeTypes={nodeTypes} edgeTypes={edgeTypes} minZoom={0.2} maxZoom={1.5}
         proOptions={{ hideAttribution: true }}
