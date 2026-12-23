@@ -5665,7 +5665,7 @@ function wsPreds(b){const ok=new Set(['form','task','approval','sign','feedback'
 function wsInLane(o,k){const P=FL.B[o];if(P&&P.type==='parallel'&&/^lane/.test(k||''))return true;return Object.values(FL.B).some(p=>p.type==='parallel'&&(p.lanes||[]).some((_,i)=>wsLaneChain(p,i).includes(o)))}
 function wsJoinHtml(b,sel,sw,fld){const P=Object.values(FL.B).find(x=>x.type==='parallel'&&x.join===b.id),ls=P?P.lanes:[],S=b.joinSel||[];
   return fld('Kiểu hợp nhất',sel('joinKind',['Chờ tất cả luồng phụ','Chờ luồng phụ được chọn'],'Chờ tất cả luồng phụ'),1)
-   +`<div id="jn-sel" style="display:${b.joinKind==='Chờ luồng phụ được chọn'?'contents':'none'}"><input type="hidden" data-f="joinSel" value="${flE(JSON.stringify(S))}"><div class="fl-f"><label>Luồng phụ cần hoàn thành <em>*</em></label><div id="jn-lanes">${ls.map((l,i)=>{const t=l&&FL.B[typeof l==='object'?l.link:l];return `<label class="fl-sw"><input type="checkbox" data-lane="${i}" ${S.includes(i)?'checked':''}><i></i><span>Luồng phụ ${i+1}: ${t?flE(t.title||FT[t.type].l):'Chưa có Bước'}</span></label>`}).join('')}</div><small class="fl-mu">Chọn từ 1 đến ${Math.max(1,ls.length-1)} luồng phụ. Luồng phụ không được chọn mà còn chạy sẽ bị hủy khi Phiếu đi tiếp.</small></div></div>`
+   +`<div id="jn-sel" style="display:${b.joinKind==='Chờ luồng phụ được chọn'?'contents':'none'}"><input type="hidden" data-f="joinSel" value="${flE(JSON.stringify(S))}"><div class="fl-f"><label>Luồng phụ cần hoàn thành <em>*</em></label><div id="jn-lanes">${ls.map((l,i)=>{const t=l&&FL.B[typeof l==='object'?l.link:l];return `<label style="display:flex;align-items:center;gap:8px;padding:5px 0;font-size:13px"><input type="checkbox" data-lane="${i}" ${S.includes(i)?'checked':''} style="width:16px;height:16px;margin:0"><span>Luồng phụ ${i+1}: ${t?flE(t.title||FT[t.type].l):'Chưa có Bước'}</span></label>`}).join('')}</div></div></div>`
    +sw('manualMerge','Cho phép hợp nhất thủ công',0)}
 function wsDrawerExtras(d){
   const j=d.querySelector('[data-f=joinKind]');if(j){const hid=d.querySelector('[data-f=joinSel]'),box=d.querySelector('#jn-sel');j.addEventListener('change',()=>{box.style.display=j.value==='Chờ luồng phụ được chọn'?'contents':'none'});d.querySelector('#jn-lanes')?.addEventListener('change',()=>{hid.value=JSON.stringify([...d.querySelectorAll('#jn-lanes input[data-lane]')].filter(x=>x.checked).map(x=>+x.dataset.lane))})}
@@ -6020,7 +6020,7 @@ function flDrawer(b, isNew, t) {
   const nFol = (b.fol ? b.fol.fixed.length + b.fol.cond.length : 0), nTodo = (b.todos || []).length, nRep = (b.reports || []).length;
   /* BA US_05 chỉ có Mô tả cho người xử lý; bỏ "việc cần làm cố định", "danh mục báo cáo", "người theo dõi Bước" vì BA không ghi */
   const tail = [acc('Mô tả cho người xử lý', ta('desc', 'Dặn người xử lý điều cần lưu ý (không bắt buộc)'))];
-  const todoHtml = `<input type="hidden" data-f="checklist" value="${flE(JSON.stringify(b.checklist||[]))}"><div id="td-list" class="ws-td-list"></div><div><button type="button" class="ws-plus" id="td-add"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Thêm việc</span></button></div><small class="fl-mu">Việc bắt buộc phải được tick mới bấm Hoàn thành được. Để trống thì Bước không có danh sách việc.</small>`;
+  const todoHtml = `<input type="hidden" data-f="checklist" value="${flE(JSON.stringify(b.checklist||[]))}"><div id="td-list" class="ws-td-list"></div><div><button type="button" class="ws-plus" id="td-add"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Thêm việc</span></button></div>`;
   const retHtml = sw('allowReturn','Cho phép Trả lại',0) + `<div id="ret-box" style="display:${b.allowReturn?'contents':'none'}">` + fld('Trả lại về',sel('returnTo',['Người tạo Phiếu','Bước đứng trước'],'Người tạo Phiếu'),1) + `<div id="ret-step" style="display:${b.allowReturn&&b.returnTo==='Bước đứng trước'?'contents':'none'}">` + fld('Bước được trả lại',sel('returnStep',[['','Chọn Bước'],...wsPreds(b).map(x=>[x.id,x.title||FT[x.type].l])],''),1) + `</div></div>`;
   const pj = b.type==='join'&&b.auto ? wsJoinHtml(b,sel,sw,fld) : '';
   const addF = `<button type="button" class="fl-link" onclick="wsSharedEdit(null,'mau')">+ Thêm danh sách mới</button>`;
@@ -6047,6 +6047,20 @@ function flDrawer(b, isNew, t) {
   const o = flOuts({ type: b.type, defOuts: b.defOuts == null ? true : b.defOuts, outDone: b.outDone, outFail: b.outFail }), outs = o ? o.map(x => x.l).join(', ') : '';
   const errs = (FL._val && b.id && FL._val.N[b.id]) || [], warns = (FL._val && b.id && FL._val.WARN[b.id]) || [];
   const hasPerson=SPEC.basic.includes(perf), first=wsFirst(b), basic=SPEC.basic.join('').replace(perf,'');
+  if(['task','parallel'].includes(b.type)||(b.type==='join'&&b.auto)){
+    const one=inner=>sec('Thông tin Bước','',inner),isJ=b.type==='join',lbl=isJ?'Hợp nhất':t.l,dsc=isJ?'Gom các luồng phụ lại, đủ điều kiện thì Phiếu đi tiếp.':t.d||'';
+    const ti=inp('title','',b.title&&b.title!==FT[b.type]?.l?b.title:'').replace('data-f="title"','id="fl_t" maxlength="100" data-f="title"').replace(/ value="(Song song|Hợp nhất)"/,' value=""');
+    const add=dossierLocked()?'':'<button type="button" class="ws-plus" id="step-add" aria-haspopup="listbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Thêm trường dữ liệu</span></button>';
+    const inner=b.type==='task'
+      ? one(fld('Tên Bước',ti,1)+fld('Mô tả công việc','<textarea class="fl-in" data-f="desc" rows="4" maxlength="1000" style="min-height:96px;resize:vertical">'+flE(b.desc||'')+'</textarea>'))
+        +sec('Danh sách việc cần làm','',todoHtml)
+        +'<section class="fl-sec"><div class="ws-fields-heading"><h4>Trường thông tin</h4>'+add+'</div><div class="fl-sg" id="step-fields"></div></section>'
+        +sec('Người thực hiện','',perf)+sec('SLA','',slaForm())
+        +sec('Trả lại','',retHtml)
+      : b.type==='parallel' ? one(fld('Tên',ti,1)) : one(fld('Tên',ti,1)+pj);
+    const intro=`<div class="fl-intro t-${t.t}"><span class="wf-node-icon fl-ic">${isJ?(FT.join||t).i:t.i}</span><div><span>${dsc}</span>${b.type==='task'?'<span class="fl-io">Kết quả: Hoàn thành</span>':''}</div></div>`;
+    return `<div class="fl-dh"><div class="fl-dt"><b>Loại Bước: ${lbl}</b></div><button class="fl-x" onclick="flTryClose()" aria-label="Đóng">✕</button></div><div class="fl-db">${intro}${inner}</div><div class="fl-df"><button class="btn btn-secondary" onclick="flTryClose()">Hủy</button><button class="btn btn-primary" onclick="wsBusy(this,flSave)">Lưu thay đổi</button></div>`;
+  }
   const body = ''+ `<div class="fl-intro t-${t.t}"><span class="wf-node-icon fl-ic">${t.i}</span><div><span>${t.d || ''}</span>${outs ? `<span class="fl-io">Kết quả: ${flE(outs)}</span>` : ''}</div></div>`
     + sec(b.type==='form'?'Thông tin chung':'Thông tin Bước', 'Đặt tên để mọi người nhận biết công việc trong lưu đồ.', fld(['parallel','join'].includes(b.type)?'Tên':'Tên Bước', inp('title', 'Ví dụ: Trưởng phòng duyệt', b.title && b.title !== FT[b.type]?.l ? b.title : '').replace('data-f="title"', 'id="fl_t" maxlength="100" data-f="title"').replace(/ value="(Song song|Hợp nhất)"/, ['parallel','join'].includes(b.type)?' value=""':'$&'), 1)+(b.type==='form'?fld('Mô tả cho người thực hiện','<textarea class="fl-in" data-f="desc" rows="5" maxlength="500" style="min-height:120px;resize:vertical" placeholder="Hiện ở đầu Bước khi người thực hiện điền (không bắt buộc)">'+flE(b.desc||'')+'</textarea>'):'')+(b.type==='task'?fld('Mô tả công việc','<textarea class="fl-in" data-f="desc" rows="4" maxlength="1000" style="min-height:96px;resize:vertical" placeholder="Hiện ở đầu Bước trên màn xử lý Phiếu (không bắt buộc)">'+flE(b.desc||'')+'</textarea>'):'')+(b.type==='end'?sw('notifyOwner','Thông báo cho người tạo phiếu',1):''))
     + (b.type==='task'?sec('Danh sách việc cần làm','',todoHtml):'')
@@ -8551,7 +8565,11 @@ const WSRF_HOST={
     const to=flGet(o,k);this.onCut(o,k);this.onConnect(c.source,c.sourceHandle,to,c.targetHandle)},
   onCut(o,k){const s=o==='start'?FL.start:FL.B[o];if(s?.sides)delete s.sides[k];flCut({stopPropagation(){}},o,k)},
   /* Menu "⋯" và chuột phải trên Bước: dùng lại đúng mục của flKebab */
-  onMenu(id,x,y){const ev={stopPropagation(){},currentTarget:{getBoundingClientRect:()=>({left:x,right:x+250,bottom:y})}};flMenu(ev,[['Sửa',()=>flOpenDrawer(id)],['Nhân đôi',()=>flDup(id)],['Xóa',()=>flDel(id),'del']],x,y+4)},
+  onMenu(id,x,y){const ev={stopPropagation(){},currentTarget:{getBoundingClientRect:()=>({left:x,right:x+250,bottom:y})}},b=FL.B[id],ty=b&&b.type;
+    /* US_18 AC3: Song song có Sửa, Xóa (xóa cả cặp); Hợp nhất chỉ Sửa. Luồng phụ thêm/xóa ngay tại đây */
+    if(ty==='join'&&b.auto)return flMenu(ev,[['Sửa',()=>flOpenDrawer(id)]],x,y+4);
+    if(ty==='parallel')return flMenu(ev,[['Sửa',()=>flOpenDrawer(id)],['Thêm luồng phụ',()=>flAddLane(id)],...(b.lanes||[]).map((_,i)=>['Xóa luồng phụ '+(i+1),()=>flDelLane(id,i),'del']),['Xóa',()=>flDel(id),'del']],x,y+4);
+    flMenu(ev,[['Sửa',()=>flOpenDrawer(id)],['Nhân đôi',()=>flDup(id)],['Xóa',()=>flDel(id),'del']],x,y+4)},
   onPaneMenu(x,y){if(!dossierCanEdit())return;const ev={stopPropagation(){},currentTarget:{getBoundingClientRect:()=>({left:x,right:x,bottom:y})}};flMenu(ev,[['Thêm Bước',()=>flAddFree()]],x,y+4)}
 };
 function wsRfUpdate(){try{dossierCheckPaint()}catch(e){}
