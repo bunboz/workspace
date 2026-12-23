@@ -2275,7 +2275,7 @@ body:not(.app-inside) #sevago-sidebar .sbn-setup .sbn-child{padding-left:40px}
 .fl-dh-warn b::before{content:"!";display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;margin-right:10px;border-radius:50%;background:#f79009;color:#fff;font-size:13px;font-weight:700;vertical-align:1px}
 .ws-bc .ws-back,.ws-backline .ws-back{font-size:14px;font-weight:500;color:#000}.ws-bc>.ws-back{font-weight:400;color:var(--primary-500)}.ws-bc .ws-back:hover{color:var(--primary-500)}
 </style>
-<link rel="stylesheet" href="ws-canvas.css?v=55">
+<link rel="stylesheet" href="ws-canvas.css?v=57">
 <style>
 .ws-main .ws-table.ws-list th:first-child{width:30%!important;text-align:left}.ws-main .ws-table.ws-list td:first-child{width:auto}
 .ws-main .ws-table.ws-list th:last-child,.ws-main .ws-table.ws-list td:last-child{width:auto;text-align:left;border-right:0}
@@ -8444,7 +8444,7 @@ document.addEventListener('mouseover', e => { if (FL.tool !== 'cut') return; con
 document.addEventListener('keydown', e => { if (e.ctrlKey || e.metaKey || e.altKey || !document.getElementById('canvas-work-area')) return; const t = e.target; if (t && (/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName) || t.isContentEditable)) return; if (e.key === 'Delete' || e.key === 'Backspace') { if (FL.selEdge) { const [o, k] = FL.selEdge.split(':'); FL.selEdge = null; e.preventDefault(); flCut({ stopPropagation() {} }, o, k); } else if (FL.sel && FL.B[FL.sel]) { e.preventDefault(); flDel(FL.sel); } return; }
   const k = e.key.toLowerCase(); if (k === 'v') flTool('select'); else if (k === 'h') flTool('hand'); else if (k === 'x') flTool('cut'); });
 </script>
-<script src="ws-canvas.js?v=86"></script>
+<script src="ws-canvas.js?v=88"></script>
 <script>
 /* ===== Canvas React Flow nhúng: đọc FL, vẽ bằng WSCanvas (ws-canvas.js), gọi lại các hàm có sẵn của prototype ===== */
 /* Dữ liệu ví dụ: mỗi Nhóm Mẫu có sẵn 20 Mẫu để xem danh sách, Xem thêm và phân trang */
