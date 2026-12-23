@@ -8529,7 +8529,7 @@ function wsRfGraph(){flSyncJoins(FL);
     const t=FT[b.type],bad=(V.N[b.id]||[]).join(' · '),sub=wsFirst(b)?'':[b.assignee,b.sla?'Hạn '+b.sla+' giờ':''].filter(Boolean).join(' · ');
     nodes.push({id:b.id,type:'proto',className:'ws-t-'+b.type+(b.auto?' ws-auto':''),position:wsRfPos(b),data:{label:b.auto&&b.type==='join'?'Hợp nhất':t.l,untitled:!b.title,icon:(t.l[0]||'?').toUpperCase(),svg:WS_ST[b.type]?.[1],diamond:b.type==='switch',rect:b.type!=='switch',hasIn:true,
       color:WSRF_COL[b.type]||'#667085',
-      title:b.title||t.l,sub:sub+(b.type==='task'&&b.allowReturn&&b.returnTo!=='Bước đứng trước'?(sub?' · ':'')+'Trả lại: Người tạo Phiếu':''),ports:b.type==='end'||(b.type==='parallel'&&b.auto)?[]:(flPorts(b)||[{k:'next',l:'',c:'neu'}]).map(q=>q.k==='rej'&&wsLaneOf(b.id)?{...q,l:'Kết thúc Phiếu: Từ chối'}:q),bad:b.type==='parallel'||b.type==='join'?'':bad,orphan:!RC.has(b.id),unconf:(b.type==='task'&&!String(b.title||'').trim()),req:(()=>{const q=wsLaneFirstOf(b.id);return !!q&&wsLaneReq(q.P,q.i)})()}});
+      title:b.title||t.l,sub:sub+(b.type==='task'&&b.allowReturn&&b.returnTo!=='Bước đứng trước'?(sub?' · ':'')+'Trả lại: Người tạo Phiếu':''),ports:b.type==='end'||(b.type==='parallel'&&b.auto)?[]:(flPorts(b)||[{k:'next',l:'',c:'neu'}]).map(q=>q.k==='rej'&&wsLaneOf(b.id)?{...q,l:'Kết thúc Phiếu: Từ chối'}:q),bad:b.type==='parallel'?'':bad,orphan:!RC.has(b.id),unconf:(b.type==='task'&&!String(b.title||'').trim())||(b.type==='join'&&b.auto&&(!b.title||b.title===FT[b.type].l)),req:(()=>{const q=wsLaneFirstOf(b.id);return !!q&&wsLaneReq(q.P,q.i)})()}});
   });
   [['start',FL.start],...Object.entries(FL.B)].forEach(([id,b])=>{
     if(b.type==='end'||(id==='start'&&empty))return;
