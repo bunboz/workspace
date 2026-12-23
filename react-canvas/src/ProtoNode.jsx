@@ -22,7 +22,6 @@ function ProtoNode({ id, data: d, selected }) {
     <div className="rf-slot" role="button" tabIndex={0} onClick={() => !readOnly && host.onPlus(d.parent, d.k, 'b')}>
       <Handle id="s-t" type="source" position={Position.Top} isConnectable={false} /><Handle id="s-b" type="source" position={Position.Bottom} isConnectable={false} /><Handle id="s-l" type="source" position={Position.Left} isConnectable={false} /><Handle id="s-r" type="source" position={Position.Right} isConnectable={false} />
       <span className="rf-sl-t">{d.req && <b className="rf-req">Bắt buộc</b>}<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>Thêm Bước</span>
-      {!readOnly && <button type="button" className="rf-sl-m nodrag nopan" aria-label="Thao tác trên luồng phụ" title="Thao tác" onClick={(e) => { e.stopPropagation(); host.onMenu?.(d.parent, e.clientX, e.clientY, d.k) }}>⋮</button>}
     </div>
   )
   if (d.frame) return (
