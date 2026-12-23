@@ -8468,7 +8468,7 @@ const wsRfPos=b=>({x:b.rx??(b.y||0)*WSRF.ax,y:b.ry??(b.x||0)*WSRF.ay});
 /* Song song kiểu Base: thẻ Song song, khung chứa các nhánh (ô trống "+ Thêm Bước"), thẻ Hợp nhất bên dưới. Vị trí nhánh/Hợp nhất tự tính. */
 function wsRfAutoLayout(nodes,edges){
   FL._lay=new Set();
-  const NW=260,GX=40,GAP=64,PAD=24,nx=v=>v&&typeof v==='object'?v.link:v,nd=id=>nodes.find(n=>n.id===id),
+  const NW=260,GX=64,GAP=64,PAD=48,nx=v=>v&&typeof v==='object'?v.link:v,nd=id=>nodes.find(n=>n.id===id),
     hg=id=>FL.B[id]&&FL.B[id].type==='switch'?170:56,wd=id=>FL.B[id]&&FL.B[id].type==='switch'?150:NW,
     mk=(id,a,b)=>({id,source:a,target:b,sourceHandle:'s-b',targetHandle:'s-t',type:'proto',selectable:false,markerEnd:{type:'arrowclosed',color:'#98a2b3',width:14,height:14},data:{fixed:true}}),
     isP=id=>{const b=FL.B[id];return !!(b&&b.type==='parallel'&&b.auto&&FL.B[b.join]&&nd(id))},
@@ -8529,7 +8529,7 @@ function wsRfGraph(){flSyncJoins(FL);
     const t=FT[b.type],bad=(V.N[b.id]||[]).join(' · '),sub=wsFirst(b)?'':[b.assignee,b.sla?'Hạn '+b.sla+' giờ':''].filter(Boolean).join(' · ');
     nodes.push({id:b.id,type:'proto',className:'ws-t-'+b.type+(b.auto?' ws-auto':''),position:wsRfPos(b),data:{label:b.auto&&b.type==='join'?'Hợp nhất':t.l,untitled:!b.title,icon:(t.l[0]||'?').toUpperCase(),svg:WS_ST[b.type]?.[1],diamond:b.type==='switch',rect:b.type!=='switch',hasIn:true,
       color:WSRF_COL[b.type]||'#667085',
-      title:b.title||t.l,sub:sub+(b.type==='task'&&b.allowReturn&&b.returnTo!=='Bước đứng trước'?(sub?' · ':'')+'Trả lại: Người tạo Phiếu':''),ports:b.type==='end'||(b.type==='parallel'&&b.auto)?[]:(flPorts(b)||[{k:'next',l:'',c:'neu'}]).map(q=>q.k==='rej'&&wsLaneOf(b.id)?{...q,l:'Kết thúc Phiếu: Từ chối'}:q),bad,orphan:!RC.has(b.id),unconf:(b.type==='task'&&!String(b.title||'').trim())||((b.type==='parallel'||(b.type==='join'&&b.auto))&&(!b.title||b.title===FT[b.type].l)),req:(()=>{const q=wsLaneFirstOf(b.id);return !!q&&wsLaneReq(q.P,q.i)})()}});
+      title:b.title||t.l,sub:sub+(b.type==='task'&&b.allowReturn&&b.returnTo!=='Bước đứng trước'?(sub?' · ':'')+'Trả lại: Người tạo Phiếu':''),ports:b.type==='end'||(b.type==='parallel'&&b.auto)?[]:(flPorts(b)||[{k:'next',l:'',c:'neu'}]).map(q=>q.k==='rej'&&wsLaneOf(b.id)?{...q,l:'Kết thúc Phiếu: Từ chối'}:q),bad:b.type==='parallel'||b.type==='join'?'':bad,orphan:!RC.has(b.id),unconf:(b.type==='task'&&!String(b.title||'').trim()),req:(()=>{const q=wsLaneFirstOf(b.id);return !!q&&wsLaneReq(q.P,q.i)})()}});
   });
   [['start',FL.start],...Object.entries(FL.B)].forEach(([id,b])=>{
     if(b.type==='end'||(id==='start'&&empty))return;
