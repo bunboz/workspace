@@ -8460,8 +8460,8 @@ function wsRfAutoLayout(nodes,edges){
           if(!lt){const sid='slot:'+id+':'+i;nodes.push({id:sid,type:'slot',position:{x:lcx-NW/2,y:y0},draggable:id===top,selectable:false,data:{slot:true,parent:id,k:'lane'+i}});edges.push(mk('v:a'+sid,id,sid),mk('v:b'+sid,sid,P.join))}
           else{const b4=new Set(S);lb=Math.max(lb,place(lt,lcx,y0,null,S,P.join));[...S].filter(x=>!b4.has(x)).forEach(x=>{mem.push(x);const m=nd(x),bb=FL.B[x];if(!m||!bb)return;const w=bb.type==='switch'?400:wd(x),h=hg(x);bx0=Math.min(bx0,m.position.x);bx1=Math.max(bx1,m.position.x+w);by0=Math.min(by0,m.position.y);lb=Math.max(lb,m.position.y+h)})}});
         const fh=lb-by0+90,jn=nd(P.join),jy=lb+90;
-        /* Bước đã đặt vào nhánh: không vẽ dây tự động từ Song song vào hay ra Hợp nhất, người dùng tự nối */
-        {const inM=new Set(mem);for(let i=edges.length-1;i>=0;i--){const e=edges[i];if((e.source===id&&inM.has(e.target))||(e.target===P.join&&inM.has(e.source)))edges.splice(i,1)}}
+        /* Song song là điểm bắt đầu: luôn nối ra từng luồng phụ. Phía Hợp nhất không tự nối, người dùng tự nối từ Bước cuối */
+        {const inM=new Set(mem);for(let i=edges.length-1;i>=0;i--){const e=edges[i];if(e.target===P.join&&inM.has(e.source))edges.splice(i,1)}}
         nodes.unshift({id:'frame:'+id,type:'frame',className:'ws-frame',position:{x:bx0-PAD,y:by0-30},zIndex:-1,draggable:id===top,selectable:false,data:{frame:true,parent:id,w:bx1-bx0+2*PAD,h:fh}});
         (FL._fw=FL._fw||{})[id]=bx1-bx0+2*PAD;(FL._fp=FL._fp||{})[id]=[bx0-PAD,by0-30,mem];
         S.add(P.join);if(jn){jn.position={x:cx-NW/2,y:jy};jn.draggable=id===top}
