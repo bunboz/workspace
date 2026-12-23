@@ -197,3 +197,9 @@
 .rf-dia .rf-pchip .rf-ph { right: -7px; border-color: #ec9a3c; cursor: crosshair }
 
 .rf-dia .rf-pchip.rf-used { border-style: solid; background: #fff7ed; cursor: default }
+
+.rf-slot { position: relative; gap: 8px } .rf-slot .rf-sl-p { font-size: 16px } .rf-sl-t { display: inline-flex; gap: 6px; align-items: center }
+.rf-sl-m { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); border: 0; background: transparent; color: #475467; font-size: 16px; cursor: pointer; border-radius: 6px; padding: 2px 6px }
+.rf-sl-m:hover { background: #e6f1ee }
+.rf-req { font-size: 11px; font-weight: 600; color: #b54708; background: #fffaeb; border: 1px solid #fedf89; border-radius: 999px; padding: 1px 7px; margin-left: 6px; white-space: nowrap }
+.rf-unc { margin: 0 12px 6px; display: inline-block; font-size: 11px; font-weight: 600; color: #fff; background: #f04438; border-radius: 999px; padding: 1px 8px }

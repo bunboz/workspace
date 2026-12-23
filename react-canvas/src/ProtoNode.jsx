@@ -21,7 +21,8 @@ function ProtoNode({ id, data: d, selected }) {
   if (d.slot) return (
     <div className="rf-slot" role="button" tabIndex={0} onClick={() => !readOnly && host.onPlus(d.parent, d.k, 'b')}>
       <Handle id="s-t" type="source" position={Position.Top} isConnectable={false} /><Handle id="s-b" type="source" position={Position.Bottom} isConnectable={false} /><Handle id="s-l" type="source" position={Position.Left} isConnectable={false} /><Handle id="s-r" type="source" position={Position.Right} isConnectable={false} />
-      ＋ Thêm Bước
+      <span className="rf-sl-t">{d.req && <b className="rf-req">Bắt buộc</b>}Chưa có Bước</span><b className="rf-sl-p">＋</b>
+      {!readOnly && <button type="button" className="rf-sl-m nodrag nopan" aria-label="Thao tác trên luồng phụ" title="Thao tác" onClick={(e) => { e.stopPropagation(); host.onMenu?.(d.parent, e.clientX, e.clientY, d.k) }}>⋮</button>}
     </div>
   )
   if (d.frame) return (
@@ -84,7 +85,9 @@ function ProtoNode({ id, data: d, selected }) {
         <span className="rf-ni"><Ic d={d} /></span>
         <span className="rf-nt">{d.title}</span>
         <span className="rf-nk">{d.label}</span>
+        {d.req && <b className="rf-req">Bắt buộc</b>}
       </div>
+      {d.unconf && <div className="rf-unc">Chưa cấu hình</div>}
       {d.sub && <div className="rf-ns">{d.sub}</div>}
       {multi && pend}
       <div className="rf-pad" />

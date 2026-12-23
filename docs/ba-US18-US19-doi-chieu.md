@@ -26,23 +26,19 @@
 | US_19 AC4 | Bước Thực hiện không đứng đầu luồng | "Bước Thực hiện không đứng đầu luồng" (xám trong bảng chọn) | Đã làm |
 | US_19 AC5 | Phát hành: Bước được trả lại chưa chọn | "Vui lòng chọn Bước được trả lại" | Đã làm |
 
-## 2. Có trong BA, chưa làm
-- US_18 "Chưa cấu hình" (khối đỏ) khi bấm Bỏ qua mà chưa có Tên; nút "Lưu lại"/"Bỏ qua" (prototype vẫn dùng "Hủy"/"Lưu thay đổi" cho mọi Bước).
-- US_18 "⋮" trên tiêu đề luồng phụ trên lưu đồ; "Chưa có Bước" in trên luồng phụ trống (hiện nút "+ Thêm Bước"); nhãn "Bắt buộc" trên luồng phụ được chọn.
-- US_18 Nối ra ngoài luồng phụ: mũi tên quay lại + thông báo "Chỉ nối được tới Bước trong cùng luồng phụ hoặc khối Hợp nhất"; Từ chối trong luồng phụ hiện "Kết thúc Phiếu: Từ chối"; lỗi phát hành "Bước [Tên Bước] nối ra ngoài luồng phụ", "Trường [Tên trường] đang được sửa ở nhiều luồng phụ của khối [Tên khối]".
-- US_18/19 Danh sách Hoàn tác thêm: thêm/xóa cặp khối, thêm/xóa luồng phụ, Lưu lại.
-- US_19 "Trường thông tin" chỉ "Chỉ xem"/"Được sửa" (đang dùng khối "Quyền trên trường" chung); mũi tên "Trả lại" hoặc nhãn "Trả lại: Người tạo Phiếu" trên lưu đồ (hiện chỉ ở chân thẻ); kéo/đổi loại Bước Thực hiện về đầu luồng.
-- US_19 Bước được trả lại bị xóa/di chuyển -> Thực hiện đỏ "Chưa cấu hình"; danh sách "Trả lại về" loại Điều kiện/Gọi API/Tự động/Chờ (đã loại; chưa kiểm khi Bước bị xóa).
-- AC4–AC9 (chạy thật: hợp nhất thủ công, "Hợp nhất ngay", tick việc, hộp thoại Trả lại): ngoài phạm vi Studio, chưa làm.
+## 2. Cập nhật 23/12/2026 (đã đọc lại US_18 v5, US_19 v9)
+Đã làm thêm: Hợp nhất có "Xóa" (xóa cả cặp, không hỏi); menu luồng phụ (ô trống và Bước đầu luồng phụ): Thêm Bước, Thêm luồng phụ, Xóa luồng phụ (mờ + chú thích khi đủ 10 / còn 2); ô trống ghi "Chưa có Bước"; nhãn "Bắt buộc" trên luồng phụ được chọn; nhãn đỏ "Chưa cấu hình"; báo "Chỉ nối được tới Bước trong cùng luồng phụ hoặc khối Hợp nhất"; lỗi phát hành "Bước [Tên] nối ra ngoài luồng phụ"; Từ chối trong luồng phụ ghi "Kết thúc Phiếu: Từ chối" và không bị tính thiếu đích; Trả lại: mũi tên "Trả lại" tới Bước được chọn hoặc "Trả lại: Người tạo Phiếu" ở thẻ; lỗi "Vui lòng nhập Tên Bước", "Tên (Bước) tối đa 100 ký tự", "Mô tả công việc tối đa 1.000 ký tự", "Tên việc tối đa 200 ký tự", "Tối đa 30 việc"; Bỏ qua khi chưa có Tên Bước vẫn giữ Bước trên sơ đồ ở trạng thái "Chưa cấu hình".
 
-## 3. Không có trong BA nhưng đang có trong prototype
-- "Danh sách luồng phụ" trong khung Song song có nút "Xóa luồng phụ" từng dòng (BA đặt "⋮" ở tiêu đề luồng phụ trên lưu đồ). Đề xuất giữ tạm tới khi làm "⋮".
-- Chân thẻ Thực hiện: "Người thực hiện · Hạn · Trả lại" (BA không nêu).
-- Dòng hướng dẫn nhỏ dưới Danh sách việc và Luồng phụ cần hoàn thành.
+## 3. Còn lệch, cần BA/bạn quyết
+1. Nút: BA ghi "Lưu lại" / "Bỏ qua"; prototype dùng "Lưu thay đổi" / "Hủy" cho mọi Bước (theo Điền thông tin).
+2. Tiêu đề khối trường của Thực hiện: BA gọi "Trường thông tin", prototype dùng "Trường dữ liệu" (cùng Điền thông tin). Thực hiện chỉ có Chỉ xem / Được sửa (công tắc "Sửa"), không có Ẩn.
+3. "⋮" nằm ở thẻ Bước đầu luồng phụ hoặc ô trống, không có tiêu đề luồng phụ riêng khi luồng đã có Bước.
+4. "Chưa cấu hình" khi Bỏ qua mới làm cho Thực hiện, Song song, Hợp nhất; các Bước khác chưa đổi.
+5. Danh sách Hoàn tác: thao tác thêm/xóa khối, luồng phụ đã vào Hoàn tác; chưa kiểm từng dòng chữ.
+6. Chạy Phiếu thật (US_18 AC4–AC9, US_19 AC2–AC3): ngoài phạm vi Studio.
+7. Chưa đọc US_11, 12, 13, 15, 16, 17.
 
-## 4. Xung đột / mơ hồ, câu hỏi cho BA
-1. US_18 chỉ có "Lưu lại"/"Bỏ qua" cho khối; các Bước khác dùng "Lưu thay đổi"/"Hủy" (US_12 cũ). Đổi hết sang "Lưu lại"/"Bỏ qua" hay chỉ hai khối này?
-2. US_18 khối Song song/Hợp nhất mới tạo: Tên trống hay có tên mặc định? Đang để trống, bắt buộc nhập.
-3. US_18: chọn luồng phụ cần hoàn thành khi số luồng phụ giảm xuống còn 2 và đã chọn 1: hợp lệ (1 < 2). Khi chọn 2/2 thì đỏ. Đúng?
-4. US_19: "Bước đứng trước" gồm cả Bước ở luồng chính trước khối Song song khi Thực hiện nằm trong luồng phụ? BA nói chỉ cùng luồng phụ. Đang theo BA.
-5. US_19: Trường thông tin "Chỉ xem"/"Được sửa" có cần cho Thực hiện ở luồng phụ chống sửa trùng trường (AC11) ngay lúc lưu hay chỉ lúc phát hành?
+## 4. Câu hỏi cho BA
+1. "Lưu lại/Bỏ qua" áp cho cả ba khối hay đổi toàn bộ Bước?
+2. "Trường thông tin" (US_19) hay "Trường dữ liệu" (US_12)?
+3. Bước đứng trước trong luồng phụ có tính Bước ngoài khối không? (BA ghi chỉ cùng luồng phụ; đang theo BA)
