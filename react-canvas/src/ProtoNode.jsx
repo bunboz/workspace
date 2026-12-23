@@ -47,7 +47,7 @@ function ProtoNode({ id, data: d, selected }) {
       </button>
     </div>
   ))
-  const cls = ['rf-nd', selected && 'sel', d.orphan && 'orphan', d.bad && 'bad', (d.unconf || d.bad) && 'unc',
+  const cls = ['rf-nd', selected && 'sel', d.orphan && 'orphan', d.bad && 'bad', (d.unconf || d.bad) && 'unc', d.unconf && 'noname',
     run?.cur === id ? 'rcur' : run?.trail.includes(id) && 'rdone'].filter(Boolean).join(' ')
   const hid = (pos, sid) => <Handle key={sid} id={sid} className={hc(sid)} type="source" position={pos} isConnectable={!readOnly} isConnectableStart={!readOnly && !(hc(sid) || '').includes('rf-full')} onClick={() => clickAdd(sid.slice(2))} />
   // 4 cổng ở bốn cạnh (connectionMode loose): kéo từ cổng bất kỳ, thả vào cổng bất kỳ của Bước đích

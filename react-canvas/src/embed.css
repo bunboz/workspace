@@ -203,6 +203,6 @@
 .rf-sl-m:hover { background: #e6f1ee }
 .rf-req { font-size: 11px; font-weight: 600; color: #b54708; background: #fffaeb; border: 1px solid #fedf89; border-radius: 999px; padding: 1px 7px; margin-left: 6px; white-space: nowrap }
 .rf-nd.unc { border: 2px dashed #e5473b; box-shadow: 0 0 0 5px #fee4e2; overflow: visible }
-.rf-nd.unc .rf-nt { font-style: italic; color: #98a2b3; font-weight: 500 }
+.rf-nd.noname .rf-nt { font-style: italic; color: #98a2b3; font-weight: 500 }
 .rf-unc { position: absolute; top: -11px; left: 50%; transform: translateX(-50%); background: #fff; padding: 0 6px; font-size: 13px; line-height: 20px; color: #101828; white-space: nowrap }
 .rf-uw { color: #e5473b; flex: none; margin-left: auto }
