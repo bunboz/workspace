@@ -205,5 +205,3 @@
 .rf-nd.unc { border: 1.5px dashed #f04438; overflow: visible }
 .rf-unc { position: absolute; top: -11px; left: 50%; transform: translateX(-50%); background: #fff; padding: 0 6px; font-size: 13px; line-height: 20px; color: #101828; white-space: nowrap }
 .rf-uw { color: #e5473b; flex: none; margin-left: auto }
-/* Luồng đã có Bước không có dây; chỉ luồng "Thêm Bước" có dây */
-.react-flow__edge[data-id*=":lane"] { display: none }
