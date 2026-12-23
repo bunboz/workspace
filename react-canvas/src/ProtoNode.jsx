@@ -75,7 +75,7 @@ function ProtoNode({ id, data: d, selected }) {
   return (
     <div className={cls} style={{ '--c': d.color }} title={d.bad || (d.orphan ? 'Chưa có dây nối vào Bước này' : undefined)}>
       {sides()}
-      {!readOnly && (
+      {!readOnly && !d.noMenu && (
         <div className="rf-tb nodrag nopan">
           <button aria-label="Thao tác trên Bước" title="Thao tác" onClick={(e) => { e.stopPropagation(); host.onMenu?.(id, e.clientX, e.clientY) }}>⋯</button>
         </div>

@@ -8444,7 +8444,7 @@ document.addEventListener('mouseover', e => { if (FL.tool !== 'cut') return; con
 document.addEventListener('keydown', e => { if (e.ctrlKey || e.metaKey || e.altKey || !document.getElementById('canvas-work-area')) return; const t = e.target; if (t && (/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName) || t.isContentEditable)) return; if (e.key === 'Delete' || e.key === 'Backspace') { if (FL.selEdge) { const [o, k] = FL.selEdge.split(':'); FL.selEdge = null; e.preventDefault(); flCut({ stopPropagation() {} }, o, k); } else if (FL.sel && FL.B[FL.sel]) { e.preventDefault(); flDel(FL.sel); } return; }
   const k = e.key.toLowerCase(); if (k === 'v') flTool('select'); else if (k === 'h') flTool('hand'); else if (k === 'x') flTool('cut'); });
 </script>
-<script src="ws-canvas.js?v=89"></script>
+<script src="ws-canvas.js?v=90"></script>
 <script>
 /* ===== Canvas React Flow nhúng: đọc FL, vẽ bằng WSCanvas (ws-canvas.js), gọi lại các hàm có sẵn của prototype ===== */
 /* Dữ liệu ví dụ: mỗi Nhóm Mẫu có sẵn 20 Mẫu để xem danh sách, Xem thêm và phân trang */
@@ -8529,7 +8529,7 @@ function wsRfGraph(){flSyncJoins(FL);
     const t=FT[b.type],bad=(V.N[b.id]||[]).join(' · '),sub=wsFirst(b)?'':[b.assignee,b.sla?'Hạn '+b.sla+' giờ':''].filter(Boolean).join(' · ');
     nodes.push({id:b.id,type:'proto',className:'ws-t-'+b.type+(b.auto?' ws-auto':''),position:wsRfPos(b),data:{label:b.auto&&b.type==='join'?'Hợp nhất':t.l,untitled:!b.title,icon:(t.l[0]||'?').toUpperCase(),svg:WS_ST[b.type]?.[1],diamond:b.type==='switch',rect:b.type!=='switch',hasIn:true,
       color:WSRF_COL[b.type]||'#667085',
-      title:b.title||t.l,sub:sub+(b.type==='task'&&b.allowReturn&&b.returnTo!=='Bước đứng trước'?(sub?' · ':'')+'Trả lại: Người tạo Phiếu':''),ports:b.type==='end'||(b.type==='parallel'&&b.auto)?[]:(flPorts(b)||[{k:'next',l:'',c:'neu'}]).map(q=>q.k==='rej'&&wsLaneOf(b.id)?{...q,l:'Kết thúc Phiếu: Từ chối'}:q),bad:b.type==='parallel'?'':bad,orphan:!RC.has(b.id),unconf:(b.type==='task'&&!String(b.title||'').trim())||(b.type==='join'&&b.auto&&(!b.title||b.title===FT[b.type].l)),req:(()=>{const q=wsLaneFirstOf(b.id);return !!q&&wsLaneReq(q.P,q.i)})()}});
+      title:b.title||t.l,sub:sub+(b.type==='task'&&b.allowReturn&&b.returnTo!=='Bước đứng trước'?(sub?' · ':'')+'Trả lại: Người tạo Phiếu':''),ports:b.type==='end'||(b.type==='parallel'&&b.auto)?[]:(flPorts(b)||[{k:'next',l:'',c:'neu'}]).map(q=>q.k==='rej'&&wsLaneOf(b.id)?{...q,l:'Kết thúc Phiếu: Từ chối'}:q),bad:b.type==='parallel'?'':bad,orphan:!RC.has(b.id),noMenu:b.type==='parallel'||(b.type==='join'&&b.auto)||!!wsLaneFirstOf(b.id),unconf:(b.type==='task'&&!String(b.title||'').trim())||(b.type==='join'&&b.auto&&(!b.title||b.title===FT[b.type].l)),req:(()=>{const q=wsLaneFirstOf(b.id);return !!q&&wsLaneReq(q.P,q.i)})()}});
   });
   [['start',FL.start],...Object.entries(FL.B)].forEach(([id,b])=>{
     if(b.type==='end'||(id==='start'&&empty))return;
@@ -8585,13 +8585,9 @@ const WSRF_HOST={
   onCut(o,k){const s=o==='start'?FL.start:FL.B[o];if(s?.sides)delete s.sides[k];flCut({stopPropagation(){}},o,k)},
   /* Menu "⋯" và chuột phải trên Bước: dùng lại đúng mục của flKebab */
   onMenu(id,x,y,lane){const ev={stopPropagation(){},currentTarget:{getBoundingClientRect:()=>({left:x,right:x+250,bottom:y})}},b=FL.B[id],ty=b&&b.type;
-    /* US_18 AC3: Song song có Sửa, Xóa (xóa cả cặp); Hợp nhất chỉ Sửa. Luồng phụ thêm/xóa ngay tại đây */
-    if(lane==null&&(ty==='join'&&b.auto||ty==='parallel'))return flMenu(ev,[['Sửa',()=>flOpenDrawer(id)],...(ty==='parallel'?[['Xóa',()=>flDel(id),'del']]:[])],x,y+4);
-    /* US_18 AC2: menu luồng phụ (ô trống hoặc Bước đầu luồng phụ): Thêm Bước, Thêm luồng phụ, Xóa luồng phụ */
-    const LN=lane!=null?{P:b,i:+String(lane).slice(4)}:wsLaneFirstOf(id),P=LN&&LN.P,n=P?P.lanes.length:0;
-    const lm=P?[['Thêm luồng phụ'+(n>=10?' (Tối đa 10 luồng phụ)':''),()=>flAddLane(P.id),n>=10?'dis':''],['Xóa luồng phụ'+(n<=2?' (Cần ít nhất 2 luồng phụ)':''),()=>flDelLane(P.id,LN.i),n<=2?'dis del':'del']]:[];
-    if(lane!=null)return flMenu(ev,[['Thêm Bước',()=>this.onPlus(P.id,'lane'+LN.i,'b')],...lm],x,y+4);
-    flMenu(ev,[['Sửa',()=>flOpenDrawer(id)],['Nhân đôi',()=>flDup(id)],...lm,['Xóa',()=>flDel(id),'del']],x,y+4)},
+    /* Đã bỏ menu của Song song, Hợp nhất và Bước đầu luồng phụ (theo thiết kế Figma) */
+    if(lane!=null||ty==='parallel'||(ty==='join'&&b.auto)||wsLaneFirstOf(id))return;
+    flMenu(ev,[['Sửa',()=>flOpenDrawer(id)],['Nhân đôi',()=>flDup(id)],['Xóa',()=>flDel(id),'del']],x,y+4)},
   onPaneMenu(x,y){if(!dossierCanEdit())return;const ev={stopPropagation(){},currentTarget:{getBoundingClientRect:()=>({left:x,right:x,bottom:y})}};flMenu(ev,[['Thêm Bước',()=>flAddFree()]],x,y+4)}
 };
 function wsRfUpdate(){try{dossierCheckPaint()}catch(e){}
