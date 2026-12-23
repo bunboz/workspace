@@ -8466,7 +8466,7 @@ function wsRfAutoLayout(nodes,edges){
         (FL._fw=FL._fw||{})[id]=bx1-bx0+2*PAD;(FL._fp=FL._fp||{})[id]=[bx0-PAD,by0-30,mem];
         S.add(P.join);if(jn){jn.position={x:cx-NW/2,y:jy};jn.draggable=id===top}
         bot=jy+56}
-      else{const m=nd(id);if(m){const fb=FL.B[id];m.position=fb&&fb.fx!=null?{x:fb.fx,y:fb.fy}:{x:fb&&fb.type==='switch'?cx-200:cx-wd(id)/2,y};m.draggable=!(fb&&fb.type==='join');(FL._lay=FL._lay||new Set()).add(id)}bot=y+hg(id);/* Điều kiện: hình thoi sát trái, chừa chỗ bên phải cho các ô hướng */
+      else{const m=nd(id);if(m){const fb=FL.B[id];m.position=fb&&fb.fx!=null?{x:fb.fx,y:fb.fy}:{x:cx-wd(id)/2,y};m.draggable=!(fb&&fb.type==='join');(FL._lay=FL._lay||new Set()).add(id)}bot=y+hg(id);/* Điều kiện: hình thoi sát trái, chừa chỗ bên phải cho các ô hướng */
         const bb=FL.B[id];if(J&&bb&&bb.type!=='end'&&bb.type!=='join'&&bb.type!=='switch')(flPorts(bb)||[]).forEach(q=>{if(!nx(flGet(id,q.k)))edges.push(mk('v:n'+id+q.k,id,J))})}
       if(t.k.length){const tot=t.k.reduce((a,c)=>a+tw(c),0)+(t.k.length-1)*GX,ky=bot+GAP;let x=cx-tot/2;
         t.k.forEach(c=>{const w=tw(c);bot=Math.max(bot,place(c,x+w/2,ky,top,S,J));x+=w+GX})}
@@ -8481,7 +8481,7 @@ function wsRfAutoLayout(nodes,edges){
     const rc=[pn.position.x+NW/2,pn.position.y+28],sz=n=>n.data.slot?[NW,56]:[wd(n.id),hg(n.id)];
     nodes.forEach(n=>{if(!T.has(n.id)||n.data.frame)return;const[w,h]=sz(n),cx=n.position.x+w/2,cy=n.position.y+h/2;n.position={x:rc[0]+(cy-rc[1])*KX-w/2,y:rc[1]+(cx-rc[0])*KY-h/2}});
     [...S].filter(isP).sort((a,b)=>FL._fp[a][2].length-FL._fp[b][2].length).forEach(g=>{const mem=new Set(FL._fp[g][2]);let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
-      nodes.forEach(n=>{const d=n.data,p=d.parent,ok=d.slot?(p===g||mem.has(p)):d.frame?(p!==g&&mem.has(p)):mem.has(n.id);if(!ok)return;const[w,h]=d.frame?[d.w,d.h]:sz(n);x0=Math.min(x0,n.position.x);y0=Math.min(y0,n.position.y);x1=Math.max(x1,n.position.x+w);y1=Math.max(y1,n.position.y+h)});
+      nodes.forEach(n=>{const d=n.data,p=d.parent,ok=d.slot?(p===g||mem.has(p)):d.frame?(p!==g&&mem.has(p)):mem.has(n.id);if(!ok)return;const sw=!d.frame&&!d.slot&&FL.B[n.id]&&FL.B[n.id].type==='switch',[w,h]=d.frame?[d.w,d.h]:sw?[400,Math.max(170,(flPorts(FL.B[n.id])||[]).length*66)]:sz(n);x0=Math.min(x0,n.position.x);y0=Math.min(y0,n.position.y);x1=Math.max(x1,n.position.x+w);y1=Math.max(y1,n.position.y+h)});
       const f=nodes.find(n=>n.id==='frame:'+g);if(f&&x1>x0){f.position={x:x0-PAD,y:y0-PAD};f.data={...f.data,w:x1-x0+2*PAD,h:y1-y0+2*PAD};FL._fp[g]=[f.position.x,f.position.y,FL._fp[g][2]]}});
     edges.forEach(e=>{if(T.has(e.source)&&T.has(e.target)){const sb=FL.B[e.source];if(!(sb&&sb.type==='switch'))e.sourceHandle='s-r';e.targetHandle='s-l';e.data={...e.data,fixed:true}}})})
 }
