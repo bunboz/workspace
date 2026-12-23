@@ -5929,7 +5929,8 @@ function wsDrawerTabs(d){
     if(sla){[...sla.querySelector('.fl-sg').children].forEach(f=>{if(/^(Nhắc lần|Người nhận khi quá hạn|Nhóm nhận thêm)/.test(f.textContent.trim()))box.append(f);else g.append(f)});sla.remove()}
     [...who.querySelectorAll('.fl-f')].filter(f=>/^Dự phòng/.test(f.textContent.trim())).forEach(f=>f.remove());
     who.querySelector('h4').childNodes[0].textContent='Người thực hiện và thời hạn'}
-  more.open=!!(FL.draft?.extra?.length||FL.draft?.runIfOn||FL.B[FL.draft?.id]?.runIfOn);
+  {const rt=by('Trả lại');if(rt){[...rt.querySelector('.fl-sg').children].forEach(c=>box.append(c));rt.remove()}}
+  more.open=!!(FL.draft?.allowReturn||FL.B[FL.draft?.id]?.allowReturn||FL.draft?.extra?.length||FL.draft?.runIfOn||FL.B[FL.draft?.id]?.runIfOn);
   {const ad=by('Tùy chọn khác');ad?.querySelectorAll('details.fl-acc').forEach(d=>{const f=d.querySelectorAll('.fl-f'),n=d.querySelector('summary span')?.textContent.trim();if(f.length===1&&n){const l=f[0].querySelector('label'),i=f[0].querySelector('input,select');if(l)l.textContent=n;if(i)i.setAttribute('aria-label',n);d.replaceWith(f[0])}})}
   const adv=by('Tùy chọn khác');if(adv&&box.children.length){const t=adv.querySelector('.fl-sg')||adv;[...box.children].forEach(c=>c.classList.add('ws-stack'));t.append(...box.children)}else if(box.children.length)body.append(more);
 }
@@ -6054,8 +6055,8 @@ function flDrawer(b, isNew, t) {
     const inner=b.type==='task'
       ? one(fld('Tên Bước',ti,1)+fld('Mô tả công việc','<textarea class="fl-in" data-f="desc" rows="4" maxlength="1000" style="min-height:96px;resize:vertical">'+flE(b.desc||'')+'</textarea>'))
         +sec('Danh sách việc cần làm','',todoHtml)
-        +'<section class="fl-sec"><div class="ws-fields-heading"><h4>Trường thông tin</h4>'+add+'</div><div class="fl-sg" id="step-fields"></div></section>'
-        +sec('Người thực hiện','',perf)
+        +sec('Người thực hiện','',perf)+sec('SLA','',slaForm())
+        +'<section class="fl-sec"><div class="ws-fields-heading"><h4>Trường dữ liệu</h4>'+add+'</div><div class="fl-sg" id="step-fields"></div></section>'
         +sec('Trả lại','',retHtml)
       : b.type==='parallel' ? one(fld('Tên',ti,1)) : one(fld('Tên',ti,1)+pj);
     const intro=`<div class="fl-intro t-${t.t}"><span class="wf-node-icon fl-ic">${isJ?(FT.join||t).i:t.i}</span><div><span>${dsc}</span>${b.type==='task'?'<span class="fl-io">Kết quả: Hoàn thành</span>':''}</div></div>`;
