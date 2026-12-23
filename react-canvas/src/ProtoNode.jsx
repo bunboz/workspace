@@ -46,7 +46,7 @@ function ProtoNode({ id, data: d, selected }) {
       </button>
     </div>
   ))
-  const cls = ['rf-nd', selected && 'sel', d.orphan && 'orphan', d.bad && 'bad', (d.unconf || d.bad) && 'unc',
+  const cls = ['rf-nd', selected && 'sel', d.orphan && 'orphan', d.unconn && 'bad', d.unconn && 'unc',
     run?.cur === id ? 'rcur' : run?.trail.includes(id) && 'rdone'].filter(Boolean).join(' ')
   const hid = (pos, sid) => <Handle key={sid} id={sid} className={hc(sid)} type="source" position={pos} isConnectable={!readOnly} isConnectableStart={!readOnly && !(hc(sid) || '').includes('rf-full')} onClick={() => clickAdd(sid.slice(2))} />
   // 4 cổng ở bốn cạnh (connectionMode loose): kéo từ cổng bất kỳ, thả vào cổng bất kỳ của Bước đích
@@ -85,9 +85,9 @@ function ProtoNode({ id, data: d, selected }) {
         <span className="rf-nt">{d.title}</span>
         <span className="rf-nk">{d.label}</span>
         {d.req && <b className="rf-req">Bắt buộc</b>}
-        {(d.unconf || d.bad) && <svg className="rf-uw" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round"><path d="M12 3 2 21h20L12 3z" /><path d="M12 10v5M12 18v.01" strokeLinecap="round" /></svg>}
+        {d.unconn && <svg className="rf-uw" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round"><path d="M12 3 2 21h20L12 3z" /><path d="M12 10v5M12 18v.01" strokeLinecap="round" /></svg>}
       </div>
-      {(d.unconf || d.bad) && <div className="rf-unc">Chưa cấu hình</div>}
+      {d.unconn && <div className="rf-unc">Chưa cấu hình</div>}
       {d.sub && <div className="rf-ns">{d.sub}</div>}
       {multi && pend}
       <div className="rf-pad" />
