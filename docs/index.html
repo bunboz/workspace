@@ -8586,7 +8586,8 @@ const WSRF_HOST={
   /* Menu "⋯" và chuột phải trên Bước: dùng lại đúng mục của flKebab */
   onMenu(id,x,y,lane){const ev={stopPropagation(){},currentTarget:{getBoundingClientRect:()=>({left:x,right:x+250,bottom:y})}},b=FL.B[id],ty=b&&b.type;
     /* US_18 AC3: Song song có Sửa, Xóa (xóa cả cặp); Hợp nhất chỉ Sửa. Luồng phụ thêm/xóa ngay tại đây */
-    if(lane==null&&(ty==='join'&&b.auto||ty==='parallel'))return flMenu(ev,[['Sửa',()=>flOpenDrawer(id)],['Xóa',()=>flDel(id),'del']],x,y+4);
+    if(lane==null&&(ty==='join'&&b.auto||ty==='parallel')){const P2=ty==='parallel'?b:null,n2=P2?P2.lanes.length:0,e2=P2?P2.lanes.lastIndexOf(null):-1;
+      return flMenu(ev,[['Sửa',()=>flOpenDrawer(id)],...(P2?[['Thêm luồng phụ'+(n2>=10?' (Tối đa 10 luồng phụ)':''),()=>flAddLane(id),n2>=10?'dis':''],['Xóa luồng phụ trống'+(n2<=2?' (Cần ít nhất 2 luồng phụ)':e2<0?' (Không có luồng trống)':''),()=>flDelLane(id,e2),n2<=2||e2<0?'dis del':'del']]:[]),['Xóa',()=>flDel(id),'del']],x,y+4)}
     /* US_18 AC2: menu luồng phụ (ô trống hoặc Bước đầu luồng phụ): Thêm Bước, Thêm luồng phụ, Xóa luồng phụ */
     const LN=lane!=null?{P:b,i:+String(lane).slice(4)}:wsLaneFirstOf(id),P=LN&&LN.P,n=P?P.lanes.length:0;
     const lm=P?[['Thêm luồng phụ'+(n>=10?' (Tối đa 10 luồng phụ)':''),()=>flAddLane(P.id),n>=10?'dis':''],['Xóa luồng phụ'+(n<=2?' (Cần ít nhất 2 luồng phụ)':''),()=>flDelLane(P.id,LN.i),n<=2?'dis del':'del']]:[];
