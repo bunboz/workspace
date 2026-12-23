@@ -5476,7 +5476,7 @@ function wsToggleStepGroup(key){wsStudio.closedGroups[key]=!wsStudio.closedGroup
 function wsStepCatalog(){
   if(dossierLocked())return '<p class="fl-mu">Mẫu đang ở chế độ chỉ xem.</p>';
   const query=flFold(wsStudio.query.trim());
-  const groups=[['human','Bước cần người xử lý',['form']],['auto','Bước chạy tự động',['switch','parallel','end']]];
+  const groups=[['human','Bước cần người xử lý',['form','task']],['auto','Bước chạy tự động',['switch','parallel','end']]];
   const desc=k=>FT[k]&&(FT[k].d||'')||'';
   const item=(key,label,desc,onclick,type)=>'<div class="ws-sitem" role="button" tabindex="0"'+(type?' data-step-type="'+type+'"':'')+' onclick="'+onclick+'" onkeydown="if(event.key===\'Enter\')'+onclick+'">'+wsStepIcon(key)+'<span><b>'+flE(label)+'</b><small>'+flE(desc)+'</small></span></div>';
   let content=groups.map(([key,title,types])=>{
@@ -5487,7 +5487,7 @@ function wsStepCatalog(){
   }).join('');
   return content||'<p class="fl-mu" role="status">Không tìm thấy loại Bước phù hợp. Thử từ khóa khác.</p>';
 }
-function wsAddSidebarStep(type){if(!dossierCanEdit())return;const first=!FL.start.next&&type!=='end';/* khối đầu tiên tự nối vào Bắt đầu */FL.pend=first?{o:'start',k:'next'}:{free:true,quiet:true,at:{x:0,y:0}};if(type==='parallel'){wsAddParallel();return}flOpenDrawer(null,type)}
+function wsAddSidebarStep(type){if(!dossierCanEdit())return;const first=!FL.start.next&&type!=='end';/* khối đầu tiên tự nối vào Bắt đầu */FL.pend=first?{o:'start',k:'next'}:{free:true,quiet:true,at:{x:0,y:0}};{const why=wsPickerWhy(type);if(why){showToast(why);return}}if(type==='parallel'){wsAddParallel();return}flOpenDrawer(null,type)}
 function wsPaintSteps(){const region=document.getElementById('ws-step-items');if(region)region.innerHTML=wsStepsMarkup();const cat=document.getElementById('ws-step-catalog');if(cat)cat.innerHTML=wsStepCatalog()}
 function wsStepPanel(){
   return '<aside id="ws-step-panel" class="ws-step-side ws-step-mobile-open" aria-label="Danh sách Bước">'
