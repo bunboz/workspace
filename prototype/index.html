@@ -2275,7 +2275,7 @@ body:not(.app-inside) #sevago-sidebar .sbn-setup .sbn-child{padding-left:40px}
 .fl-dh-warn b::before{content:"!";display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;margin-right:10px;border-radius:50%;background:#f79009;color:#fff;font-size:13px;font-weight:700;vertical-align:1px}
 .ws-bc .ws-back,.ws-backline .ws-back{font-size:14px;font-weight:500;color:#000}.ws-bc>.ws-back{font-weight:400;color:var(--primary-500)}.ws-bc .ws-back:hover{color:var(--primary-500)}
 </style>
-<link rel="stylesheet" href="ws-canvas.css?v=51">
+<link rel="stylesheet" href="ws-canvas.css?v=52">
 <style>
 .ws-main .ws-table.ws-list th:first-child{width:30%!important;text-align:left}.ws-main .ws-table.ws-list td:first-child{width:auto}
 .ws-main .ws-table.ws-list th:last-child,.ws-main .ws-table.ws-list td:last-child{width:auto;text-align:left;border-right:0}
@@ -2317,7 +2317,7 @@ body:not(.app-inside) #sevago-sidebar .sbn-setup .sbn-child{padding-left:40px}
 </style>
 <style>
 .ws-ibtn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:var(--ctl-md)}.ws-ibtn svg{width:16px;height:16px;flex:none}
-.ws-ibtn.ws-only{width:34px;padding:0}.ws-check.ws-ibtn{width:auto;padding:0 8px;position:relative}
+.ws-ibtn.ws-only{width:34px;padding:0}.ws-check.ws-ibtn{width:34px;padding:0;position:relative;border-color:var(--ws-line,#d0d5dd);color:#344054;background:#fff}.ws-check.ws-ibtn b{position:absolute;top:-8px;right:-8px;margin:0;min-width:20px;height:20px;line-height:20px;padding:0 4px;background:#b42318;border:2px solid #fff;box-sizing:content-box}#ws-pop2 .ws-release-checks p{color:#b42318}
 .ws-check b{margin-left:2px}
 </style>
 <style>
@@ -4939,7 +4939,7 @@ function dossierResolve(target){
 }
 function dossierIssueRows(issues){return issues.map(i=>'<li data-hot="'+flE(i.target)+'" onmouseenter="wsIssueHot(this.dataset.hot)" onmouseleave="wsIssueHot()" onfocusin="wsIssueHot(this.dataset.hot)" onfocusout="wsIssueHot()"><div>'+(i.title?'<strong>'+flE(i.title)+'</strong>':'')+'<p>'+flE(i.message)+'</p></div><button class="btn btn-secondary btn-sm" data-target="'+flE(i.target)+'" onclick="dossierResolve(this.dataset.target)">'+(i.target==='run'?'Chạy thử':i.target==='matrix'?'Phân quyền trường':i.target.startsWith('inf_')?'Mở thông tin':'Mở Bước')+'</button></li>').join('')}
 /* Kiểu Dify: nút kiểm tra có số lỗi ngay trên thanh, bấm xem từng lỗi và nhảy tới chỗ sửa */
-function dossierChecklist(btn){FL.tried=true;const issues=dossierIssues().filter(i=>i.target!=='run'),body=issues.length?'<ul class="ws-release-checks">'+dossierIssueRows(issues)+'</ul>':'<p>Không còn lỗi cần sửa trước khi phát hành.</p>',t='Thông báo lỗi ('+issues.length+')';btn?dossierPop(btn,t,body):dossierModal(t,body,'')}
+function dossierChecklist(btn){FL.tried=true;const issues=dossierIssues().filter(i=>i.target!=='run'),body=issues.length?'<ul class="ws-release-checks">'+dossierIssueRows(issues)+'</ul>':'<p>Không còn lỗi cần sửa trước khi phát hành.</p>',t='Danh sách lỗi luồng';btn?dossierPop(btn,t,body):dossierModal(t,body,'')}
 function wsIssueHot(id){document.querySelectorAll('.react-flow__node.ws-hot').forEach(e=>e.classList.remove('ws-hot'));if(id)document.querySelector('.react-flow__node[data-id="'+CSS.escape(id)+'"]')?.classList.add('ws-hot')}
 function dossierCheckPaint(){const b=document.getElementById('ws_check');if(!b)return;const is=dossierIssues().filter(i=>i.target!=='run'),n=(Object.keys(FL.B).length||FL.tried)?is.length:0,c=b.querySelector('b');document.querySelector('.ws-more>summary')?.classList.toggle('has-err',is.some(i=>String(i.target).startsWith('inf_')));b.classList.toggle('ok',!n);c.hidden=!n;c.textContent=n}
 function dossierRelease(){
@@ -5069,6 +5069,7 @@ function dossierToolbar(){
   const fields='<button type="button" class="btn btn-secondary btn-sm" onclick="wsOpenFieldList(this)">Danh sách trường dữ liệu</button>';
   const menu=info+pages+fields+act+wsDraftActions();
   return (edit?'<button class="btn btn-secondary btn-sm" id="fl_save" onclick="flSaveDraft()" title="Lưu thay đổi vào bản nháp">Lưu nháp</button><button class="btn btn-blue btn-sm" id="fl_publish" onclick="wsPublishNow()" title="'+(wsPublishedVer()<0?'Lưu và phát hành thành phiên bản mới':'Phát hành thành phiên bản mới')+'">'+(wsPublishedVer()<0?'Lưu và phát hành':'Phát hành')+'</button>':'')
+    +(edit?'<button class="btn btn-secondary btn-sm ws-ibtn ws-check" id="ws_check" onclick="dossierChecklist(this)" aria-label="Danh sách lỗi luồng" title="Danh sách lỗi luồng"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg><b hidden>0</b></button>':'')
     +'<details class="ws-more"><summary class="btn btn-secondary btn-sm" aria-label="Thao tác Mẫu">⋯</summary><div>'+menu+'</div></details>';
 }
 function wsMenuFieldsHtml(){
@@ -8443,7 +8444,7 @@ document.addEventListener('mouseover', e => { if (FL.tool !== 'cut') return; con
 document.addEventListener('keydown', e => { if (e.ctrlKey || e.metaKey || e.altKey || !document.getElementById('canvas-work-area')) return; const t = e.target; if (t && (/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName) || t.isContentEditable)) return; if (e.key === 'Delete' || e.key === 'Backspace') { if (FL.selEdge) { const [o, k] = FL.selEdge.split(':'); FL.selEdge = null; e.preventDefault(); flCut({ stopPropagation() {} }, o, k); } else if (FL.sel && FL.B[FL.sel]) { e.preventDefault(); flDel(FL.sel); } return; }
   const k = e.key.toLowerCase(); if (k === 'v') flTool('select'); else if (k === 'h') flTool('hand'); else if (k === 'x') flTool('cut'); });
 </script>
-<script src="ws-canvas.js?v=83"></script>
+<script src="ws-canvas.js?v=84"></script>
 <script>
 /* ===== Canvas React Flow nhúng: đọc FL, vẽ bằng WSCanvas (ws-canvas.js), gọi lại các hàm có sẵn của prototype ===== */
 /* Dữ liệu ví dụ: mỗi Nhóm Mẫu có sẵn 20 Mẫu để xem danh sách, Xem thêm và phân trang */
