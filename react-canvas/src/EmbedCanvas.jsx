@@ -16,13 +16,14 @@ function Inner({ graph, host, run, readOnly, selected, fitKey, focus }) {
   const ready = useNodesInitialized()
   const lastFit = useRef(null), pendingFit = useRef(false)
   useEffect(() => {
-    setNodes(graph.nodes.map((n) => ({ ...n, selected: n.id === selected })))
+    // giữ kích thước đã đo, không thì mỗi lần cập nhật thẻ bị ẩn và dây biến mất một nhịp
+    setNodes((prev) => { const old = new Map(prev.map((p) => [p.id, p.measured])); return graph.nodes.map((n) => ({ ...n, measured: old.get(n.id), selected: n.id === selected })) })
     setEdges(graph.edges)
     if (lastFit.current !== fitKey) { lastFit.current = fitKey; pendingFit.current = true }
   }, [graph, selected]) // eslint-disable-line
   // Chỉ fit khi các thẻ đã đo xong kích thước, và chỉ một lần mỗi lần mở lưu đồ.
   useEffect(() => {
-    if (ready && pendingFit.current) { pendingFit.current = false; rf.fitView({ padding: 0.12, maxZoom: 1 }) }
+    if (ready && pendingFit.current) { pendingFit.current = false; rf.fitView({ padding: 0.38, maxZoom: 1 }) }
   }, [ready, nodes]) // eslint-disable-line
   // Mở panel sửa Bước: đưa Bước đó vào giữa phần sơ đồ còn nhìn thấy (panel che bên phải)
   useEffect(() => {
@@ -119,7 +120,7 @@ function Inner({ graph, host, run, readOnly, selected, fitKey, focus }) {
           <button className={mode === 'select' ? 'on' : ''} aria-label="Chế độ chọn" title="Chế độ chọn" aria-pressed={mode === 'select'} onClick={() => setMode('select')}><svg viewBox="0 0 24 24"><path d="M5 3l14 8-6 2-2 6z" fill="currentColor" stroke="none"/></svg></button>
           <button className={mode === 'hand' ? 'on' : ''} aria-label="Chế độ kéo canvas" title="Chế độ kéo canvas" aria-pressed={mode === 'hand'} onClick={() => setMode('hand')}><svg viewBox="0 0 24 24"><path d="M8 13V6a1.5 1.5 0 0 1 3 0v5M11 11V4.5a1.5 1.5 0 0 1 3 0V11M14 11V6a1.5 1.5 0 0 1 3 0v8a6 6 0 0 1-6 6h-1a6 6 0 0 1-5-3l-2-3.5a1.5 1.5 0 0 1 2.4-1.7L8 14"/></svg></button>
         </Panel>
-        <Controls showInteractive={false} position="bottom-left" />
+        <Controls showInteractive={false} position="bottom-left" fitViewOptions={{ padding: 0.38, maxZoom: 1 }} />
         <MiniMap pannable zoomable style={{ bottom: 12, right: 12 }} />
       </ReactFlow>
     </Embed.Provider>

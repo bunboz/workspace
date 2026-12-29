@@ -87,7 +87,6 @@ function ProtoNode({ id, data: d, selected }) {
         {d.req && <b className="rf-req">Bắt buộc</b>}
         {d.unconn && <svg className="rf-uw" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round"><path d="M12 3 2 21h20L12 3z" /><path d="M12 10v5M12 18v.01" strokeLinecap="round" /></svg>}
       </div>
-      {d.unconn && <div className="rf-unc">Chưa cấu hình</div>}
       {d.sub && <div className="rf-ns">{d.sub}</div>}
       {multi && pend}
       <div className="rf-pad" />

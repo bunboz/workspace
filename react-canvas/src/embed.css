@@ -205,3 +205,6 @@
 .rf-nd.unc { border: 1.5px dashed #f04438; overflow: visible }
 .rf-unc { position: absolute; top: -11px; left: 50%; transform: translateX(-50%); background: #fff; padding: 0 6px; font-size: 13px; line-height: 20px; color: #101828; white-space: nowrap }
 .rf-uw { color: #e5473b; flex: none; margin-left: auto }
+
+/* Bước Duyệt: chip Đồng ý / Từ chối chưa nối luôn hiện, không đợi rê chuột */
+.ws-t-approval .rf-pend { opacity: 1; pointer-events: auto }
