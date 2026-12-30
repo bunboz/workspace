@@ -6905,7 +6905,7 @@ const wsTplList=list=>'<ul class="ws-tpls">'+list.map(s=>'<li><span>'+flE(s.titl
 const wsTkList={tab:'todo',q:'',mu:'',st:'',page:0,size:20},wsBd={q:'',view:'kanban',scope:'all',sq:''},WS_COL=['#8cc9a8','#6aa6e8','#f0a8c4','#9bd0a0','#7fb2ee','#e8b86a'];
 const WS_ROLES=['Nhân viên','Nhân viên mua hàng','Trưởng phòng','Quản lý trực tiếp'],wsTkMe=()=>localStorage.getItem('workspace-tk-me')||'Nhân viên';
 function wsTkSetMe(v){localStorage.setItem('workspace-tk-me',v);renderApp()}
-const wsPath=src=>{const o=[],seen=new Set(),q=[src.start?.next];while(q.length){const b=src.B?.[q.shift()];if(!b||seen.has(b.id))continue;seen.add(b.id);if(b.type!=='switch')o.push(b);q.push(b.ok,b.next,b.def,...Object.keys(b).filter(k=>/^c\d+$/.test(k)||/^lane\d+$/.test(k)).map(k=>b[k]))}return o};
+const wsPath=src=>{const o=[],seen=new Set(),q=[src.start?.next];while(q.length){const b=src.B?.[q.shift()];if(!b||seen.has(b.id))continue;seen.add(b.id);if(b.type!=='switch')o.push(b);q.push(b.ok,b.next,b.def,b.join,...(b.lanes||[]),...Object.keys(b).filter(k=>/^c\d+$/.test(k)||/^lane\d+$/.test(k)).map(k=>b[k]))}return o};
 const wsPrevBy=(b,t)=>{const r=String(b.assigneeRef||'').trim();if(!r||r==='Bắt đầu'||r==='Bước đầu tiên')return t.creator;const e=[...(t.log||[])].reverse().find(x=>x.by&&String(x.text).includes('"'+r+'"'));return e?e.by:null};
 const WS_USERS=[['Nguyễn Văn An','Nhân viên'],['Phạm Thu Dung','Kế toán trưởng'],['Trần Thị Bình','Trưởng phòng Kinh doanh'],['Ngô Thanh Hoa','Trưởng phòng Pháp chế'],['Lê Quốc Cường','CEO'],['Phan Minh Thành','Giám đốc khối']];
 const WS_ROLE_USER={'Nhân viên':'Nguyễn Văn An','Nhân viên mua hàng':'Nguyễn Văn An','Quản lý trực tiếp':'Trần Thị Bình','Trưởng nhóm':'Trần Thị Bình','Trưởng phòng':'Trần Thị Bình','Trưởng phòng Kinh doanh':'Trần Thị Bình','Trưởng phòng Marketing':'Trần Thị Bình','Kế toán trưởng':'Phạm Thu Dung','Kế toán chi':'Phạm Thu Dung','Trưởng phòng Pháp chế':'Ngô Thanh Hoa','CEO':'Lê Quốc Cường','CEO duyệt cuối':'Lê Quốc Cường','Ban Giám đốc':'Lê Quốc Cường','Giám đốc':'Lê Quốc Cường','Giám đốc khối':'Phan Minh Thành'};
@@ -8479,6 +8479,44 @@ function wsEnsureFullPurchaseTemplate(){
   /* Dọn Mẫu ví dụ cũ (svc-ex-*) nếu từng được lưu trong trình duyệt; chỉ giữ Mẫu thật. */
   {const gone=state.services.filter(x=>String(x.id||'').startsWith('svc-ex-'));if(gone.length){const names=new Set(gone.map(x=>x.name));state.services=state.services.filter(x=>!names.has(x.name));names.forEach(n=>delete FLS[n]);try{const all=JSON.parse(localStorage.getItem('workspace-studio-brd-v8')||'{}');let ch=false;Object.keys(all).forEach(k=>{if(String(all[k]?.service?.id||'').startsWith('svc-ex-')){delete all[k];ch=true}});if(ch)localStorage.setItem('workspace-studio-brd-v8',JSON.stringify(all))}catch(e){}}}
   wsEnsureFullPurchaseTemplate();
+  /* Mẫu demo "Mua hàng đầy đủ": điền thông tin → điều kiện → duyệt → song song (mua hàng + kiểm kho) → hợp nhất → kế toán duyệt → kết thúc */
+  {const nm='Mua hàng đầy đủ';
+   if(!FLS[nm]){
+    const flds=[
+      {id:'m_ten',scope:'svc',type:'text',label:'Tên thiết bị',req:true,desc:'Ví dụ: Laptop Dell Latitude',cond:null},
+      {id:'m_sl',scope:'svc',type:'int',label:'Số lượng',req:true,desc:'',cond:null},
+      {id:'m_dg',scope:'svc',type:'money',label:'Đơn giá',req:true,desc:'',cond:null},
+      {id:'m_tg',scope:'svc',type:'money',label:'Tổng giá trị',req:true,desc:'',cond:null},
+      {id:'m_uu',scope:'svc',type:'single',label:'Mức độ ưu tiên',req:true,values:['Bình thường','Khẩn'],desc:'',cond:null},
+      {id:'m_bp',scope:'svc',type:'single',label:'Bộ phận đề nghị',req:true,values:['IT','Nhân sự','Kinh doanh'],desc:'',cond:null},
+      {id:'m_loai',scope:'svc',type:'single',label:'Loại thiết bị',req:true,values:['Laptop','Màn hình','Bàn phím','Chuột'],desc:'',cond:null},
+      {id:'m_lydo',scope:'svc',type:'text',typeConfig:'Nhiều dòng',label:'Lý do',req:true,desc:'Mục đích mua sắm',cond:null},
+      {id:'m_ncc',scope:'svc',type:'text',label:'Nhà cung cấp',req:false,desc:'Điền ở bước Thực hiện mua hàng',cond:null},
+      {id:'m_dh',scope:'svc',type:'text',label:'Số đơn hàng',req:false,desc:'Mã đơn đặt nhà cung cấp',cond:null},
+      {id:'m_kho',scope:'svc',type:'single',label:'Kết quả kiểm kho',req:false,values:['Đủ hàng','Thiếu hàng'],desc:'',cond:null},
+      {id:'m_tep',scope:'svc',type:'file',label:'Tệp đính kèm',multi:true,req:false,desc:'',cond:null}
+    ];
+    const reqIds=['m_ten','m_sl','m_dg','m_tg','m_uu','m_bp','m_loai','m_lydo'];
+    const viewReq=Object.fromEntries(reqIds.map(id=>[id,{v:true,e:false}]));
+    const editStart=Object.fromEntries(reqIds.map(id=>[id,{v:true,e:true}]));
+    const buyPerm={m_ten:{v:true,e:false},m_sl:{v:true,e:false},m_loai:{v:true,e:false},m_ncc:{v:true,e:true},m_dh:{v:true,e:true}};
+    const khoPerm={m_ten:{v:true,e:false},m_sl:{v:true,e:false},m_loai:{v:true,e:false},m_kho:{v:true,e:true}};
+    const BB={
+      sw1:{id:'sw1',type:'switch',title:'Kiểm tra mức độ ưu tiên',cField:'Mức độ ưu tiên',op1:'Bằng',case1:'Khẩn',c1:'b_gd',def:'b_tp',perm:viewReq},
+      b_gd:{id:'b_gd',type:'approval',title:'Giám đốc khối duyệt (khẩn)',assignee:'Giám đốc khối',sla:4,ok:'par',rej:'b_rej',perm:viewReq},
+      b_tp:{id:'b_tp',type:'approval',title:'Trưởng phòng Kinh doanh duyệt',assignee:'Trưởng phòng Kinh doanh',sla:8,ok:'par',rej:'b_rej',perm:viewReq},
+      par:{id:'par',type:'parallel',title:'Song song: Mua hàng & Kiểm kho',sla:0,lanes:['t_buy','t_kho'],join:'jn',auto:true,waitAll:true},
+      t_buy:{id:'t_buy',type:'task',title:'Thực hiện mua hàng',assignee:'Nhân viên mua hàng',sla:8,next:'jn',desc:'Liên hệ nhà cung cấp, đặt hàng và ghi nhận mã đơn.',perm:buyPerm},
+      t_kho:{id:'t_kho',type:'task',title:'Kiểm tra kho',assignee:'Trưởng phòng Kinh doanh',sla:4,next:'jn',desc:'Kiểm tra tồn kho và ghi nhận kết quả.',perm:khoPerm},
+      jn:{id:'jn',type:'join',title:'Hợp nhất',sla:0,next:'b_kt',auto:true,joinMode:'Khi tất cả nhánh xong',joinKind:'Chờ tất cả luồng phụ'},
+      b_kt:{id:'b_kt',type:'approval',title:'Kế toán trưởng duyệt',assignee:'Kế toán trưởng',sla:8,ok:'b_done',rej:'b_rej',perm:viewReq},
+      b_done:{id:'b_done',type:'end',title:'Hoàn tất',sla:0,endResult:'Hoàn tất'},
+      b_rej:{id:'b_rej',type:'end',title:'Từ chối',sla:0,endResult:'Từ chối'}
+    };
+    FLS[nm]={start:{kind:'form',title:'Tạo Phiếu mua hàng',next:'sw1',perm:editStart},n:80,B:BB,fields:flds,info:{group:'Mua sắm',desc:'Minh họa đủ bước: điền thông tin → điều kiện ưu tiên → duyệt → song song (mua hàng + kiểm kho) → hợp nhất → kế toán duyệt → kết thúc.',expected:8,stage:'draft',managers:['Trần Minh Tuấn'],viewers:[],followers:[],by:'Trần Minh Tuấn',at:'30-12-2026'},log:[]};
+    if(!state.services.some(x=>x.name===nm))state.services.push({id:'svc-dossier-full',name:nm,subtext:FLS[nm].info.desc,type:'Mua sắm',version:'-',status:'draft',assignee:'Trần Minh Tuấn',updated:0});
+   }
+  }
   if(state.services.length&&!state.services.some(x=>x.name===FL.svc)){FL.svc='';flLoad(state.services[0].name)}
 })();
 
