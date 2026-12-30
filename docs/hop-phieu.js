@@ -179,7 +179,7 @@ const groupBody=()=>{const d=S.draft,list=[['','Không nhóm'],['group','Nhóm M
 const hidden=()=>(S.hide||'').split(' ').filter(Boolean);
 const COL_META={id:[40,'ID','Mã phiếu'],title:[430,'Tiêu đề','Tiêu đề'],who:[140,'Người tạo','Người tạo'],date:[132,'Ngày tạo','Ngày tạo'],status:[124,'Trạng thái phiếu','Trạng thái phiếu'],step:[210,'Bước','Bước'],holder:[134,'Người thực hiện','Người thực hiện'],deadline:[138,'Hạn xử lý','Hạn xử lý'],receive:[160,'Tiếp nhận','Tiếp nhận'],actions:[88,'Thao tác',null],tpl:[170,'Quy trình','Mẫu'],group:[150,'Nhóm quy trình','Nhóm Mẫu']};
 const COL_SORT={id:'id',title:'title',who:'creator',date:'upd',status:'status',step:'step',holder:'holder',deadline:'sla',tpl:'tpl',group:'group'};
-const layoutCols=()=>S.tab==='todo'?['id','title','who','date','status','step','holder','deadline','receive','actions']:['id','title','tpl','group','who','status','date','holder','receive','actions'];
+const layoutCols=()=>S.tab==='todo'?['id','title','who','date','status','step','holder','deadline','receive','actions']:['id','title','status','step','tpl','group','who','date','holder','receive','actions'];
 const fixedCols=['id','title','actions'];
 const optCols=()=>layoutCols().filter(k=>!fixedCols.includes(k));
 const shownCols=()=>layoutCols().filter(k=>fixedCols.includes(k)||!hidden().includes(k));
@@ -247,6 +247,22 @@ const dateOf=t=>{if(t.id==='PH-0142')return '16/12/2026 14:20';const m=/(\d+) (p
 const misaStatus=t=>{const s=status(t);if(s==='Hoàn tất'||s==='Đã tự duyệt')return ['Đã hoàn thành','green'];if(s==='Từ chối')return ['Từ chối','red'];if(s==='Cần bổ sung')return ['Chờ thực hiện lại','amber'];if(s==='Nháp')return ['Nháp','gray'];return ['Đang thực hiện','blue']};
 const misaStep=t=>{if(t.auto||t.status==='Hoàn tất')return ['Đã thực hiện','green'];if(t.status==='Từ chối')return ['Từ chối','red'];if(t.status==='Cần bổ sung'||t.stepState==='Chờ thực hiện lại')return ['Chờ thực hiện lại','amber'];if(mine(t))return ['Chờ thực hiện','amber'];return ['Chưa tới lượt','gray']};
 const stepProgress=t=>{const done=t.auto||t.status==='Hoàn tất'||t.status==='Đã tự duyệt'||t.status==='Từ chối';const total=Math.max(1,+t.total||1);const n=done?total:Math.max(0,Math.min(total,+t.n||1));return {n,total,label:t.status==='Từ chối'?'Từ chối':done?'Hoàn tất':(t.step||'Đang xử lý')}};
+function myHandled(t){
+  let act='',step='';
+  if(t.real){
+    const tk=realTickets().find(x=>x.id===t.real);if(!tk)return null;
+    for(const e of (tk.log||[])){if(!e)continue;const who=realUserName(e.by);if(who!==ME&&e.by!==ME)continue;const text=String(e.text||'');let m=/Đã\s+(duyệt|từ chối|trả lại)(?:\s+Phiếu)?(?:\s+ở)?\s+Bước\s+"([^"]+)"/.exec(text);if(m){act=m[1];step=m[2]}else{m=/Đã\s+điền thông tin\s+ở\s+Bước\s+"([^"]+)"/.exec(text);if(m){act='điền';step=m[1]}}}
+  }else{
+    const upd=String(t.upd||''),f=String(t.f||'');
+    if(/Bạn (đã )?(đồng ý|duyệt)/i.test(upd)||/bạn (đã )?duyệt/i.test(f))act='duyệt';
+    else if(/Bạn (đã )?từ chối/i.test(upd)||/bạn (đã )?từ chối/i.test(f))act='từ chối';
+    else if(/Bạn (đã )?trả lại/i.test(upd)||/bạn (đã )?trả lại/i.test(f))act='trả lại';
+  }
+  if(!act)return null;
+  const st=stepsOf(t),idx=step?st.findIndex(x=>x.name===step):-1,n=idx>=0?idx+1:0,total=st.length||+t.total||0;
+  const verb={duyệt:'đã duyệt','từ chối':'đã từ chối','trả lại':'đã trả lại','điền':'đã điền'}[act]||'đã xử lý';
+  return {act,step,n,total,short:'Bạn đã xử lý'+(n?` bước ${n}/${total}`:''),title:`Bạn ${verb}${step?` bước “${step}”`:''}. Hiện tại: ${misaStatus(t)[0]} · ${stepProgress(t).label}`};
+}
 const holderOf=t=>t.holder?t.holder.replace(' đang giữ',''):'---';
 const receiversOf=t=>{try{const st=stepsOf(t),i=st.findIndex(s=>s.state==='cur');if(i>=0){const p=[...new Set(st.slice(i+1).map(s=>s.who).filter(w=>w&&!['Hệ thống','—',''].includes(w)).map(w=>w.replace(' (bạn)','')))];if(p.length)return p}}catch(e){}const h=holderOf(t);return h==='---'?[]:[h]};
 const REAL_TPL='Đề nghị mua thiết bị · BRD v8';
@@ -261,6 +277,7 @@ function realBlockOf(src,tk){if(!src||!tk)return null;if(tk.draft||tk.step===(sr
 function realFlowSeq(src,tk){if(!src||!src.start?.next)return[];const seq=[];if(src.start)seq.push({__start:true,id:'__start',title:src.start.title||'Bắt đầu',type:'form'});let b=src.B?.[src.start.next],guard=0;while(b&&guard++<30){if(b.type!=='switch')seq.push(b);if(b.type==='end')break;b=realNextBlock(src,b,tk)}return seq}
 function realFlowSteps(tk){const src=realSrcOf(tk);if(!src)return null;let seq=realFlowSeq(src,tk);if(seq.length<2)return null;const rej=tk.done&&/từ chối/i.test(tk.step||'');let cur;if(rej){let rejStep='';for(const e of [...(tk.log||[])].reverse()){const m=/Bước "([^"]+)"/.exec(e.text||'');if(m&&/từ chối/i.test(e.text)){rejStep=m[1];break}}const idx=seq.findIndex(x=>x.title===rejStep);const rejBlock={__rej:true,id:'__rej',title:'Từ chối',type:'end'};seq=idx>=0?seq.slice(0,idx+1).concat([rejBlock]):seq.slice(0,-1).concat([rejBlock]);cur=seq.length-1}else{cur=tk.done?seq.length:seq.findIndex(x=>x.__start?(tk.draft||tk.step===x.title||tk.step==='Bước đầu tiên'):x.title===tk.step);if(cur<0)cur=seq.findIndex(x=>!x.__start&&x.id===tk.step);if(cur<0)cur=0}return seq.map((x,i)=>{const isRej=!!x.__rej;const state=(tk.done&&!isRej)||i<cur?'done':i===cur?'cur':'next';const who=isRej?'Hệ thống':(tk.need&&state==='cur')?(tk.creator||'Người tạo'):x.__start?(tk.creator||'Người tạo'):x.type==='end'?'Hệ thống':(realApprovers(x,tk).join(', ')||'Hệ thống');return{name:x.title,type:isRej?'Kết thúc':x.__start?'Điền thông tin':x.type==='approval'?'Duyệt':x.type==='form'?'Điền thông tin':x.type==='task'?'Thực hiện':x.type==='end'?'Kết thúc':'Bước',who,note:isRej?'Từ chối':state==='done'?'Đã xong':state==='cur'?(tk.need?'Chờ bổ sung':tk.draft?'Nháp':'Đang xử lý'):'Chưa tới',state,id:x.id,sla:x.sla||0}})}
 function realHolderOf(src,b,tk,n){if(!n||n.type==='end')return'—';const a=realApprovers(n,tk);return a.length?a[0]:(n.assignee==='Người đã xử lý Bước N'?(tk.creator||'Người tạo'):'Chưa phân công')}
+function realBlockForStep(src,st){if(!src||!st)return null;if(st.id==='__start'||st.name===(src.start?.title||'Bắt đầu')||st.name==='Bắt đầu'||st.name==='Bước đầu tiên')return src.start||null;if(st.id&&src.B?.[st.id])return src.B[st.id];return Object.values(src.B||{}).find(b=>b.title===st.name)||null}
 function syncRealTickets(){
   for(const tk of realTickets()){
     if(!tk||(!tk.flow&&!tk.tplId))continue;
@@ -361,7 +378,7 @@ function listHtml(){
     const recv=receiversOf(t);
     const cell={
       id:()=>`<td class="c-id">${esc(t.id.replace(/^PH-0?/,''))}</td>`,
-      title:()=>`<td class="c-title"><button class="hp-title" data-open="${t.id}" title="${esc(t.title)}">${esc(t.title)}</button></td>`,
+      title:()=>{const my=myHandled(t);return `<td class="c-title"><div class="hp-titlewrap"><button class="hp-title" data-open="${t.id}" title="${esc(t.title)}">${esc(t.title)}</button>${my?`<span class="hp-mydone" title="${esc(my.title)}">✓ ${esc(my.short)}</span>`:''}</div></td>`},
       who:()=>`<td class="c-who"><span class="m-person">${misaAva(t.creator)}<span class="c-ellipsis">${esc(t.creator)}</span></span></td>`,
       date:()=>`<td class="c-date">${dateOf(t)}</td>`,
       status:()=>{const [l,c]=misaStatus(t);return `<td class="c-status"><span class="m-pill ${c}">${l}</span></td>`},
@@ -397,9 +414,9 @@ function detailHtml(t){
   const d=real?{talk:(real.talk||[]),log:[...(real.log||[])].reverse().map(e=>[e.by||'Hệ thống',(e.text||'')+(e.note?' · '+e.note:''),fmtTime(e.at)])}:dataOf(t);
   const [stLbl,stCls]=misaStatus(t);
   let fields=full?FULL.fields:[['Người tạo',t.creator],['Ngày tạo',dateOf(t)],['Nhóm quy trình',t.group],['Quy trình',t.tpl],['Trạng thái',stLbl],['Hạn xử lý',sla(t)],['Người đang giữ',holderOf(t)],['Bước hiện tại',t.n?`${t.n}/${t.total} · ${t.step}`:'Đã kết thúc']];
-  if(real){const data=real.data||{},rows=(rsrc?.fields||[]).filter(f=>f.type!=='file'&&f.type!=='title').map(f=>[f.label,data[f.label]!==undefined&&data[f.label]!==''?String(data[f.label]):'—']);fields=rows.length?rows:[['Người tạo',real.creator||'—'],['Ngày tạo',dateOf(t)],['Nhóm quy trình',t.group],['Quy trình',t.tpl]]}
+  if(real){const data=real.data||{},allFs=(rsrc?.fields||[]).filter(f=>f.type!=='file'&&f.type!=='title'),blk=realBlockForStep(rsrc,s),rows=(real.need?allFs:allFs.filter(f=>blk?.perm?.[f.id]?.v===true)).map(f=>[f.label,data[f.label]!==undefined&&data[f.label]!==''?String(data[f.label]):'—']);fields=rows.length?rows:[['Trường dữ liệu','Bước này không có trường dữ liệu được xem.']]}
   const fieldHtml=(k,v,idx)=>{const req=full&&idx<2?' <em>*</em>':'';if(k==='Tệp đính kèm')return `<div class="m-frow"><label>${esc(k)}</label><div><span class="m-file"><i>X</i>${esc(v)}</span></div></div>`;return `<div class="m-frow"><label>${esc(k)}${req}</label><div>${esc(v)||'-'}</div></div>`};
-  const stats=real&&s.type==='Duyệt'?[['Người xử lý',s.who],['SLA kỳ vọng',s.sla?`${s.sla} giờ`:'—'],['Hạn xử lý',sla(t)],['Kết quả',s.state==='done'?'Đã xong':s.state==='cur'?s.note:'Chưa tới']]:s.type==='Duyệt'?[['Luồng phê duyệt',full?'Duyệt lần lượt · 4 người':s.who],['SLA kỳ vọng',full?'8 giờ':'—'],['Khi quá hạn',full?'Hệ thống tự duyệt':'—'],['Thời gian thực tế',full?'6 giờ (đang chờ)':'—'],['Kết quả',s.state==='done'?'Đồng ý':'Chưa quyết định']]:[['Người xử lý',s.who],['SLA kỳ vọng',s.sla?`${s.sla} giờ`:'—'],['Khi quá hạn','—'],['Thời gian thực tế',full&&i===0?'12 phút':'—'],['Kết quả',s.state==='done'?s.note:'Chưa quyết định']];
+  const stats=real&&s.type==='Duyệt'?[['Người xử lý',s.who],['SLA kỳ vọng',s.sla?`${s.sla} giờ`:'—'],['Hạn xử lý',sla(t)],['Kết quả',s.state==='done'?'Đã xong':s.state==='cur'?s.note:'Chưa tới']]:s.type==='Duyệt'?[['Luồng phê duyệt',full?'Duyệt lần lượt · 4 người':s.who],['SLA kỳ vọng',full?'8 giờ':'—'],['Khi quá hạn',full?'Hệ thống tự duyệt':'—'],['Kết quả',s.state==='done'?'Đồng ý':'Chưa quyết định']]:[['Người xử lý',s.who],['SLA kỳ vọng',s.sla?`${s.sla} giờ`:'—'],['Khi quá hạn','—'],['Kết quả',s.state==='done'?s.note:'Chưa quyết định']];
   const people=full&&i===2?`<div class="m-people"><div class="m-stepbox-h"><b>Người duyệt bước này</b><span class="m-people-sum">${FULL.people.filter(p=>p[2]==='Đã duyệt').length?`${FULL.people.filter(p=>p[2]==='Đã duyệt').length}/${FULL.people.length} đã duyệt`:'Chưa có ai duyệt'}</span></div>${FULL.people.map((p,j)=>{const st=j===0&&d.decided||p[2];return `<div class="m-prow">${misaAva(p[0],j)}<span><b>${p[0]}</b><small>${p[1]}</small></span><span class="st s-${st==='Đã duyệt'?'ok':j===0?'cur':'next'}"><b>${st}</b><small>${j===0&&d.decided?'Vừa xong':p[3]}</small></span></div>`}).join('')}</div>`:'';
   let next='';
   if(s.type==='Duyệt'){
@@ -434,8 +451,8 @@ function stepsOf(t){
 function detailHtmlOld(t){
   const full=t.id==='PH-0142',steps=stepsOf(t),i=Math.min(S.step,steps.length-1),s=steps[i],can=s.state==='cur'&&mine(t),d=dataOf(t);
   const kv=rows=>'<dl>'+rows.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')+'</dl>';
-  const stats=s.type==='Duyệt'?[['Luồng phê duyệt',full?'Duyệt lần lượt · 4 người':s.who],['SLA kỳ vọng',full?'8 giờ':'—'],['Khi quá hạn','Hệ thống tự duyệt'],['Thời gian thực tế',full?'6 giờ (đang chạy)':'—'],['Kết quả',s.state==='done'?'Đồng ý':'Chưa có']]
-    :[['Người xử lý',s.who],['SLA kỳ vọng','—'],['Khi quá hạn','—'],['Thời gian thực tế',full&&i===0?'12 phút':'—'],['Kết quả',s.state==='done'?s.note:'Chưa có']];
+  const stats=s.type==='Duyệt'?[['Luồng phê duyệt',full?'Duyệt lần lượt · 4 người':s.who],['SLA kỳ vọng',full?'8 giờ':'—'],['Khi quá hạn','Hệ thống tự duyệt'],['Kết quả',s.state==='done'?'Đồng ý':'Chưa có']]
+    :[['Người xử lý',s.who],['SLA kỳ vọng','—'],['Khi quá hạn','—'],['Kết quả',s.state==='done'?s.note:'Chưa có']];
   const people=full&&i===2?`<div class="hp-h3"><h3>Người xét duyệt của bước</h3><b>${FULL.people.filter(p=>p[2]==='Đã duyệt').length}/${FULL.people.length} đã duyệt</b></div><div class="hp-people">${FULL.people.map((p,j)=>{const st=j===0&&d.decided||p[2];return `<div>${ava(p[0],j)}<span><b>${p[0]}</b><small>${p[1]}</small></span><span class="st s-${st==='Đã duyệt'?'ok':j===0?'cur':'next'}"><b>${st}</b><small>${j===0&&d.decided?'Vừa xong':p[3]}</small></span><em class="s-${st==='Đã duyệt'?'ok':st==='Đang chờ duyệt'?'cur':'next'}">${st==='Đã duyệt'?'✓':''}</em></div>`}).join('')}</div>`:'';
   const info=s.type==='Duyệt'?[['Quyền trên trường','Chỉ xem toàn bộ thông tin phiếu'],['Ý kiến duyệt','Không bắt buộc khi Đồng ý']]:full&&i===0?FULL.fields:[];
   const next=s.type==='Duyệt'?['Đồng ý → '+(steps[i+1]?.name==='Kết thúc'?'Hoàn tất':steps[i+1]?.name),'Từ chối → Từ chối','Trả lại → Người tạo bổ sung']:s.type==='Điền thông tin'?['Gửi → '+steps[i+1].name]:[];
@@ -874,6 +891,9 @@ body.hp-misa #hp.ws-shell{padding:0;min-height:0;gap:0;flex:1;height:100%}
 #hp .m-pill.amber{color:#c18a00;border-color:#efd489;background:#fff9e9}
 #hp .m-pill.red{color:#df5a5a;border-color:#efb0b0;background:#fef2f2}
 #hp .m-pill.gray{color:#78848d;border-color:#d8dee3;background:#f5f7f9}
+#hp .hp-titlewrap{display:flex;align-items:flex-start;gap:6px;min-width:0}
+#hp .hp-titlewrap .hp-title{flex:1;min-width:0}
+#hp .hp-mydone{flex:none;display:inline-flex;align-items:center;gap:2px;height:20px;margin-top:1px;padding:0 6px;border:1px solid #bfe6cf;border-radius:10px;background:#e9f7ef;font-size:10.5px;line-height:1;font-weight:600;color:#027a48;white-space:nowrap}
 #hp .m-tablefoot{height:46px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;background:#fff;color:#444;font-size:12.5px}
 #hp .m-pager{display:flex;align-items:center;gap:8px}
 #hp .m-pager select{height:28px;border:1px solid #d9dde0;border-radius:4px;padding:0 6px;font-size:12.5px;background:#fff;width:56px}
