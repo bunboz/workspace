@@ -132,14 +132,12 @@ function visible(){
 const filterActive=()=>!!(S.q.trim()||S.multi?.length||S.conds?.length);
 const autoShown=()=>S.autoOpen||S.due==='late';
 const viewRows=()=>{const all=visible();if(S.tab!=='todo')return all;const auto=all.filter(t=>t.auto);return autoShown()||(filterActive()&&auto.length)?all:all.filter(t=>!t.auto)};
-const emptyHtml=()=>S.q||S.multi?.length||S.due||S.conds?.length
-  ?'<div class="hp-empty"><b>Không có phiếu khớp bộ lọc</b><button class="btn btn-secondary" data-do="clear">Xóa bộ lọc</button></div>'
-  :`<div class="hp-empty"><b>${S.tab==='todo'?(ME===DEFAULT_USER?'Bạn đã xử lý hết':'Không có phiếu nào đang chờ bạn'):'Chưa có phiếu nào'}</b></div>`;
+const emptyHtml=()=>{const q=S.q.trim(),active=!!(q||S.multi?.length||S.due||S.conds?.length);if(!active)return `<div class="hp-empty"><b>${S.tab==='todo'?(ME===DEFAULT_USER?'Bạn đã xử lý hết':'Không có phiếu nào đang chờ bạn'):'Chưa có phiếu nào'}</b></div>`;const parts=[q?`từ khóa “${esc(q)}”`:'',S.multi?.length?`${S.multi.length} giá trị tìm kiếm`:'',S.conds?.length?`${S.conds.length} điều kiện lọc`:'',S.due?'mốc hạn đang chọn':''].filter(Boolean).join(' + ');return `<div class="hp-empty"><b>Không có phiếu khớp bộ lọc</b><p>Đang lọc theo ${esc(parts)}. Thử bỏ bớt hoặc xóa bộ lọc.</p><button class="btn btn-secondary" data-do="clear">Xóa bộ lọc</button></div>`};
 const pg={page:0,size:50};
 window.hsPager=(k,v)=>{pg[k]=+v;S.sel.clear();render()};
 DATA.forEach(t=>{if(/01(46|47|48|49|51)$/.test(t.id))t.seen=true}); /* demo: vài phiếu đã mở sẵn */
 /* mỗi người một bộ lọc riêng; shortcut: lưu ở trình duyệt, hệ thống thật thì lưu theo tài khoản trên server */
-const VKEY='workspace-hp-views',VF={tab:'todo',status:'',group:'',tpl:'',due:'',q:'',conds:[],match:'all',sorts:[],g1:'',g2:'',hide:'',colors:[]};
+const VKEY='workspace-hp-views',VF={tab:'todo',status:'',group:'',tpl:'',due:'',q:'',multi:null,qmode:'',scope:'',conds:[],match:'all',sorts:[],g1:'',g2:'',hide:'',colors:[]};
 let views=[];try{views=JSON.parse(localStorage.getItem(VKEY))||[]}catch(e){}
 const saveViews=()=>localStorage.setItem(VKEY,JSON.stringify(views));
 const addView=()=>{const i=document.getElementById('hp-vname'),name=i.value.trim();if(!name){i.focus();return}
@@ -161,13 +159,13 @@ const ICO={
 const pop=(key,label,icon,body,{on,text=''}={})=>`<span class="hp-pop-wrap"><button class="hp-tool${on?' on':''}${text?' txt':''}" data-pop="${key}" aria-expanded="${S.pop===key}" aria-label="${label}" title="${label}">${icon}${text}</button>${S.pop===key?`<div class="hp-pop${['cols','views','more'].includes(key)?'':' left'}" role="dialog" aria-label="${label}">${body()}</div>`:''}</span>`;
 const FIELDS=[['id','Mã phiếu'],['title','Tên phiếu'],['creator','Người tạo'],['group','Nhóm Mẫu'],['tpl','Mẫu'],['status','Trạng thái']];
 const OPS=[['has','Chứa'],['nothas','Không chứa'],['eq','Bằng'],['ne','Không bằng'],['start','Bắt đầu bằng'],['end','Kết thúc bằng'],['in','Thuộc một trong'],['nin','Không thuộc'],['empty','Trống'],['full','Không trống']];
-const SORTS=[['sla','Hạn xử lý'],['id','Mã phiếu'],['title','Tên phiếu'],['creator','Người tạo'],['tpl','Mẫu'],['upd','Cập nhật']];
+const SORTS=[['sla','Hạn xử lý'],['id','Mã phiếu'],['title','Tên phiếu'],['creator','Người tạo'],['tpl','Mẫu'],['upd','Ngày tạo'],['status','Trạng thái phiếu'],['step','Bước'],['holder','Người thực hiện'],['group','Nhóm Mẫu']];
 const COLORS=[['red','Đỏ','#fdeceb'],['amb','Vàng','#fff4d6'],['grn','Xanh lá','#e5f4ec'],['blue','Xanh dương','#e6f0fc']];
 const noVal=c=>c.op==='empty'||c.op==='full', ready=c=>noVal(c)||!!String(c.v||'').trim();
 const test=(t,c)=>{const xs=(c.f==='status'?[misaStatus(t)[0],t.status||'']:[t[c.f]??'']).map(x=>flFold(String(x))),v=flFold(String(c.v||'').trim()),list=v.split(',').map(y=>y.trim()).filter(Boolean);
   return {has:()=>xs.some(x=>x.includes(v)),nothas:()=>xs.every(x=>!x.includes(v)),eq:()=>xs.some(x=>x===v),ne:()=>xs.every(x=>x!==v),start:()=>xs.some(x=>x.startsWith(v)),end:()=>xs.some(x=>x.endsWith(v)),in:()=>xs.some(x=>list.includes(x)),nin:()=>xs.every(x=>!list.includes(x)),empty:()=>xs.every(x=>!x),full:()=>xs.some(x=>!!x)}[c.op]()};
 const match=t=>!S.conds?.length||S.conds[S.match==='any'?'some':'every'](c=>test(t,c));
-const sortKey=(t,k)=>k==='sla'?hours(t):k==='upd'?ago(t):String(t[k]||'');
+const sortKey=(t,k)=>k==='sla'?hours(t):k==='upd'?ago(t):k==='status'?misaStatus(t)[0]:k==='step'?stepProgress(t).label:k==='holder'?holderOf(t):String(t[k]||'');
 const bySorts=(a,b)=>{for(const x of S.sorts){const p=sortKey(a,x.f),q=sortKey(b,x.f),d=typeof p==='number'?(p>q?1:p<q?-1:0):p.localeCompare(q,'vi');if(d)return x.dir==='desc'?-d:d}return 0};
 const colorOf=t=>(S.colors||[]).find(c=>ready(c)&&test(t,c))?.color;
 const openPop=key=>{if(S.pop===key){S.pop=null;return}S.pop=key;S.colq='';S.draft=structuredClone({conds:S.conds||[],match:S.match||'all',sorts:S.sorts||[],g1:S.g1||'',g2:S.g2||'',colors:S.colors||[],fmt:'xls',scope:'filtered',cols:'shown'})};
@@ -180,10 +178,15 @@ const sortBody=()=>{const d=S.draft;return head('Sắp xếp nhiều cột','sor
 const groupBody=()=>{const d=S.draft,list=[['','Không nhóm'],['group','Nhóm Mẫu'],['tpl','Mẫu'],['creator','Người tạo'],['status','Trạng thái']];return head('Nhóm dữ liệu','group')+[1,2].map(n=>`<label>Cấp ${n}${sel(`data-d="g${n}"`,list,d['g'+n],'Cấp '+n)}</label>`).join('')+`<div class="hp-pop-f"><span class="sp"></span><button class="btn btn-secondary" data-do="gopen">Mở tất cả</button><button class="btn btn-secondary" data-do="gclose">Thu tất cả</button><button class="btn btn-primary" data-do="gapply">Áp dụng</button></div>`};
 const hidden=()=>(S.hide||'').split(' ').filter(Boolean);
 const COL_META={id:[40,'ID','Mã phiếu'],title:[430,'Tiêu đề','Tiêu đề'],who:[140,'Người tạo','Người tạo'],date:[132,'Ngày tạo','Ngày tạo'],status:[124,'Trạng thái phiếu','Trạng thái phiếu'],step:[210,'Bước','Bước'],holder:[134,'Người thực hiện','Người thực hiện'],deadline:[138,'Hạn xử lý','Hạn xử lý'],receive:[160,'Tiếp nhận','Tiếp nhận'],actions:[88,'Thao tác',null],tpl:[170,'Quy trình','Mẫu'],group:[150,'Nhóm quy trình','Nhóm Mẫu']};
+const COL_SORT={id:'id',title:'title',who:'creator',date:'upd',status:'status',step:'step',holder:'holder',deadline:'sla',tpl:'tpl',group:'group'};
 const layoutCols=()=>S.tab==='todo'?['id','title','who','date','status','step','holder','deadline','receive','actions']:['id','title','tpl','group','who','status','date','holder','receive','actions'];
 const fixedCols=['id','title','actions'];
 const optCols=()=>layoutCols().filter(k=>!fixedCols.includes(k));
 const shownCols=()=>layoutCols().filter(k=>fixedCols.includes(k)||!hidden().includes(k));
+const GROUP_LABELS={group:'Nhóm Mẫu',tpl:'Mẫu',creator:'Người tạo',status:'Trạng thái phiếu'};
+const fieldLabel=Object.fromEntries(FIELDS),opLabel=Object.fromEntries(OPS),sortLabel=Object.fromEntries(SORTS);
+const activeChips=()=>{const out=[],q=S.q.trim();if(q){const ex=[S.qmode==='exact'?'khớp chính xác':'',S.scope?'trong '+((FIELDS.find(f=>f[0]===S.scope)||[S.scope,S.scope])[1]):''].filter(Boolean).join(', ');out.push({k:'q',label:`Tìm “${q}”${ex?' · '+ex:''}`,title:q})}if(S.multi?.length)out.push({k:'multi',label:`${S.multi.length} giá trị tìm kiếm`,title:S.multi.join(', ')});(S.conds||[]).forEach((c,i)=>{const fl=fieldLabel[c.f]||c.f,ol=opLabel[c.op]||c.op,val=noVal(c)?'':` ${String(c.v||'').trim()}`;out.push({k:'cond:'+i,label:`${fl}: ${ol}${val}`,title:`${fl}: ${ol}${val}`})});if(S.sorts?.length)out.push({k:'sort',label:'Sắp xếp: '+S.sorts.map(x=>`${sortLabel[x.f]||x.f} ${x.dir==='desc'?'↓':'↑'}`).join(', ')});if(S.g1||S.g2)out.push({k:'group',label:'Gom nhóm: '+[S.g1,S.g2].filter(Boolean).map(k=>GROUP_LABELS[k]||k).join(' › ')});if(S.colors?.length)out.push({k:'colors',label:`Tô màu: ${S.colors.length} quy tắc`});return out};
+const appliedBar=()=>{const chips=activeChips();if(!chips.length)return '';return `<div class="hp-applied" role="region" aria-label="Đang áp dụng"><span class="hp-applied-h">Đang áp dụng:</span><div class="hp-applied-chips">${chips.map(c=>`<button type="button" class="hp-chip-x" data-chip="${esc(c.k)}" title="${esc(c.title||c.label)}" aria-label="Bỏ ${esc(c.label)}">${esc(c.label)}<b aria-hidden="true">×</b></button>`).join('')}</div><span class="sp"></span><span class="hp-applied-count" role="status" aria-live="polite">${viewRows().length} phiếu</span><button type="button" class="hp-applied-clear" data-clearchips="1" title="Xóa tìm kiếm, bộ lọc, sắp xếp, gom nhóm và tô màu">Xóa tất cả</button></div>`};
 const eye=off=>ic(off?'<path d="M3 3l18 18M10.6 5.1A10 10 0 0112 5c6 0 10 7 10 7a18 18 0 01-3.3 4M6.6 6.6C3.8 8.4 2 12 2 12s4 7 10 7a10 10 0 004-.8"/>':'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>','0 0 24 24');
 const colRows=()=>layoutCols().filter(k=>flFold(COL_META[k][1]).includes(flFold(S.colq||''))).map(k=>{const label=COL_META[k][1],fixed=fixedCols.includes(k),off=!fixed&&hidden().includes(k);return `<div class="hp-colrow${off?' off':''}"><i>T</i><span>${label}</span><button class="hp-sbtn" data-eye="${k}" ${fixed?'disabled':''} aria-label="${fixed?'Cột '+label+' luôn hiển thị':(off?'Hiện':'Ẩn')+' cột '+label}" title="${fixed?'Luôn hiển thị':''}">${eye(off)}</button></div>`}).join('');
 const colsBody=()=>head('Quản lý cột','cols')+`<input class="fl-in" id="hp-colq" placeholder="Tìm tên cột" aria-label="Tìm tên cột" value="${esc(S.colq||'')}"><small>${shownCols().length} / ${layoutCols().length} cột đang hiển thị</small><div id="hp-cols">${colRows()}</div><div class="hp-pop-f"><button class="hp-add" data-do="colall">Hiện tất cả</button></div>`;
@@ -327,7 +330,7 @@ function sideHtml(){
   const myViews=(views||[]).map((v,i)=>`<button type="button" class="sbn sbn-child hp-subitem${S.viewName===v.name?' active':''}" data-view="${i}"><span>${esc(v.name)}</span></button>`).join('');
   return `${head('run',icoClock,'Danh sách phiếu',runOpen)}${runOpen?`${it('todo','Cần tôi duyệt',c.todo,'sbn-bd')}${it('mine','Phiếu tôi tạo')}${it('follow','Phiếu tôi theo dõi')}${it('all','Tất cả phiếu')}`:''}${head('follow',icoGrid,'Chế độ xem của tôi',folOpen)}${folOpen?`${myViews}<button type="button" class="sbn sbn-child hp-subitem hp-subadd" data-do="newview"><i class="hp-plus">${icoPlus}</i><span>Thêm chế độ xem</span></button>`:''}`;
 }
-const searchBox=()=>`<span class="hp-pop-wrap"><span class="hp-search">${ICO.search}${S.multi?.length?`<button class="hp-chip" data-pop="multi">${S.multi.length} giá trị ${ICO.chev}</button>`:''}<input id="hp-q" placeholder="Tìm theo mã, tiêu đề, người tạo..." aria-label="Tìm phiếu" value="${esc(S.q)}"><button class="hp-sbtn" id="hp-qclear" data-do="qclear" aria-label="Xóa tìm kiếm" title="Xóa tìm kiếm" style="display:${S.q||S.multi?.length?'':'none'}">${ICO.x}</button><button class="hp-sbtn" data-pop="sopt" aria-expanded="${S.pop==='sopt'}" aria-label="Tùy chọn tìm kiếm" title="Tùy chọn tìm kiếm">${ICO.more}</button></span>${S.pop==='sopt'?`<div class="hp-pop sopt" role="dialog" aria-label="Tùy chọn tìm kiếm"><div class="hp-pop-h"><b>Tùy chọn tìm kiếm</b><button class="hp-sbtn" data-pop="sopt" aria-label="Đóng">${ICO.x}</button></div><small>Chế độ tìm kiếm</small>${[['','Chứa từ khóa'],['exact','Khớp chính xác']].map(([v,l])=>`<label class="hp-check"><input type="radio" name="hp-qmode" data-opt="qmode" value="${v}" ${(S.qmode||'')===v?'checked':''}> ${l}</label>`).join('')}<div><button class="btn btn-secondary" data-pop="multi">Tìm kiếm nhiều giá trị</button></div><label>Phạm vi tìm kiếm<select data-opt="scope">${opts([['','Tất cả cột'],['id','Mã phiếu'],['title','Tên phiếu'],['creator','Người tạo']],S.scope||'')}</select></label><small>Nhiều giá trị khớp chính xác theo phạm vi đang chọn.</small></div>`:''}${S.pop==='multi'?`<div class="hp-pop sopt" role="dialog" aria-label="Tìm kiếm nhiều giá trị"><div class="hp-pop-h"><b>Tìm kiếm nhiều giá trị</b><button class="hp-sbtn" data-pop="multi" aria-label="Đóng">${ICO.x}</button></div><label>Mỗi dòng một giá trị (theo phạm vi tìm kiếm)<textarea id="hp-multi" class="fl-in" rows="5">${esc((S.multi||[]).join('\n'))}</textarea></label><div class="hp-pop-f"><button class="btn btn-secondary" data-do="mclear">Xóa nhiều giá trị</button><span class="sp"></span><button class="btn btn-primary" data-do="mapply">Áp dụng</button></div></div>`:''}</span>`;
+const searchBox=()=>`<span class="hp-pop-wrap"><span class="hp-search">${ICO.search}${S.multi?.length?`<button class="hp-chip" data-pop="multi">${S.multi.length} giá trị ${ICO.chev}</button>`:''}<input id="hp-q" placeholder="Tìm theo mã, tiêu đề, người tạo..." aria-label="Tìm phiếu" title="Nhấn / để tìm nhanh" value="${esc(S.q)}"><button class="hp-sbtn" id="hp-qclear" data-do="qclear" aria-label="Xóa tìm kiếm" title="Xóa tìm kiếm" style="display:${S.q||S.multi?.length?'':'none'}">${ICO.x}</button><button class="hp-sbtn" data-pop="sopt" aria-expanded="${S.pop==='sopt'}" aria-label="Tùy chọn tìm kiếm" title="Tùy chọn tìm kiếm">${ICO.more}</button></span>${S.pop==='sopt'?`<div class="hp-pop sopt" role="dialog" aria-label="Tùy chọn tìm kiếm"><div class="hp-pop-h"><b>Tùy chọn tìm kiếm</b><button class="hp-sbtn" data-pop="sopt" aria-label="Đóng">${ICO.x}</button></div><small>Chế độ tìm kiếm</small>${[['','Chứa từ khóa'],['exact','Khớp chính xác']].map(([v,l])=>`<label class="hp-check"><input type="radio" name="hp-qmode" data-opt="qmode" value="${v}" ${(S.qmode||'')===v?'checked':''}> ${l}</label>`).join('')}<div><button class="btn btn-secondary" data-pop="multi">Tìm kiếm nhiều giá trị</button></div><label>Phạm vi tìm kiếm<select data-opt="scope">${opts([['','Tất cả cột'],['id','Mã phiếu'],['title','Tên phiếu'],['creator','Người tạo']],S.scope||'')}</select></label><small>Nhiều giá trị khớp chính xác theo phạm vi đang chọn.</small></div>`:''}${S.pop==='multi'?`<div class="hp-pop sopt" role="dialog" aria-label="Tìm kiếm nhiều giá trị"><div class="hp-pop-h"><b>Tìm kiếm nhiều giá trị</b><button class="hp-sbtn" data-pop="multi" aria-label="Đóng">${ICO.x}</button></div><label>Mỗi dòng một giá trị (theo phạm vi tìm kiếm)<textarea id="hp-multi" class="fl-in" rows="5">${esc((S.multi||[]).join('\n'))}</textarea></label><div class="hp-pop-f"><button class="btn btn-secondary" data-do="mclear">Xóa nhiều giá trị</button><span class="sp"></span><button class="btn btn-primary" data-do="mapply">Áp dụng</button></div></div>`:''}</span>`;
 const toolbar=()=>`<div class="hp-toolbar m-toolbar">
   ${panel(['filters'],'Bộ lọc',ICO.filter,{filters:filterBody},{on:S.conds?.length,text:S.conds?.length?' '+S.conds.length:''})}
   ${searchBox()}<span class="sp"></span>
@@ -373,16 +376,16 @@ function listHtml(){
     return `<tr class="d-${due}${t.seen?' seen':''}${colorOf(t)?' tint-'+colorOf(t):''}${S.sel.has(t.id)?' sel':''}" data-id="${t.id}">${ck||''}${shownCols().map(k=>cell[k]()).join('')}</tr>`;
   };
   const colsShown=shownCols(),bulkCol=!!(S.bulkMode&&todo),colCount=colsShown.length+(bulkCol?1:0);
-  const headCells=(bulkCol?`<th class="ck"><input type="checkbox" data-sel="all" ${picked.length&&picked.length===page.filter(canBatch).length?'checked':''} ${page.filter(canBatch).length?'':'disabled'} aria-label="Chọn tất cả phiếu đủ điều kiện"></th>`:'')+colsShown.map(k=>`<th>${COL_META[k][1]}</th>`).join('');
-  const gShut=S.shut||(S.shut=new Set()),label={group:'Nhóm Mẫu',tpl:'Mẫu',creator:'Người tạo',status:'Trạng thái phiếu'},gval=(t,k)=>k==='status'?misaStatus(t)[0]:k==='creator'?String(t.creator??'—'):String(t[k]??'—');
-  const body=(list,levels,path='')=>{if(!levels.length)return list.map(row).join('');const k=levels[0];return [...new Set(list.map(t=>gval(t,k)))].map(g=>{const part=list.filter(t=>gval(t,k)===g),key=path+'/'+g,shut=gShut.has(key)||(S.allShut&&!S.opened?.has(key));return `<tr class="hp-grp"><th colspan="${colCount}" style="padding-left:${path?32:12}px"><button data-g="${esc(key)}" aria-expanded="${!shut}">${shut?'▸':'▾'} ${label[k]}: ${esc(g)} (${part.length})</button></th></tr>`+(shut?'':body(part,levels.slice(1),key))}).join('')};
+  const headCells=(bulkCol?`<th class="ck"><input type="checkbox" data-sel="all" ${picked.length&&picked.length===page.filter(canBatch).length?'checked':''} ${page.filter(canBatch).length?'':'disabled'} aria-label="Chọn tất cả phiếu đủ điều kiện"></th>`:'')+colsShown.map(k=>{const sk=COL_SORT[k],cur=sk&&S.sorts?.find(s=>s.f===sk),lab=COL_META[k][1];return `<th${sk?` class="col-sort${cur?' sorted':''}" data-sort="${sk}" aria-sort="${cur?(cur.dir==='desc'?'descending':'ascending'):'none'}"`:''}>${sk?`<button type="button" class="th-sort" title="Bấm để sắp xếp theo ${lab}">${lab}${cur?` <span class="sort-arw" aria-hidden="true">${cur.dir==='desc'?'↓':'↑'}</span>`:''}</button>`:lab}</th>`}).join('');
+  const gShut=S.shut||(S.shut=new Set()),gval=(t,k)=>k==='status'?misaStatus(t)[0]:k==='creator'?String(t.creator??'—'):String(t[k]??'—');
+  const body=(list,levels,path='')=>{if(!levels.length)return list.map(row).join('');const k=levels[0];return [...new Set(list.map(t=>gval(t,k)))].sort((a,b)=>a.localeCompare(b,'vi')).map(g=>{const part=list.filter(t=>gval(t,k)===g),key=path+'/'+g,shut=gShut.has(key)||(S.allShut&&!S.opened?.has(key));return `<tr class="hp-grp"><th colspan="${colCount}" style="padding-left:${path?32:12}px"><button data-g="${esc(key)}" aria-expanded="${!shut}">${shut?'▸':'▾'} ${GROUP_LABELS[k]||k}: ${esc(g)} (${part.length})</button></th></tr>`+(shut?'':body(part,levels.slice(1),key))}).join('')};
   const minW=colsShown.reduce((a,k)=>a+COL_META[k][0],0)+(bulkCol?40:0);
   const table=list=>`<div class="hp-scroll m-tablewrap"><table class="m-table" style="min-width:${minW}px"><colgroup>${bulkCol?'<col style="width:40px">':''}${colsShown.map(k=>`<col style="width:${COL_META[k][0]}px">`).join('')}</colgroup><thead><tr>${headCells}</tr></thead><tbody>${body(list,[S.g1,S.g2].filter(Boolean))}</tbody></table></div>`;
   const tail=auto.length?`<div class="hp-auto m-auto"><span class="m-pill red">Quá hạn</span> ${auto.length} phiếu hệ thống đã tự duyệt <button data-do="auto">${showAuto?'Ẩn':'Xem'}</button></div>${showAuto?table(auto):''}`:'';
   const from=v.length?pg.page*size+1:0,to=Math.min(v.length,(pg.page+1)*size);
   const foot=`<div class="m-tablefoot"><span>Tổng số: ${v.length}</span><span class="m-pager"><span>Số dòng/trang</span><select data-s="pageSize" aria-label="Số dòng trên trang" ${grouped?'disabled':''}>${[25,50,100].map(num=>`<option value="${num}" ${(+(S.pageSize)||25)===num?'selected':''}>${num}</option>`).join('')}</select><span>${from} - ${to}</span><button class="m-pgbtn" data-pgstep="-1" ${pg.page<=0?'disabled':''} aria-label="Trang trước">‹</button><button class="m-pgbtn" data-pgstep="1" ${pg.page>=pages-1?'disabled':''} aria-label="Trang sau">›</button></span></div>`;
   return `<div class="hp-listpage"><div class="hp-titlebar"><h1>Hộp Phiếu</h1><div class="hp-titleacts">${todo?`<button class="btn btn-secondary hp-quick${S.bulkMode?' on':''}" data-do="bulkmode" aria-pressed="${S.bulkMode}">⚡ Xử lý nhanh</button>`:''}<button class="btn btn-primary" data-do="new">+ Tạo Phiếu</button></div></div>
-  ${pills}<div class="hp-content"><div class="m-card hp-card">${bulkBar}${toolbar()}<div id="hp-list">${v.length?table(page):auto.length&&showAuto?'':emptyHtml()}${tail}${foot}</div></div></div></div>`;
+  ${pills}<div class="hp-content"><div class="m-card hp-card">${bulkBar}${toolbar()}<div id="hp-list">${appliedBar()}${v.length?table(page):auto.length&&showAuto?'':emptyHtml()}${tail}${foot}</div></div></div></div>`;
 }
 function detailHtml(t){
   const real=t.real?realTickets().find(x=>x.id===t.real):null,rsrc=real?realSrcOf(real):null;
@@ -511,16 +514,20 @@ function act(list,kind,why){
 
 document.addEventListener('click',e=>{
   if(e.target.closest('.hdr-icon-btn[aria-label="Thông báo"]')){S.noti=S.noti?null:'do';render();return}
+  const th=e.target.closest('#hp th[data-sort]');
+  if(th){const key=th.dataset.sort,cur=(S.sorts||[]).find(s=>s.f===key);if(!cur)S.sorts=[{f:key,dir:'asc'}];else if(cur.dir==='asc')S.sorts=[{f:key,dir:'desc'}];else S.sorts=[];S.pop=null;S.sel.clear();pg.page=0;render();document.querySelector(`#hp thead th[data-sort="${key}"] .th-sort`)?.focus();return}
   const b=e.target.closest('#hp button, #hp-noti button, #hp-subnav button');
   if(S.pop&&!e.target.closest('.hp-pop-wrap')){S.pop=null;if(!b)render()}
   if(!b){if(S.noti&&!e.target.closest('#hp-noti')){S.noti=null;render()}return}
   const a=b.dataset,t=DATA.find(x=>x.id===S.open);
-  if(a.tab||a.due!==undefined||a.do==='clear')pg.page=0;
+  if(a.tab||a.due!==undefined||a.do==='clear'||a.chip||a.clearchips)pg.page=0;
   if(a.tab){if(b.closest('#hp-subnav'))S.open=null;S.sel.clear();Object.assign(S,{tab:a.tab,due:'',status:'',group:'',tpl:'',sort:'sla',bulkMode:false})}
   else if(a.due!==undefined){S.due=a.due;S.sel.clear()}
   else if(a.do==='bulkmode'){S.bulkMode=!S.bulkMode;S.sel.clear()}
   else if(a.pgstep!==undefined){pg.page=Math.max(0,pg.page+(+a.pgstep));S.sel.clear()}
   else if(a.do==='nosel')S.sel.clear();
+  else if(a.chip){const idx=activeChips().findIndex(c=>c.k===a.chip),k=a.chip;if(k==='q')S.q='';else if(k==='multi')S.multi=null;else if(k==='due')S.due='';else if(k==='sort')S.sorts=[];else if(k==='group'){S.g1='';S.g2='';S.shut=new Set();S.opened=new Set();S.allShut=false}else if(k==='colors')S.colors=[];else if(k.startsWith('cond:')){S.conds=(S.conds||[]).filter((_,j)=>j!==+k.slice(5));if(!S.conds.length)S.match='all'}S.viewName='';S.sel.clear();render();const bs=[...document.querySelectorAll('#hp .hp-chip-x')];(bs[Math.min(idx,bs.length-1)]||document.querySelector('#hp .hp-tool[aria-label="Bộ lọc"]'))?.focus();return}
+  else if(a.clearchips){Object.assign(S,{q:'',multi:null,due:'',conds:[],match:'all',sorts:[],g1:'',g2:'',colors:[],viewName:'',pop:null,allShut:false});S.shut=new Set();S.opened=new Set();S.sel.clear();render();document.querySelector('#hp .hp-tool[aria-label="Bộ lọc"]')?.focus();return}
   else if(a.pop){if(b.closest('#hp-subnav')&&['filters','views'].includes(a.pop))S.open=null;openPop(a.pop)}
   else if(a.add){S.draft[a.add].push(a.add==='sorts'?{f:'sla',dir:'asc'}:{f:'title',op:'has',v:'',color:'amb'})}
   else if(a.del){const [k,i]=a.del.split(':');S.draft[k].splice(+i,1)}
@@ -631,6 +638,7 @@ document.addEventListener('keydown',e=>{
   const why=document.getElementById('hp-why');
   if(e.key==='Enter'&&e.target.id==='hp-vname'){e.preventDefault();addView();return}
   if(e.key==='F8'){if(why){e.preventDefault();document.getElementById('hp-why-ok').click()}return}
+  if(e.key==='/'&&!/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)&&!S.open&&!S.pop){const q=document.getElementById('hp-q');if(q){e.preventDefault();q.focus();q.select();return}}
   if(e.key!=='Escape'||why||document.getElementById('ws-ok'))return;
   if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)&&e.target.type!=='checkbox'){e.target.blur();return}
   if(S.pop)S.pop=null;else if(S.noti)S.noti=null;else if(S.open)S.open=null;else return;
@@ -1145,6 +1153,21 @@ body.hp-misa #sevago-sidebar #hp-subnav{display:flex}
 #hp .m-table tbody tr.tint-amb:hover td{background:#fbeabc}
 #hp .m-table tbody tr.tint-grn:hover td{background:#d8ecdf}
 #hp .m-table tbody tr.tint-blue:hover td{background:#dbe7f7}
+#hp .hp-applied{display:flex;align-items:center;flex-wrap:wrap;gap:6px;padding:8px 12px;border-bottom:1px solid var(--ws-line);background:#f7faf9;font-size:12.5px;color:#44524d}
+#hp .hp-applied-h{font-weight:600;color:#242727;white-space:nowrap}
+#hp .hp-applied-chips{display:flex;flex-wrap:wrap;gap:6px;min-width:0}
+#hp .hp-applied-chips .hp-chip-x{display:inline-flex;align-items:center;gap:4px;max-width:360px;height:24px;padding:0 8px;border:1px solid #c7ddd5!important;border-radius:12px;background:#eaf3ef!important;color:#07554b!important;font-size:12px!important;font-weight:500!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#hp .hp-applied-chips .hp-chip-x:hover{background:#dcebe5!important}
+#hp .hp-applied-chips .hp-chip-x b{margin-left:2px;font-size:14px;line-height:1;font-weight:500}
+#hp .hp-applied-count{color:#5c6b66;white-space:nowrap}
+#hp .hp-applied-clear{color:#07554b!important;font-weight:600!important;font-size:12px!important;padding:0 4px!important;white-space:nowrap}
+#hp .m-table th.col-sort{user-select:none}
+#hp .m-table th.col-sort:hover{background:#e8efec}
+#hp .m-table th.col-sort .th-sort{display:flex;align-items:center;gap:2px;width:100%;font:inherit;color:inherit;text-align:left;line-height:inherit}
+#hp .m-table th.col-sort .th-sort:hover,#hp .m-table th.col-sort .th-sort:focus-visible{color:var(--primary-500)}
+#hp .m-table th.col-sort .sort-arw{margin-left:3px;color:var(--primary-500);font-size:11px;font-weight:700}
+#hp :is(button,a,input,select,textarea):focus-visible,#hp-noti button:focus-visible{outline:2px solid var(--primary-500);outline-offset:2px}
+#hp .hp-empty p{margin:0 0 12px;color:#6b7580}
 `;
 const syncMisa=()=>{const on=location.hash.startsWith('#/inbox');document.body.classList.toggle('hp-misa',on);if(on){const hp=document.getElementById('hp');if(hp)hp.classList.remove('is-detail')}else{const sub=document.getElementById('hp-subnav');if(sub)sub.innerHTML=''}};
 addEventListener('hashchange',syncMisa);syncMisa();
