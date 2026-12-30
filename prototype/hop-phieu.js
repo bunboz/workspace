@@ -966,7 +966,9 @@ body.hp-misa #hp.ws-shell{padding:0;min-height:0;gap:0;flex:1;height:100%}
 #hp .m-ai-h span{font-size:15px;line-height:1}
 #hp .m-ai-h b{font-weight:650}
 #hp .m-ai p{margin:0;color:#333;font-size:13px;line-height:1.5}
-#hp .m-detailgrid{display:grid;grid-template-columns:minmax(0,1fr) 292px;gap:16px;padding:16px 20px 0;align-items:start}
+#hp .m-detailgrid{display:grid;grid-template-columns:minmax(0,1fr) 292px;gap:16px;padding:16px 20px 0;align-items:stretch}
+#hp .m-detailgrid>.m-maincard{display:flex;flex-direction:column}
+#hp .m-detailgrid>.m-maincard>.m-form{flex:1 0 auto}
 #hp .m-detailrail{display:flex;flex-direction:column;gap:16px;min-width:0}
 #hp .m-maincard{background:#fff;border:1px solid #ebebeb;border-radius:8px;padding:16px 20px;min-width:0}
 #hp .m-form{padding:2px 0}
@@ -1024,7 +1026,7 @@ body.hp-misa #hp.ws-shell{padding:0;min-height:0;gap:0;flex:1;height:100%}
 #hp .m-prow .st{text-align:right}
 #hp .m-prow em{width:20px;height:20px;border-radius:50%;border:1.5px solid #cfd5da;display:grid;place-items:center;font-style:normal;font-size:10px;flex:none}
 #hp .m-prow em.s-ok{background:#2eaf6a;border-color:#2eaf6a;color:#fff}
-#hp .m-bottomgrid{display:grid;grid-template-columns:minmax(0,1fr) 292px;gap:16px;padding:16px 20px 0;align-items:start}
+#hp .m-bottomgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;padding:16px 20px 0;align-items:start}
 #hp .m-talkcard{padding:0;overflow:hidden}
 #hp .m-tabs2{display:flex;gap:22px;padding:0 16px;border-bottom:1px solid #ececec}
 #hp .m-tabs2 button{height:42px;border-bottom:2px solid transparent;color:#666;font-size:13px;font-weight:500}
