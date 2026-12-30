@@ -179,9 +179,9 @@ const filterBody=()=>{const d=S.draft;return head('Lọc bản ghi','filters',''
 const sortBody=()=>{const d=S.draft;return head('Sắp xếp nhiều cột','sort')+(d.sorts.length?d.sorts.map((x,i)=>`<div class="hp-cond sort"><span>${i+1}</span>${sel(`data-d="sorts:${i}:f"`,SORTS,x.f,'Cột sắp xếp')}${sel(`data-d="sorts:${i}:dir"`,[['asc','Tăng dần'],['desc','Giảm dần']],x.dir,'Chiều')}<button class="hp-sbtn" data-del="sorts:${i}" aria-label="Xóa cột sắp xếp">${ICO.x}</button></div>`).join(''):'<small>Chưa có sắp xếp.</small>')+`<div><button class="btn btn-secondary" data-add="sorts">＋ Thêm cột sắp xếp</button></div><div class="hp-pop-f"><span class="sp"></span><button class="btn btn-secondary" data-do="sreset">Đặt lại</button><button class="btn btn-primary" data-do="sapply">Áp dụng</button></div>`};
 const groupBody=()=>{const d=S.draft,list=[['','Không nhóm'],['group','Nhóm Mẫu'],['tpl','Mẫu'],['creator','Người tạo'],['status','Trạng thái']];return head('Nhóm dữ liệu','group')+[1,2].map(n=>`<label>Cấp ${n}${sel(`data-d="g${n}"`,list,d['g'+n],'Cấp '+n)}</label>`).join('')+`<div class="hp-pop-f"><span class="sp"></span><button class="btn btn-secondary" data-do="gopen">Mở tất cả</button><button class="btn btn-secondary" data-do="gclose">Thu tất cả</button><button class="btn btn-primary" data-do="gapply">Áp dụng</button></div>`};
 const hidden=()=>(S.hide||'').split(' ').filter(Boolean);
-const COL_META={id:[40,'ID','Mã phiếu'],title:[430,'Tiêu đề','Tiêu đề'],who:[140,'Người tạo','Người tạo'],date:[132,'Ngày tạo','Ngày tạo'],status:[124,'Trạng thái phiếu','Trạng thái phiếu'],step:[210,'Bước','Bước'],holder:[134,'Người thực hiện','Người thực hiện'],deadline:[138,'Hạn xử lý','Hạn xử lý'],receive:[160,'Tiếp nhận','Tiếp nhận'],actions:[88,'Thao tác',null],tpl:[170,'Quy trình','Mẫu'],group:[150,'Nhóm quy trình','Nhóm Mẫu']};
+const COL_META={id:[44,'ID','Mã phiếu'],title:[258,'Tiêu đề','Tiêu đề'],who:[144,'Người tạo','Người tạo'],date:[132,'Ngày tạo','Ngày tạo'],status:[112,'Trạng thái phiếu','Trạng thái phiếu'],step:[244,'Bước','Bước'],holder:[122,'Người thực hiện','Người thực hiện'],deadline:[126,'Hạn xử lý','Hạn xử lý'],receive:[136,'Tiếp nhận','Tiếp nhận'],actions:[88,'Thao tác',null],tpl:[170,'Quy trình','Mẫu'],group:[150,'Nhóm quy trình','Nhóm Mẫu']};
 const COL_SORT={id:'id',title:'title',who:'creator',date:'upd',status:'status',step:'step',holder:'holder',deadline:'sla',tpl:'tpl',group:'group'};
-const layoutCols=()=>S.tab==='todo'?['id','title','who','date','status','step','holder','deadline','receive','actions']:['id','title','status','step','tpl','group','who','date','holder','receive','actions'];
+const layoutCols=()=>S.tab==='todo'?['id','title','who','date','status','deadline','step','holder','receive','actions']:['id','title','status','step','tpl','group','who','date','holder','receive','actions'];
 const fixedCols=['id','title','actions'];
 const optCols=()=>layoutCols().filter(k=>!fixedCols.includes(k));
 const shownCols=()=>layoutCols().filter(k=>fixedCols.includes(k)||!hidden().includes(k));
@@ -593,7 +593,12 @@ document.addEventListener('click',e=>{
   if(th){const key=th.dataset.sort,cur=(S.sorts||[]).find(s=>s.f===key);if(!cur)S.sorts=[{f:key,dir:'asc'}];else if(cur.dir==='asc')S.sorts=[{f:key,dir:'desc'}];else S.sorts=[];S.pop=null;S.sel.clear();pg.page=0;render();document.querySelector(`#hp thead th[data-sort="${key}"] .th-sort`)?.focus();return}
   const b=e.target.closest('#hp button, #hp-noti button, #hp-subnav button');
   if(S.pop&&!e.target.closest('.hp-pop-wrap')){S.pop=null;if(!b)render()}
-  if(!b){if(S.noti&&!e.target.closest('#hp-noti')){S.noti=null;render()}return}
+  if(!b){
+    const tr=e.target.closest('#hp .m-table tbody tr[data-id]');
+    if(tr&&!e.target.closest('input,select,textarea,a,label')){if(S.pop||S.noti){S.pop=null;S.noti=null}open(tr.dataset.id);return}
+    if(S.noti&&!e.target.closest('#hp-noti')){S.noti=null;render()}
+    return
+  }
   const a=b.dataset,t=DATA.find(x=>x.id===S.open);
   if(a.tab||a.due!==undefined||a.do==='clear'||a.chip||a.clearchips)pg.page=0;
   if(a.tab){if(b.closest('#hp-subnav'))S.open=null;S.sel.clear();Object.assign(S,{tab:a.tab,due:'',status:'',group:'',tpl:'',sort:'sla',bulkMode:false})}
@@ -1341,6 +1346,54 @@ body.hp-misa #sevago-sidebar #hp-subnav{display:flex}
  #hp .m-summary{grid-template-columns:1fr 1fr}
  #hp .hp-ppl-list{grid-template-columns:1fr}
  #hp .m-detailgrid>.m-detailrail{position:static;max-height:none;overflow:visible}
+}
+/* --- UX trên khung MISA AMIS: bảng vừa khung hơn, hàng bấm mở, mobile dùng thẻ --- */
+#hp .m-table tbody tr[data-id]{cursor:pointer}
+#hp .m-tablewrap{scrollbar-width:thin;scrollbar-color:#b8c4c0 #f1f4f3}
+#hp .m-tablewrap::-webkit-scrollbar{height:8px}
+#hp .m-tablewrap::-webkit-scrollbar-track{background:#f1f4f3}
+#hp .m-tablewrap::-webkit-scrollbar-thumb{background:#b8c4c0;border-radius:4px}
+@media(max-width:760px){
+ #hp .hp-titlebar{padding:10px 12px}
+ #hp .hp-titleacts .btn{height:44px!important;min-height:44px!important}
+ #hp .hp-pills button{height:36px;padding:0 12px}
+ #hp .hp-tool{height:36px;min-width:36px}
+ #hp .hp-search{height:36px}
+ #hp .hp-batch{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:auto;max-width:none;margin:0;padding:10px 12px}
+ #hp .hp-batch b,#hp .hp-batch .m-muted,#hp .hp-batch .sp{grid-column:1/-1}
+ #hp .hp-batch .sp{display:none}
+ #hp .hp-batch .m-btn{width:100%;min-width:0;height:36px!important;padding:0 6px!important;font-size:12.5px}
+ #hp .m-detail>.m-detailbar>.m-btn{flex:1 1 90px!important;min-width:0!important;padding:0 8px}
+ #hp .m-detail>.m-detailbar>.m-btn.danger,#hp .m-detail>.m-detailbar>.m-btn.blue{flex:1 1 90px!important}
+ #hp .m-tablewrap{overflow:visible}
+ #hp .m-table{display:block;width:100%;min-width:0!important;table-layout:auto}
+ #hp .m-table colgroup,#hp .m-table thead{display:none}
+ #hp .m-table tbody{display:block}
+ #hp .m-table tbody tr{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"id status" "title title" "who deadline" "step actions";gap:6px 10px;padding:12px 12px 12px 14px;border-bottom:1px solid #ededed;position:relative;background:#fff}
+ #hp .m-table tbody tr:last-child{border-bottom:0}
+ #hp .m-table tbody tr:not([class*="tint-"]) td{background:transparent!important;border:0;height:auto;padding:0}
+ #hp .m-table tbody tr:not([class*="tint-"]):hover{background:#f7fcfe}
+ #hp .m-table tbody tr.seen:not([class*="tint-"]){background:#f2f6fc}
+ #hp .m-table tbody tr.sel:not([class*="tint-"]){background:#eef5f2}
+ #hp .m-table tbody tr.tint-red{background:#fdeceb}
+ #hp .m-table tbody tr.tint-amb{background:#fff4d6}
+ #hp .m-table tbody tr.tint-grn{background:#e5f4ec}
+ #hp .m-table tbody tr.tint-blue{background:#e6f0fc}
+ #hp .m-table td.c-id{grid-area:id;font-size:11px;font-weight:600;color:#6b7a83}
+ #hp .m-table td.c-title{grid-area:title;width:auto;min-width:0;max-width:none;white-space:normal}
+ #hp .m-table td.c-title .hp-title{font-size:14px;line-height:1.4;max-height:none;-webkit-line-clamp:3;font-weight:600}
+ #hp .m-table td.c-status{grid-area:status;justify-self:end}
+ #hp .m-table td.c-who{grid-area:who;min-width:0}
+ #hp .m-table td.c-who .m-person{max-width:100%}
+ #hp .m-table td.c-deadline{grid-area:deadline;justify-self:end;font-size:12.5px}
+ #hp .m-table td.c-deadline::before{content:"Hạn: ";color:#6b7a83;font-weight:400}
+ #hp .m-table td.c-step{grid-area:step;min-width:0}
+ #hp .m-table td.c-actions{grid-area:actions;justify-self:end;position:static;border:0;box-shadow:none;background:transparent!important}
+ #hp .m-table td.c-date,#hp .m-table td.c-holder,#hp .m-table td.c-receive,#hp .m-table td.c-flow,#hp .m-table td.c-group{display:none}
+ #hp .m-table tbody tr td.ck{grid-area:id;display:block;position:static;box-shadow:none;width:auto}
+ #hp .m-table tbody tr:has(td.ck) td.c-id{display:none}
+ #hp .m-table tbody tr.hp-grp{display:block;padding:8px 12px;background:#f8f9fa!important}
+ #hp .m-table tbody tr.hp-grp th{display:block;height:auto;padding:0!important;border:0;background:transparent;font-size:12.5px}
 }
 `;
 const syncMisa=()=>{const on=location.hash.startsWith('#/inbox');document.body.classList.toggle('hp-misa',on);if(on){const hp=document.getElementById('hp');if(hp)hp.classList.remove('is-detail')}else{const sub=document.getElementById('hp-subnav');if(sub)sub.innerHTML=''}};
