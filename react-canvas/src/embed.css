@@ -208,3 +208,14 @@
 
 /* Bước Duyệt: chip Đồng ý / Từ chối chưa nối luôn hiện, không đợi rê chuột */
 .ws-t-approval .rf-pend { opacity: 1; pointer-events: auto }
+/* Duyệt: Đồng ý / Từ chối trình bày như nhánh Điều kiện */
+.ws-t-approval .rf-pend { opacity: 1; pointer-events: auto; left: calc(100% + 76px); top: 50%; transform: translateY(-50%); padding: 0; gap: 16px }
+.ws-t-approval .rf-pend::before { content: ''; position: absolute; left: -18px; top: 22px; bottom: 22px; border-left: 1.5px solid #b3b8c8 }
+.ws-t-approval .rf-pend::after { content: ''; position: absolute; left: -76px; width: 58px; top: 50%; border-top: 1.5px solid #b3b8c8 }
+.ws-t-approval .rf-pchip { position: relative; height: 44px; padding: 0 14px; border: 2px dashed var(--c); border-radius: 14px; font-size: 14px; color: #475467; gap: 10px; white-space: nowrap; max-width: none; width: auto }
+.ws-t-approval .rf-pchip::before { content: ''; position: absolute; right: 100%; width: 18px; top: 50%; border-top: 1.5px solid #b3b8c8 }
+.ws-t-approval .rf-pchip .rf-dot { display: none }
+.ws-t-approval .rf-pchip b { font-size: 20px; font-weight: 400; color: #667085 }
+.ws-t-approval .rf-pchip .rf-ph { right: -7px; border-color: var(--c); cursor: crosshair }
+.ws-t-approval .rf-pchip.rf-used { border-style: solid; background: #fff7ed; cursor: default }
+.ws-t-approval .rf-pchip.rf-used { background: #fff }

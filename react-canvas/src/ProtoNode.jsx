@@ -8,6 +8,7 @@ const Ic = ({ d }) => d.svg
   : d.icon
 const DOT = { ok: '#12b76a', err: '#f04438', info: '#2e90fa', neu: '#98a2b3' }
 
+import { TONE } from './ProtoEdge.jsx'
 /** Thẻ Bước của prototype. `data` do trang chủ dựng: { label, icon, color, title, sub, ports:[{k,l,c}], bad, orphan, empty }. */
 function ProtoNode({ id, data: d, selected }) {
   const { host, edges, run, readOnly } = useContext(Embed)
@@ -55,7 +56,7 @@ function ProtoNode({ id, data: d, selected }) {
   const pend = ports.some((p) => !used(p.k)) && (
       <div className="rf-pend nodrag nopan">
         {ports.filter((p) => !used(p.k)).map((p) => (
-          <button key={p.k} className="rf-pchip" title={'Kết quả này chưa nối. Bấm để thêm Bước, hoặc kéo dây từ điểm nối rồi chọn.'} disabled={readOnly} onClick={(e) => { e.stopPropagation(); host.onPlus(id, p.k, 'r') }}>
+          <button key={p.k} className="rf-pchip" style={TONE[p.l] && { color: TONE[p.l] }} title={'Kết quả này chưa nối. Bấm để thêm Bước, hoặc kéo dây từ điểm nối rồi chọn.'} disabled={readOnly} onClick={(e) => { e.stopPropagation(); host.onPlus(id, p.k, 'r') }}>
             <span className="rf-dot" style={{ background: DOT[p.c] || DOT.neu }} />{String(p.l).replace(/^Nhánh (\d+)$/, 'Điều kiện $1')}<b>+</b><Handle id={'p-' + p.k} className="rf-ph nodrag nopan" type="source" position={Position.Right} isConnectable={!readOnly} />
           </button>
         ))}
