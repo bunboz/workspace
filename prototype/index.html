@@ -8486,7 +8486,6 @@ function wsEnsureFullPurchaseTemplate(){
       {id:'m_ten',scope:'svc',type:'text',label:'Tên thiết bị',req:true,desc:'Ví dụ: Laptop Dell Latitude',cond:null},
       {id:'m_sl',scope:'svc',type:'int',label:'Số lượng',req:true,desc:'',cond:null},
       {id:'m_dg',scope:'svc',type:'money',label:'Đơn giá',req:true,desc:'',cond:null},
-      {id:'m_tg',scope:'svc',type:'money',label:'Tổng giá trị',req:true,desc:'',cond:null},
       {id:'m_uu',scope:'svc',type:'single',label:'Mức độ ưu tiên',req:true,values:['Bình thường','Khẩn'],desc:'',cond:null},
       {id:'m_bp',scope:'svc',type:'single',label:'Bộ phận đề nghị',req:true,values:['IT','Nhân sự','Kinh doanh'],desc:'',cond:null},
       {id:'m_loai',scope:'svc',type:'single',label:'Loại thiết bị',req:true,values:['Laptop','Màn hình','Bàn phím','Chuột'],desc:'',cond:null},
@@ -8496,7 +8495,7 @@ function wsEnsureFullPurchaseTemplate(){
       {id:'m_kho',scope:'svc',type:'single',label:'Kết quả kiểm kho',req:false,values:['Đủ hàng','Thiếu hàng'],desc:'',cond:null},
       {id:'m_tep',scope:'svc',type:'file',label:'Tệp đính kèm',multi:true,req:false,desc:'',cond:null}
     ];
-    const reqIds=['m_ten','m_sl','m_dg','m_tg','m_uu','m_bp','m_loai','m_lydo'];
+    const reqIds=['m_ten','m_sl','m_dg','m_uu','m_bp','m_loai','m_lydo'];
     const viewReq=Object.fromEntries(reqIds.map(id=>[id,{v:true,e:false}]));
     const editStart=Object.fromEntries(reqIds.map(id=>[id,{v:true,e:true}]));
     const buyPerm={m_ten:{v:true,e:false},m_sl:{v:true,e:false},m_loai:{v:true,e:false},m_ncc:{v:true,e:true},m_dh:{v:true,e:true}};
@@ -8505,15 +8504,15 @@ function wsEnsureFullPurchaseTemplate(){
       sw1:{id:'sw1',type:'switch',title:'Kiểm tra mức độ ưu tiên',cField:'Mức độ ưu tiên',op1:'Bằng',case1:'Khẩn',c1:'b_gd',def:'b_tp',perm:viewReq},
       b_gd:{id:'b_gd',type:'approval',title:'Giám đốc khối duyệt (khẩn)',assignee:'Giám đốc khối',sla:4,ok:'par',rej:'b_rej',perm:viewReq},
       b_tp:{id:'b_tp',type:'approval',title:'Trưởng phòng Kinh doanh duyệt',assignee:'Trưởng phòng Kinh doanh',sla:8,ok:'par',rej:'b_rej',perm:viewReq},
-      par:{id:'par',type:'parallel',title:'Song song: Mua hàng & Kiểm kho',sla:0,lanes:['t_buy','t_kho'],join:'jn',auto:true,waitAll:true},
+      par:{id:'par',type:'parallel',title:'Làm song song: Mua hàng + Kiểm kho',sla:0,lanes:['t_buy','t_kho'],join:'jn',auto:true,waitAll:true},
       t_buy:{id:'t_buy',type:'task',title:'Thực hiện mua hàng',assignee:'Nhân viên mua hàng',sla:8,next:'jn',desc:'Liên hệ nhà cung cấp, đặt hàng và ghi nhận mã đơn.',perm:buyPerm},
       t_kho:{id:'t_kho',type:'task',title:'Kiểm tra kho',assignee:'Trưởng phòng Kinh doanh',sla:4,next:'jn',desc:'Kiểm tra tồn kho và ghi nhận kết quả.',perm:khoPerm},
-      jn:{id:'jn',type:'join',title:'Hợp nhất',sla:0,next:'b_kt',auto:true,joinMode:'Khi tất cả nhánh xong',joinKind:'Chờ tất cả luồng phụ'},
+      jn:{id:'jn',type:'join',title:'Gộp 2 việc',sla:0,next:'b_kt',auto:true,joinMode:'Khi tất cả nhánh xong',joinKind:'Chờ tất cả luồng phụ'},
       b_kt:{id:'b_kt',type:'approval',title:'Kế toán trưởng duyệt',assignee:'Kế toán trưởng',sla:8,ok:'b_done',rej:'b_rej',perm:viewReq},
       b_done:{id:'b_done',type:'end',title:'Hoàn tất',sla:0,endResult:'Hoàn tất'},
       b_rej:{id:'b_rej',type:'end',title:'Từ chối',sla:0,endResult:'Từ chối'}
     };
-    FLS[nm]={start:{kind:'form',title:'Tạo Phiếu mua hàng',next:'sw1',perm:editStart},n:80,B:BB,fields:flds,info:{group:'Mua sắm',desc:'Minh họa đủ bước: điền thông tin → điều kiện ưu tiên → duyệt → song song (mua hàng + kiểm kho) → hợp nhất → kế toán duyệt → kết thúc.',expected:8,stage:'draft',managers:['Trần Minh Tuấn'],viewers:[],followers:[],by:'Trần Minh Tuấn',at:'30-12-2026'},log:[]};
+    FLS[nm]={start:{kind:'form',title:'Tạo Phiếu mua hàng',next:'sw1',perm:editStart},n:80,B:BB,fields:flds,info:{group:'Mua sắm',desc:'Mua sắm thiết bị: điền thông tin → kiểm tra ưu tiên → duyệt → làm song song mua hàng + kiểm kho → gộp lại → kế toán duyệt → kết thúc.',expected:8,stage:'draft',managers:['Trần Minh Tuấn'],viewers:[],followers:[],by:'Trần Minh Tuấn',at:'30-12-2026'},log:[]};
     if(!state.services.some(x=>x.name===nm))state.services.push({id:'svc-dossier-full',name:nm,subtext:FLS[nm].info.desc,type:'Mua sắm',version:'-',status:'draft',assignee:'Trần Minh Tuấn',updated:0});
    }
   }
